@@ -122,4 +122,414 @@
       font-size: 20px;
       flex-shrink: 0;
     }
-    .yt-name { margin: 0; font-size: 20px; color: #f1f1f1;
+    .yt-name { margin: 0; font-size: 20px; color: #f1f1f1; }
+    .yt-handle { margin: 2px 0 0; font-size: 13px; color: #aaaaaa; }
+    .yt-open {
+      background: #ff0000;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .yt-placeholder {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .yt-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #1f1f1f;
+      border: 1px dashed #3a3a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaaaaa;
+      font-size: 13px;
+      padding: 12px;
+      text-align: center;
+    }
+    .yt-title { margin: 0; font-size: 14px; font-weight: 600; color: #f1f1f1; }
+    .yt-sub { margin: 0; font-size: 12px; color: #aaaaaa; }
+
+    /* Sabit 30sn demo oynatıcı */
+    .player-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 18, 22, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #2b3544;
+      padding: 10px 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 50;
+    }
+    .player-bar.active { display: flex; }
+    .player-info { min-width: 0; flex: 1; }
+    .player-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-sub { font-size: 12px; color: #94a3b8; }
+    .player-progress { width: 140px; accent-color: #2f6fed; cursor: pointer; }
+    .missing { margin-top: 24px; font-size: 13px; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand" id="siteTitle">R. Eren</h1>
+    <div class="controls">
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+      <a id="bioNavLink" class="nav-bio" href="./bio.html">Biyografi</a>
+    </div>
+  </header>
+
+  <nav class="filters">
+    <button type="button" data-project="all" class="active" id="filterAll">Tümü</button>
+    <button type="button" data-project="Songolog">Songolog</button>
+    <button type="button" data-project="Talezon TV">Talezon TV</button>
+  </nav>
+
+  <main id="viewContainer"></main>
+  <div class="missing" id="missingCovers"></div>
+
+  <div class="player-bar" id="playerBar">
+    <button type="button" id="togglePlayBtn">❚❚</button>
+    <div class="player-info">
+      <div class="player-title" id="playerTitle">—</div>
+      <div class="player-sub" id="playerSub">00:00 / 00:30</div>
+    </div>
+    <input type="range" class="player-progress" id="playerSeek" min="0" max="30" step="0.1" value="0" />
+    <button type="button" id="stopBtn">✕</button>
+  </div>
+
+  <audio id="audioEngine" preload="none"></audio>
+
+  <script>
+    const UI = {
+      tr: {
+        title: "R. Eren — Üretimler",
+        brand: "R. Eren",
+        bio: "Biyografi",
+        all: "Tümü",
+        missing: "Eksik kapak dosyaları: ",
+        demoReady: "30 sn demo",
+        demoPlaying: "Çalıyor",
+        noDemo: "Demo yok",
+        ytHandle: "@talezontv • Henüz video eklenmedi",
+        ytOpen: "YouTube'da Aç",
+        ytThumb: "Yeni bölüm yakında",
+        ytSlotTitle: "Talezon TV Arşivi",
+        ytSlotSub: "Masallar ve anlatılar buraya eklenecek"
+      },
+      en: {
+        title: "R. Eren — Releases",
+        brand: "R. Eren",
+        bio: "Bio",
+        all: "All",
+        missing: "Missing cover files: ",
+        demoReady: "30s preview",
+        demoPlaying: "Playing",
+        noDemo: "No preview",
+        ytHandle: "@talezontv • No videos added yet",
+        ytOpen: "Open on YouTube",
+        ytThumb: "Coming soon",
+        ytSlotTitle: "Talezon TV Archive",
+        ytSlotSub: "Stories and narrations will appear here"
+      },
+      ru: {
+        title: "R. Eren — Работы",
+        brand: "R. Eren",
+        bio: "Биография",
+        all: "Все",
+        missing: "Не найденные обложки: ",
+        demoReady: "Демо 30 сек",
+        demoPlaying: "Играет",
+        noDemo: "Нет демо",
+        ytHandle: "@talezontv • Видео пока не добавлены",
+        ytOpen: "Открыть на YouTube",
+        ytThumb: "Скоро",
+        ytSlotTitle: "Архив Talezon TV",
+        ytSlotSub: "Сказки и истории появятся здесь"
+      }
+    };
+
+    const DEFAULT_CLIP_SEC = 30;
+
+    const TRACKS = [
+      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikız.jpg", demo: "./audio/Ahdelikiz-new.mp3" },
+      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg", demo: "./audio/AWinterFairyTale-new.mp3" },
+      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg", demo: "./audio/BasimdaKavakYelleri-new.mp3" },
+      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg", demo: "./audio/DaughteroftheDawn-new.mp3" },
+      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg", demo: "./audio/dillosubito-new.mp3" },
+      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg", demo: "./audio/HappyNewYear-new.mp3" },
+      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg", demo: "./audio/iboughtahorseitkickedme-new.mp3" },
+      { title: "Kısır Kısır / Kış Arkası", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg", demo: "./audio/kissarkisi-new.mp3" },
+      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerde MiCasa.jpg", demo: "./audio/LaMujerdeMiCasa-new.mp3" },
+      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg", demo: "./audio/LaVedetteC'estToi-new.mp3" },
+      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", demo: "./audio/Lebleujusqu'auxépaules-new.mp3" },
+      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg", demo: "./audio/MiHombreMiHogar-new.mp3" },
+      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg", demo: "./audio/Monchatcâlin-new.mp3" },
+      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg", demo: "./audio/Nonscordarmi-new.mp3" },
+      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg", demo: "./audio/Okendinibiliyor-new.mp3" },
+      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg", demo: "./audio/PrimeraChispa-new.mp3" },
+      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg", demo: "./audio/sayitnow-new.mp3" },
+      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg", demo: "./audio/schastevprazdnike-new.mp3" },
+      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg", demo: "./audio/SeninMasalin-new.mp3" },
+      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", demo: "./audio/Sevgisonsuzbiryol-new.mp3" },
+      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg", demo: "./audio/StarringYou-new.mp3" },
+      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg", demo: "./audio/SueñodeInvierno-new.mp3" },
+      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg", demo: "./audio/TelefonaBak-new.mp3" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", demo: "./audio/tupeuxetreheureuxtumasperdu-new.mp3" },
+      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg", demo: "./audio/UmCafeUmaFlor-new.mp3" },
+      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg", demo: "./audio/UzaktaDurma-new.mp3" },
+      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg", demo: "./audio/wheressupermannow-new.mp3" },
+      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg", demo: "./audio/Ахтестарыедни-new.mp3" },
+      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg", demo: "./audio/ТебяНет-new.mp3" },
+      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", demo: "./audio/ЧеловекРусскаяНародная-new.mp3" }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
+    if (!UI[currentLang]) currentLang = "tr";
+    let currentProject = "all";
+    let activeTrackIndex = -1;
+    let activeClipSec = DEFAULT_CLIP_SEC;
+    const missingSet = new Set();
+
+    const audio = document.getElementById("audioEngine");
+    const playerBar = document.getElementById("playerBar");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerSub = document.getElementById("playerSub");
+    const playerSeek = document.getElementById("playerSeek");
+    const togglePlayBtn = document.getElementById("togglePlayBtn");
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function stopDemo() {
+      audio.pause();
+      audio.currentTime = 0;
+      activeTrackIndex = -1;
+      playerBar.classList.remove("active");
+      document.querySelectorAll(".card.playing").forEach((el) => el.classList.remove("playing"));
+      renderCardsActiveState();
+    }
+
+    function playTrackDemo(index) {
+      const track = TRACKS[index];
+      if (!track || !track.demo) return;
+
+      if (activeTrackIndex === index && !audio.paused) {
+        audio.pause();
+        togglePlayBtn.textContent = "▶";
+        return;
+      }
+
+      activeTrackIndex = index;
+      activeClipSec = track.clipSec || DEFAULT_CLIP_SEC;
+      playerSeek.max = activeClipSec;
+      playerSeek.value = 0;
+      playerTitle.textContent = `${track.title} (${track.lang})`;
+      playerSub.textContent = `00:00 / ${fmt(activeClipSec)}`;
+      playerBar.classList.add("active");
+
+      audio.src = encodeURI(track.demo);
+      audio.currentTime = track.clipStart || 0;
+      audio.play().then(() => {
+        togglePlayBtn.textContent = "❚❚";
+        renderCardsActiveState();
+      }).catch(() => {
+        togglePlayBtn.textContent = "▶";
+      });
+    }
+
+    function renderCardsActiveState() {
+      document.querySelectorAll(".card[data-index]").forEach((card) => {
+        const idx = Number(card.dataset.index);
+        const isPlaying = idx === activeTrackIndex && !audio.paused;
+        card.classList.toggle("playing", idx === activeTrackIndex);
+        const pill = card.querySelector(".demo-pill");
+        if (pill) {
+          const track = TRACKS[idx];
+          const ui = UI[currentLang];
+          pill.textContent = !track.demo ? ui.noDemo : (isPlaying ? `❚❚ ${ui.demoPlaying}` : `▶ ${ui.demoReady}`);
+        }
+      });
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (activeTrackIndex < 0) return;
+      const start = TRACKS[activeTrackIndex].clipStart || 0;
+      const elapsed = audio.currentTime - start;
+      if (elapsed >= activeClipSec) {
+        stopDemo();
+        return;
+      }
+      playerSeek.value = elapsed;
+      playerSub.textContent = `${fmt(elapsed)} / ${fmt(activeClipSec)}`;
+    });
+
+    audio.addEventListener("pause", () => {
+      togglePlayBtn.textContent = "▶";
+      renderCardsActiveState();
+    });
+
+    audio.addEventListener("play", () => {
+      togglePlayBtn.textContent = "❚❚";
+      renderCardsActiveState();
+    });
+
+    audio.addEventListener("ended", stopDemo);
+
+    playerSeek.addEventListener("input", () => {
+      if (activeTrackIndex < 0) return;
+      const start = TRACKS[activeTrackIndex].clipStart || 0;
+      audio.currentTime = start + Number(playerSeek.value);
+    });
+
+    togglePlayBtn.addEventListener("click", () => {
+      if (activeTrackIndex < 0) return;
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", stopDemo);
+
+    function renderTalezonYouTube(ui) {
+      return `
+        <section class="yt-shell">
+          <div class="yt-banner">
+            <div class="yt-channel">
+              <div class="yt-avatar">▶</div>
+              <div>
+                <h2 class="yt-name">Talezon TV</h2>
+                <p class="yt-handle">${ui.ytHandle}</p>
+              </div>
+            </div>
+            <a class="yt-open" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">${ui.ytOpen}</a>
+          </div>
+          <div class="yt-grid">
+            ${[1, 2, 3].map(() => `
+              <a class="yt-placeholder" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">
+                <div class="yt-thumb">${ui.ytThumb}</div>
+                <p class="yt-title">${ui.ytSlotTitle}</p>
+                <p class="yt-sub">${ui.ytSlotSub}</p>
+              </a>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const ui = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = ui.title;
+      document.getElementById("siteTitle").textContent = ui.brand;
+      document.getElementById("filterAll").textContent = ui.all;
+
+      const bioLink = document.getElementById("bioNavLink");
+      bioLink.textContent = ui.bio;
+      bioLink.href = `./bio.html?lang=${currentLang}`;
+
+      document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.project === currentProject);
+      });
+
+      const container = document.getElementById("viewContainer");
+      container.innerHTML = "";
+
+      if (currentProject === "Talezon TV") {
+        container.innerHTML = renderTalezonYouTube(ui);
+        updateMissing();
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      TRACKS.forEach((track, idx) => {
+        if (currentProject !== "all" && track.project !== currentProject) return;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.index = String(idx);
+
+        const img = document.createElement("img");
+        img.src = `./${encodeURI(track.cover)}`;
+        img.alt = track.title;
+        img.addEventListener("error", () => {
+          missingSet.add(track.cover);
+          updateMissing();
+        });
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div class="project">${track.project}</div>
+          <h2 class="title">${track.title}</h2>
+          <div class="meta">${track.lang}</div>
+          <div class="demo-row">
+            <span class="demo-pill">${!track.demo ? ui.noDemo : `▶ ${ui.demoReady}`}</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => playTrackDemo(idx));
+        card.appendChild(img);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+      renderCardsActiveState();
+      updateMissing();
+    }
+
+    function updateMissing() {
+      const el = document.getElementById("missingCovers");
+      el.textContent = missingSet.size ? UI[currentLang].missing + Array.from(missingSet).join(", ") : "";
+    }
+
+    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem("site_lang", currentLang);
+        missingSet.clear();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentProject = btn.dataset.project;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
