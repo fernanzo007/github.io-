@@ -72,10 +72,11 @@
     .meta { font-size: 13px; color: #94a3b8; }
     .demo-row {
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 12px;
       color: #cbd5e1;
     }
@@ -84,11 +85,28 @@
       border-radius: 999px;
       background: #1e293b;
       border: 1px solid #334155;
+      white-space: nowrap;
     }
     .card.playing .demo-pill {
       background: #2f6fed;
       border-color: #2f6fed;
       color: #fff;
+    }
+    .yt-card-link {
+      color: #fca5a5;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 0, 0, 0.14);
+      border: 1px solid rgba(255, 0, 0, 0.35);
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .yt-card-link:hover {
+      background: #ff0000;
+      border-color: #ff0000;
+      color: #ffffff;
     }
 
     /* YouTube tarzı Talezon TV arayüzü */
@@ -187,6 +205,16 @@
     }
     .player-sub { font-size: 12px; color: #94a3b8; }
     .player-progress { width: 140px; accent-color: #2f6fed; cursor: pointer; }
+    .player-yt {
+      color: #ffffff;
+      background: #ff0000;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .missing { margin-top: 24px; font-size: 13px; color: #fca5a5; }
   </style>
 </head>
@@ -217,6 +245,7 @@
       <div class="player-sub" id="playerSub">00:00 / 00:30</div>
     </div>
     <input type="range" class="player-progress" id="playerSeek" min="0" max="30" step="0.1" value="0" />
+    <a class="player-yt" id="playerYtLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Tamamını dinle</a>
     <button type="button" id="stopBtn">✕</button>
   </div>
 
@@ -233,6 +262,7 @@
         demoReady: "30 sn demo",
         demoPlaying: "Çalıyor",
         noDemo: "Demo yok",
+        listenFull: "Tamamını dinle",
         ytHandle: "@talezontv • Henüz video eklenmedi",
         ytOpen: "YouTube'da Aç",
         ytThumb: "Yeni bölüm yakında",
@@ -248,6 +278,7 @@
         demoReady: "30s preview",
         demoPlaying: "Playing",
         noDemo: "No preview",
+        listenFull: "Listen full",
         ytHandle: "@talezontv • No videos added yet",
         ytOpen: "Open on YouTube",
         ytThumb: "Coming soon",
@@ -263,6 +294,7 @@
         demoReady: "Демо 30 сек",
         demoPlaying: "Играет",
         noDemo: "Нет демо",
+        listenFull: "Слушать полностью",
         ytHandle: "@talezontv • Видео пока не добавлены",
         ytOpen: "Открыть на YouTube",
         ytThumb: "Скоро",
@@ -274,36 +306,36 @@
     const DEFAULT_CLIP_SEC = 30;
 
     const TRACKS = [
-      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg", demo: "./audio/Ahdelikiz-new.mp3" },
-      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg", demo: "./audio/AWinterFairyTale-new.mp3" },
-      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg", demo: "./audio/BasimdaKavakYelleri-new.mp3" },
-      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg", demo: "./audio/DaughteroftheDawn-new.mp3" },
-      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg", demo: "./audio/dillosubito-new.mp3" },
-      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg", demo: "./audio/HappyNewYear-new.mp3" },
-      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg", demo: "./audio/iboughtahorseitkickedme-new.mp3" },
-      { title: "Kısır Kısır / Kış Arkası", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg", demo: "./audio/kissarkisi-new.mp3" },
-      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerdeMiCasa.jpg", demo: "./audio/LaMujerdeMiCasa-new.mp3" },
-      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg", demo: "./audio/LaVedetteC'estToi-new.mp3" },
-      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", demo: "./audio/Lebleujusqu'auxépaules-new.mp3" },
-      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg", demo: "./audio/MiHombreMiHogar-new.mp3" },
-      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg", demo: "./audio/Monchatcâlin-new.mp3" },
-      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg", demo: "./audio/Nonscordarmi-new.mp3" },
-      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg", demo: "./audio/Okendinibiliyor-new.mp3" },
-      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg", demo: "./audio/PrimeraChispa-new.mp3" },
-      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg", demo: "./audio/sayitnow-new.mp3" },
-      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg", demo: "./audio/schastevprazdnike-new.mp3" },
-      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg", demo: "./audio/SeninMasalin-new.mp3" },
-      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", demo: "./audio/Sevgisonsuzbiryol-new.mp3" },
-      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg", demo: "./audio/StarringYou-new.mp3" },
-      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg", demo: "./audio/SueñodeInvierno-new.mp3" },
-      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg", demo: "./audio/TelefonaBak-new.mp3" },
-      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", demo: "./audio/tupeuxetreheureuxtumasperdu-new.mp3" },
-      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg", demo: "./audio/UmCafeUmaFlor-new.mp3" },
-      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg", demo: "./audio/UzaktaDurma-new.mp3" },
-      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg", demo: "./audio/wheressupermannow-new.mp3" },
-      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg", demo: "./audio/Ахтестарыедни-new.mp3" },
-      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg", demo: "./audio/ТебяНет-new.mp3" },
-      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", demo: "./audio/ЧеловекРусскаяНародная-new.mp3" }
+      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg", demo: "./audio/Ahdelikiz-new.mp3", youtube: "https://youtu.be/l2w0YgELLv0?si=i5SpT2U2M9LqpVbw" },
+      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg", demo: "./audio/AWinterFairyTale-new.mp3", youtube: "https://youtu.be/AseQiJmWG4I?si=dTH20RGuUiVqDW6N" },
+      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg", demo: "./audio/BasimdaKavakYelleri-new.mp3", youtube: "https://youtu.be/Jqe89M4x3fc?si=z5gAV1bv02Od3P0T" },
+      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg", demo: "./audio/DaughteroftheDawn-new.mp3", youtube: "https://youtu.be/O5AAueMW-kw?si=iMILysZsqbaSctgz" },
+      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg", demo: "./audio/dillosubito-new.mp3", youtube: "https://youtu.be/nhBI62ChpiE?si=uGLdHuCCamw0fYsP" },
+      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg", demo: "./audio/HappyNewYear-new.mp3", youtube: "https://youtu.be/-6ArFqVsgag?si=p35mHkxNCHj9qd4o" },
+      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg", demo: "./audio/iboughtahorseitkickedme-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_k9pWdUxuzRj4xQagLI60ejye_5zBuSzDc&si=i_uCP3smK8p3V3pM" },
+      { title: "Kısır Kısır / Kış Arkası", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg", demo: "./audio/kissarkisi-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kTSG0twUmaUHz577Q6AP7hBhs6vUk8yhg&si=XvKp5Xxj6APDxtSP" },
+      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerdeMiCasa.jpg", demo: "./audio/LaMujerdeMiCasa-new.mp3", youtube: "https://youtu.be/rEqCVU8yojM?si=HsLeVOK0mSyrY7Zf" },
+      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg", demo: "./audio/LaVedetteC'estToi-new.mp3", youtube: "https://youtu.be/M8FLrCBH-aI?si=zpfBioAh092vxcSG" },
+      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", demo: "./audio/Lebleujusqu'auxépaules-new.mp3", youtube: "https://youtu.be/6Kblip3HgQ8?si=1VAmcCXrlO1ja4Sl" },
+      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg", demo: "./audio/MiHombreMiHogar-new.mp3", youtube: "https://youtu.be/mUNm7yr6D4M?si=_a5Ydo2IOUSt_H65" },
+      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg", demo: "./audio/Monchatcâlin-new.mp3", youtube: "https://youtu.be/XP_pF2uXVN0?si=lzhWmSOhu-IyhzFP" },
+      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg", demo: "./audio/Nonscordarmi-new.mp3", youtube: "https://youtu.be/Yl7ONbb6G1I?si=hyXHWAwhdK9Bbs-S" },
+      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg", demo: "./audio/Okendinibiliyor-new.mp3", youtube: "https://youtu.be/A54BoqSipxQ?si=esg-ESG92blQtwc-" },
+      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg", demo: "./audio/PrimeraChispa-new.mp3", youtube: "https://youtu.be/V-MuxtYCmFU?si=CdBtx7HL1O79TlLl" },
+      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg", demo: "./audio/sayitnow-new.mp3", youtube: "https://youtu.be/PryqQskZeN0?si=Tw2KMfOfd_2kqxcr" },
+      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg", demo: "./audio/schastevprazdnike-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kNBoYFRl94jLCB2XOrbyfY6YHMJXm0T_o&si=s7MGEVMnAsU3vfdh" },
+      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg", demo: "./audio/SeninMasalin-new.mp3", youtube: "https://youtu.be/QK8_PCljZN8?si=FGxCQcxkauFmXAw7" },
+      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", demo: "./audio/Sevgisonsuzbiryol-new.mp3", youtube: "https://youtu.be/tmcQJQPeQHQ?si=DLczv6KP9qTcAd-b" },
+      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg", demo: "./audio/StarringYou-new.mp3", youtube: "https://youtu.be/aePI5rggz1g?si=nsN9EGUqZ_DMFszd" },
+      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg", demo: "./audio/SueñodeInvierno-new.mp3", youtube: "https://youtu.be/0UKTl-4anGQ?si=f48nCfWWHH6ujw-Y" },
+      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg", demo: "./audio/TelefonaBak-new.mp3", youtube: "https://youtu.be/FIb8aj7iod8?si=n4vCSU5_9HLJUHoL" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", demo: "./audio/tupeuxetreheureuxtumasperdu-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_lEflYRZfxfbafXGRD3CS8xLIy5-bLKC_A&si=euiqf-qrMqjuiErh" },
+      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg", demo: "./audio/UmCafeUmaFlor-new.mp3", youtube: "https://youtu.be/B4vrHuxaQts?si=Q8zXrCquKCNP-dxC" },
+      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg", demo: "./audio/UzaktaDurma-new.mp3", youtube: "https://youtu.be/jp505Wzhqf4?si=0n0TEt8zE9PgNb3r" },
+      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg", demo: "./audio/wheressupermannow-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_nXWujRmHe_EA1WAtfM6bJng7RafBxzEGw&si=lWrnxc-1FQ2OJdiu" },
+      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg", demo: "./audio/Ахтестарыедни-new.mp3", youtube: "https://youtu.be/qmClFUfYDhs?si=VZoOtNQ-hwdGlET9" },
+      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg", demo: "./audio/ТебяНет-new.mp3", youtube: "https://youtu.be/xIkGLSvohQ0?si=z57__JPkcAOZMO24" },
+      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", demo: "./audio/ЧеловекРусскаяНародная-new.mp3", youtube: "https://youtu.be/f63DLfqXAtU?si=-mj_bO-ub0ozDpk1" }
     ];
 
     const params = new URLSearchParams(location.search);
@@ -319,6 +351,7 @@
     const playerTitle = document.getElementById("playerTitle");
     const playerSub = document.getElementById("playerSub");
     const playerSeek = document.getElementById("playerSeek");
+    const playerYtLink = document.getElementById("playerYtLink");
     const togglePlayBtn = document.getElementById("togglePlayBtn");
 
     function fmt(sec) {
@@ -326,11 +359,23 @@
       return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
+    function syncPlayerYoutubeLink(track) {
+      if (track && track.youtube) {
+        playerYtLink.href = track.youtube;
+        playerYtLink.textContent = UI[currentLang].listenFull;
+        playerYtLink.hidden = false;
+      } else {
+        playerYtLink.removeAttribute("href");
+        playerYtLink.hidden = true;
+      }
+    }
+
     function stopDemo() {
       audio.pause();
       audio.currentTime = 0;
       activeTrackIndex = -1;
       playerBar.classList.remove("active");
+      syncPlayerYoutubeLink(null);
       document.querySelectorAll(".card.playing").forEach((el) => el.classList.remove("playing"));
       renderCardsActiveState();
     }
@@ -351,6 +396,7 @@
       playerSeek.value = 0;
       playerTitle.textContent = `${track.title} (${track.lang})`;
       playerSub.textContent = `00:00 / ${fmt(activeClipSec)}`;
+      syncPlayerYoutubeLink(track);
       playerBar.classList.add("active");
 
       audio.src = encodeURI(track.demo);
@@ -443,93 +489,4 @@
 
     function render() {
       const ui = UI[currentLang];
-      document.documentElement.lang = currentLang;
-      document.title = ui.title;
-      document.getElementById("siteTitle").textContent = ui.brand;
-      document.getElementById("filterAll").textContent = ui.all;
-
-      const bioLink = document.getElementById("bioNavLink");
-      bioLink.textContent = ui.bio;
-      bioLink.href = `./bio.html?lang=${currentLang}`;
-
-      document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-      document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.project === currentProject);
-      });
-
-      const container = document.getElementById("viewContainer");
-      container.innerHTML = "";
-
-      if (currentProject === "Talezon TV") {
-        container.innerHTML = renderTalezonYouTube(ui);
-        updateMissing();
-        return;
-      }
-
-      const grid = document.createElement("div");
-      grid.className = "grid";
-
-      TRACKS.forEach((track, idx) => {
-        if (currentProject !== "all" && track.project !== currentProject) return;
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.dataset.index = String(idx);
-
-        const img = document.createElement("img");
-        img.src = `./${encodeURI(track.cover)}`;
-        img.alt = track.title;
-        img.addEventListener("error", () => {
-          missingSet.add(track.cover);
-          updateMissing();
-        });
-
-        const body = document.createElement("div");
-        body.className = "card-body";
-        body.innerHTML = `
-          <div class="project">${track.project}</div>
-          <h2 class="title">${track.title}</h2>
-          <div class="meta">${track.lang}</div>
-          <div class="demo-row">
-            <span class="demo-pill">${!track.demo ? ui.noDemo : `▶ ${ui.demoReady}`}</span>
-          </div>
-        `;
-
-        card.addEventListener("click", () => playTrackDemo(idx));
-        card.appendChild(img);
-        card.appendChild(body);
-        grid.appendChild(card);
-      });
-
-      container.appendChild(grid);
-      renderCardsActiveState();
-      updateMissing();
-    }
-
-    function updateMissing() {
-      const el = document.getElementById("missingCovers");
-      el.textContent = missingSet.size ? UI[currentLang].missing + Array.from(missingSet).join(", ") : "";
-    }
-
-    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentLang = btn.dataset.lang;
-        localStorage.setItem("site_lang", currentLang);
-        missingSet.clear();
-        render();
-      });
-    });
-
-    document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentProject = btn.dataset.project;
-        render();
-      });
-    });
-
-    render();
-  </script>
-</body>
-</html>
+      document.document
