@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R. Eren — Biyografi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f1216;
+      color: #eef2f6;
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 20px 80px;
+      line-height: 1.7;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .nav-links, .lang-switch {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    a, button {
+      color: #eef2f6;
+      text-decoration: none;
+      background: #1a2029;
+      border: 1px solid #2b3544;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.active {
+      background: #2f6fed;
+      border-color: #2f6fed;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #26303d;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 12px; font-size: 28px; }
+    p { margin: 0 0 14px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="nav-links">
+      <a id="backLink" href="./index.html">← Vitrin</a>
+    </div>
+    <div class="lang-switch">
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+  </div>
+
+  <main class="card">
+    <h1 id="bioTitle">R. Eren</h1>
+    <p id="bioP1"></p>
+    <p id="bioP2"></p>
+  </main>
+
+  <script>
+    const BIO_COPY = {
+      tr: {
+        title: "R. Eren — Biyografi",
+        heading: "R. Eren",
+        back: "← Vitrin",
+        p1: "Çok dilli müzik projesi Songolog ve müzikal anlatı kanalı Talezon TV için söz, beste ve prodüksiyon üretiyorum.",
+        p2: "İngilizce, İspanyolca, Türkçe ve Rusça başta olmak üzere farklı dillerde şarkılar ve hikaye uyarlamaları hazırlıyorum."
+      },
+      en: {
+        title: "R. Eren — Bio",
+        heading: "R. Eren",
+        back: "← Showcase",
+        p1: "I write lyrics, compose, and produce for the multilingual music project Songolog and the musical storytelling channel Talezon TV.",
+        p2: "I create songs and story adaptations across multiple languages, focusing primarily on English, Spanish, Turkish, and Russian."
+      },
+      ru: {
+        title: "R. Eren — Биография",
+        heading: "R. Eren",
+        back: "← Витрина",
+        p1: "Я пишу тексты, сочиняю музыку и продюсирую многоязычный проект Songolog и музыкальный канал историй Talezon TV.",
+        p2: "Создаю песни и адаптации историй на разных языках с акцентом на английский, испанский, турецкий и русский."
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    let lang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
+    if (!BIO_COPY[lang]) lang = "tr";
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      localStorage.setItem("site_lang", lang);
+      document.documentElement.lang = lang;
+      const c = BIO_COPY[lang];
+      document.title = c.title;
+      document.getElementById("bioTitle").textContent = c.heading;
+      document.getElementById("bioP1").textContent = c.p1;
+      document.getElementById("bioP2").textContent = c.p2;
+      document.getElementById("backLink").textContent = c.back;
+      document.getElementById("backLink").href = `./index.html?lang=${lang}`;
+      document.querySelectorAll(".lang-switch button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    applyLang(lang);
+  </script>
+</body>
+</html>
