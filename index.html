@@ -1,3 +1,6 @@
+Tamam, Rusça `listenFull` metnini **`"Полностью"`** olarak kısalttım ve **Apple Music, Spotify, Instagram, Facebook** bağlantılarını üst çubuğun hemen altında kompakt bir şeride ekledim. Doğrudan `index.html` olarak kaydedip kullanabilirsin:
+
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -20,7 +23,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .brand { font-size: 24px; font-weight: 700; margin: 0; }
@@ -36,6 +39,28 @@
       cursor: pointer;
     }
     button.active { background: #2f6fed; border-color: #2f6fed; }
+    .social-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .social-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      background: #141920;
+      border: 1px solid #26303d;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .social-link:hover {
+      color: #ffffff;
+      border-color: #4b6584;
+      background: #1b222c;
+    }
     .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
     .grid {
       display: grid;
@@ -292,6 +317,13 @@
     </div>
   </header>
 
+  <div class="social-bar" aria-label="Songolog bağlantıları">
+    <a class="social-link" href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer">Apple Music</a>
+    <a class="social-link" href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer">Spotify</a>
+    <a class="social-link" href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="social-link" href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer">Facebook</a>
+  </div>
+
   <nav class="filters">
     <button type="button" data-project="all" class="active" id="filterAll">Tümü</button>
     <button type="button" data-project="Songolog">Songolog</button>
@@ -382,7 +414,7 @@
         demoReady: "Демо 30 сек",
         demoPlaying: "Играет",
         noDemo: "Нет демо",
-        listenFull: "Слушать полностью",
+        listenFull: "Полностью",
         ytFallback: "Если плеер не открылся (особенно для плейлистов), нажмите кнопку справа.",
         ytHandle: "@talezontv • Видео пока не добавлены",
         ytOpen: "Открыть на YouTube",
@@ -755,3 +787,5 @@
   </script>
 </body>
 </html>
+
+```
