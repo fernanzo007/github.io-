@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R. Eren — Üretimler</title>
+  <title>R. Eren — Biyografi</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #0f1216;
       color: #eef2f6;
-      max-width: 1080px;
+      max-width: 960px;
       margin: 36px auto;
-      padding: 0 20px 110px;
-      line-height: 1.6;
+      padding: 0 20px 64px;
+      line-height: 1.65;
     }
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
     .brand { font-size: 24px; font-weight: 700; margin: 0; }
     .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    button, a.nav-bio {
+    button, a.nav-link {
       color: #eef2f6;
       text-decoration: none;
       background: #1a2029;
@@ -36,12 +36,53 @@
       cursor: pointer;
     }
     button.active { background: #2f6fed; border-color: #2f6fed; }
-    .social-bar {
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: #161b22;
+      border: 1px solid #26303d;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 20px; }
+    .panel p { margin: 0 0 14px; color: #cbd5e1; }
+    .panel p:last-child { margin-bottom: 0; }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .link-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #11161d;
+      border: 1px solid #242e3b;
+      color: #eef2f6;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .link-row:hover { border-color: #4b6584; }
+    .link-row span:last-child { color: #93c5fd; font-size: 12px; }
+
+    .bottom-socials {
       display: flex;
       gap: 8px;
-      align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      padding-top: 4px;
     }
     .social-link {
       display: inline-flex;
@@ -56,406 +97,145 @@
       font-size: 13px;
       transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
-    .social-link svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
+    .social-link svg { width: 15px; height: 15px; flex-shrink: 0; }
     .social-link:hover {
       color: #ffffff;
       border-color: #4b6584;
       background: #1b222c;
     }
-    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #161b22;
-      border: 1px solid #26303d;
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .card:hover { border-color: #4b6584; transform: translateY(-2px); }
-    .card.playing { border-color: #2f6fed; box-shadow: 0 0 0 1px #2f6fed; }
-    .card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      background: #0b0e12;
-      display: block;
-    }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .project {
-      font-size: 12px;
-      color: #93c5fd;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .title { font-size: 16px; font-weight: 600; margin: 0; }
-    .meta { font-size: 13px; color: #94a3b8; }
-    .demo-row {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-    .demo-pill {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      white-space: nowrap;
-    }
-    .card.playing .demo-pill {
-      background: #2f6fed;
-      border-color: #2f6fed;
-      color: #fff;
-    }
-    .yt-card-link {
-      color: #fca5a5;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 0, 0, 0.14);
-      border: 1px solid rgba(255, 0, 0, 0.35);
-      white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .yt-card-link:hover {
-      background: #ff0000;
-      border-color: #ff0000;
-      color: #ffffff;
-    }
 
-    /* YouTube tarzı Talezon TV arayüzü */
-    .yt-shell {
-      background: #0f0f0f;
-      border: 1px solid #2c2c2c;
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .yt-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid #272727;
-    }
-    .yt-channel { display: flex; align-items: center; gap: 14px; }
-    .yt-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #ff0000;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .yt-name { margin: 0; font-size: 20px; color: #f1f1f1; }
-    .yt-handle { margin: 2px 0 0; font-size: 13px; color: #aaaaaa; }
-    .yt-open {
-      background: #ff0000;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 999px;
-    }
-    .yt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .yt-placeholder {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .yt-thumb {
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      background: #1f1f1f;
-      border: 1px dashed #3a3a3a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #aaaaaa;
-      font-size: 13px;
-      padding: 12px;
-      text-align: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .yt-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .yt-thumb.has-image {
-      border-style: solid;
-      border-color: #2f3a48;
-      padding: 0;
-    }
-    .yt-title { margin: 0; font-size: 14px; font-weight: 600; color: #f1f1f1; }
-    .yt-sub { margin: 0; font-size: 12px; color: #aaaaaa; }
-
-    /* Sabit 30sn demo oynatıcı */
-    .player-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(15, 18, 22, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid #2b3544;
-      padding: 10px 18px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      z-index: 50;
-    }
-    .player-bar.active { display: flex; }
-    .player-info { min-width: 0; flex: 1; }
-    .player-title {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .player-sub { font-size: 12px; color: #94a3b8; }
-    .player-progress { width: 140px; accent-color: #2f6fed; cursor: pointer; }
-    .player-yt {
-      color: #ffffff;
-      background: #ff0000;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .missing { margin-top: 24px; font-size: 13px; color: #fca5a5; }
-
-    /* Gömülü YouTube modal oynatıcı */
-    .yt-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-    .yt-modal.open { display: flex; }
-    .yt-modal-box {
-      width: 100%;
-      max-width: 820px;
-      background: #141920;
-      border: 1px solid #2b3544;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .yt-modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-bottom: 1px solid #26303d;
-    }
-    .yt-modal-title {
-      font-size: 15px;
-      font-weight: 600;
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .yt-modal-actions { display: flex; gap: 8px; align-items: center; }
-    .yt-frame-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-    }
-    .yt-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .yt-fallback {
-      padding: 12px 16px;
-      font-size: 13px;
-      color: #cbd5e1;
-      background: #0f1216;
-      border-top: 1px solid #26303d;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 640px) {
-      body {
-        margin: 18px auto;
-        padding: 0 12px 130px;
-      }
-      .topbar {
-        gap: 8px;
-      }
-      .brand {
-        font-size: 20px;
-      }
-      .social-link span {
-        display: none;
-      }
-      .social-link {
-        padding: 7px 9px;
-      }
-      .grid,
-      .yt-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .card-body {
-        padding: 10px;
-        gap: 4px;
-      }
-      .title {
-        font-size: 14px;
-      }
-      .demo-row {
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .yt-shell {
-        padding: 14px;
-      }
-      .player-bar {
-        flex-wrap: wrap;
-        padding: 8px 12px;
-        gap: 8px;
-      }
-      .player-progress {
-        order: 4;
-        width: 100%;
-      }
+    @media (max-width: 720px) {
+      body { margin: 18px auto; padding: 0 12px 48px; }
+      .brand { font-size: 20px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .panel { padding: 16px; }
+      .social-link span { display: none; }
+      .social-link { padding: 7px 9px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <h1 class="brand" id="siteTitle">R. Eren</h1>
+    <h1 class="brand" id="brandTitle">R. Eren</h1>
     <div class="controls">
       <button type="button" data-lang="tr">TR</button>
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="ru">RU</button>
-      <a id="bioNavLink" class="nav-bio" href="./bio.html">Biyografi</a>
+      <a class="nav-link" id="backLink" href="./index.html">Üretimler</a>
     </div>
   </header>
 
-  <div class="social-bar" aria-label="Songolog bağlantıları">
-    <a class="social-link" href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 3 9.2 5.4c-.5.1-.9.6-.9 1.1v10.2c-.6-.3-1.4-.4-2.2-.3-1.8.3-3.1 1.6-3 3 .1 1.4 1.6 2.3 3.4 2 1.6-.3 2.8-1.4 2.9-2.7V10l8.5-2v6.6c-.6-.3-1.4-.4-2.2-.3-1.8.3-3.1 1.6-3 3 .1 1.4 1.6 2.3 3.4 2 1.6-.3 2.8-1.4 2.9-2.7V4.1c0-.7-.6-1.2-1.4-1.1z"/></svg>
-      <span>Apple Music</span>
-    </a>
-    <a class="social-link" href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8A10.2 10.2 0 1 0 22.2 12 10.2 10.2 0 0 0 12 1.8zm4.7 14.7a.64.64 0 0 1-.88.21c-2.41-1.47-5.45-1.8-9.03-.99a.64.64 0 0 1-.28-1.25c3.92-.9 7.28-.51 9.98 1.14.3.18.4.58.21.89zm1.25-2.79a.8.8 0 0 1-1.1.26c-2.76-1.7-6.97-2.19-10.24-1.2a.8.8 0 0 1-.46-1.53c3.74-1.13 8.38-.58 11.54 1.37.37.23.49.72.26 1.1zm.11-2.9c-3.31-1.97-8.77-2.15-11.93-1.19a.96.96 0 0 1-.56-1.84c3.63-1.1 9.66-.89 13.47 1.37a.96.96 0 0 1-.98 1.66z"/></svg>
-      <span>Spotify</span>
-    </a>
-    <a class="social-link" href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      <span>Instagram</span>
-    </a>
-    <a class="social-link" href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H6v3.2h2.7V21h4.8z"/></svg>
-      <span>Facebook</span>
-    </a>
-  </div>
+  <main class="layout">
+    <section class="panel">
+      <h2 id="bioHeading">Biyografi</h2>
+      <p id="bioP1"></p>
+      <p id="bioP2"></p>
+      <p id="bioP3"></p>
+    </section>
 
-  <nav class="filters">
-    <button type="button" data-project="all" class="active" id="filterAll">Tümü</button>
-    <button type="button" data-project="Songolog">Songolog</button>
-    <button type="button" data-project="Talezon TV">Talezon TV</button>
-    <button type="button" id="shuffleBtn" title="Sırayı karıştır">🔀 Karıştır</button>
-  </nav>
-
-  <main id="viewContainer"></main>
-  <div class="missing" id="missingCovers"></div>
-
-  <div class="player-bar" id="playerBar">
-    <button type="button" id="togglePlayBtn">❚❚</button>
-    <div class="player-info">
-      <div class="player-title" id="playerTitle">—</div>
-      <div class="player-sub" id="playerSub">00:00 / 00:30</div>
-    </div>
-    <input type="range" class="player-progress" id="playerSeek" min="0" max="30" step="0.1" value="0" />
-    <a class="player-yt" id="playerYtLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Tamamını dinle</a>
-    <button type="button" id="stopBtn">✕</button>
-  </div>
-
-  <div class="yt-modal" id="ytModal" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
-    <div class="yt-modal-box">
-      <div class="yt-modal-head">
-        <h2 class="yt-modal-title" id="ytModalTitle">—</h2>
-        <div class="yt-modal-actions">
-          <a class="player-yt" id="ytModalExternal" href="#" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <button type="button" id="ytModalClose">✕</button>
+    <aside class="sidebar">
+      <section class="panel">
+        <h2 id="channelsHeading">Kanallar</h2>
+        <div class="link-rows">
+          <a class="link-row" href="https://www.youtube.com/@songolog" target="_blank" rel="noopener noreferrer">
+            <span>Songolog</span>
+            <span>YouTube</span>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener noreferrer">
+            <span>Talezon TV</span>
+            <span>YouTube</span>
+          </a>
         </div>
-      </div>
-      <div class="yt-frame-wrap">
-        <iframe
-          id="ytIframe"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
-      </div>
-      <div class="yt-fallback">
-        <span id="ytFallbackText">Video açılmazsa (özellikle albüm/liste linklerinde) sağdaki butondan açabilirsin.</span>
-      </div>
-    </div>
-  </div>
+      </section>
 
-  <audio id="audioEngine" preload="none"></audio>
+      <section class="panel">
+        <h2 id="socialsHeading">Bağlantılar</h2>
+        <div class="bottom-socials" aria-label="Sosyal bağlantılar">
+          <a class="social-link" href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 3 9.2 5.4c-.5.1-.9.6-.9 1.1v10.2c-.6-.3-1.4-.4-2.2-.3-1.8.3-3.1 1.6-3 3 .1 1.4 1.6 2.3 3.4 2 1.6-.3 2.8-1.4 2.9-2.7V10l8.5-2v6.6c-.6-.3-1.4-.4-2.2-.3-1.8.3-3.1 1.6-3 3 .1 1.4 1.6 2.3 3.4 2 1.6-.3 2.8-1.4 2.9-2.7V4.1c0-.7-.6-1.2-1.4-1.1z"/></svg>
+            <span>Apple Music</span>
+          </a>
+          <a class="social-link" href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8A10.2 10.2 0 1 0 22.2 12 10.2 10.2 0 0 0 12 1.8zm4.7 14.7a.64.64 0 0 1-.88.21c-2.41-1.47-5.45-1.8-9.03-.99a.64.64 0 0 1-.28-1.25c3.92-.9 7.28-.51 9.98 1.14.3.18.4.58.21.89zm1.25-2.79a.8.8 0 0 1-1.1.26c-2.76-1.7-6.97-2.19-10.24-1.2a.8.8 0 0 1-.46-1.53c3.74-1.13 8.38-.58 11.54 1.37.37.23.49.72.26 1.1zm.11-2.9c-3.31-1.97-8.77-2.15-11.93-1.19a.96.96 0 0 1-.56-1.84c3.63-1.1 9.66-.89 13.47 1.37a.96.96 0 0 1-.98 1.66z"/></svg>
+            <span>Spotify</span>
+          </a>
+          <a class="social-link" href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H6v3.2h2.7V21h4.8z"/></svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </main>
 
   <script>
-    const UI = {
+    const BIO_UI = {
       tr: {
-        title: "R. Eren — Üretimler",
-        brand: "R. Eren",
-        bio: "Biyografi",
-        all: "Tümü",
-        shuffle: "🔀 Karıştır",
-        missing: "Eksik kapak dosyaları: ",
-        demoReady: "30 sn demo",
-        demoPlaying: "Çalıyor",
-        noDemo: "Demo yok",
+        title: "R. Eren — Biyografi",
+        back: "Üretimler",
+        heading: "Biyografi",
+        channels: "Kanallar",
+        socials: "Bağlantılar",
+        p1: "R. Eren; farklı dillerde şarkı sözleri, şiirler ve anlatı içerikleri üreten bağımsız bir yazar ve üreticidir.",
+        p2: "Songolog projesinde çok dilli çalışmaların söz ve besteleri bizzat kendisine aittir; ses üretimleri yapay zeka destekli olarak hazırlanır.",
+        p3: "Talezon TV ise hikaye, anlatı ve dijital yayın arşivini bir araya getirir."
+      },
+      en: {
+        title: "R. Eren — Bio",
+        back: "Releases",
+        heading: "Biography",
+        channels: "Channels",
+        socials: "Links",
+        p1: "R. Eren is an independent writer and creator producing multilingual lyrics, poems, and narrative works.",
+        p2: "For Songolog, lyrics and compositions are written by R. Eren, with AI-assisted audio production.",
+        p3: "Talezon TV brings together stories, narrations, and digital archive releases."
+      },
+      ru: {
+        title: "R. Eren — Биография",
+        back: "Работы",
+        heading: "Биография",
+        channels: "Каналы",
+        socials: "Ссылки",
+        p1: "R. Eren — независимый автор и создатель текстов песен, стихов и повествовательных работ на разных языках.",
+        p2: "В проекте Songolog тексты и мелодии принадлежат автору, а звучание создаётся с помощью ИИ.",
+        p3: "Talezon TV объединяет истории, рассказы и цифровой архив."
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    let lang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
+    if (!BIO_UI[lang]) lang = "tr";
+
+    function applyLang() {
+      const t = BIO_UI[lang];
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.getElementById("backLink").textContent = t.back;
+      document.getElementById("backLink").href = `./index.html?lang=${lang}`;
+      document.getElementById("bioHeading").textContent = t.heading;
+      document.getElementById("channelsHeading").textContent = t.channels;
+      document.getElementById("socialsHeading").textContent = t.socials;
+      document.getElementById("bioP1").textContent = t.p1;
+      document.getElementById("bioP2").textContent = t.p2;
+      document.getElementById("bioP3").textContent = t.p3;
+      document.querySelectorAll(".controls button[data-lang]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        localStorage.setItem("site_lang", lang);
+        applyLang();
+      });
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
