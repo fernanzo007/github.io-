@@ -456,4 +456,415 @@
         ytHandle: "@talezontv • No videos added yet",
         ytOpen: "Open on YouTube",
         ytThumb: "Coming soon",
-        ytSlotTitle:
+        ytSlotTitle: "Talezon TV Archive",
+        ytSlotSub: "Stories and narrations will appear here"
+      },
+      ru: {
+        title: "R. Eren — Работы",
+        brand: "R. Eren",
+        bio: "Биография",
+        all: "Все",
+        shuffle: "🔀 Перемешать",
+        missing: "Не найденные обложки: ",
+        demoReady: "Демо 30 сек",
+        demoPlaying: "Играет",
+        noDemo: "Нет демо",
+        listenFull: "Полностью",
+        ytFallback: "Если плеер не открылся (особенно для плейлистов), нажмите кнопку справа.",
+        ytHandle: "@talezontv • Видео пока не добавлены",
+        ytOpen: "Открыть на YouTube",
+        ytThumb: "Скоро",
+        ytSlotTitle: "Архив Talezon TV",
+        ytSlotSub: "Сказки и истории появятся здесь"
+      }
+    };
+
+    const DEFAULT_CLIP_SEC = 30;
+
+    const TALEZON_SLOTS = [
+      { cover: "masal1.jpg", alt: "Masal 1" },
+      { cover: "masal2.jpg", alt: "Masal 2" },
+      { cover: "masal3.jpg", alt: "Masal 3" }
+    ];
+
+    const TRACKS = [
+      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg", demo: "./audio/Ahdelikiz-new.mp3", youtube: "https://youtu.be/l2w0YgELLv0?si=i5SpT2U2M9LqpVbw" },
+      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg", demo: "./audio/AWinterFairyTale-new.mp3", youtube: "https://youtu.be/AseQiJmWG4I?si=dTH20RGuUiVqDW6N" },
+      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg", demo: "./audio/BasimdaKavakYelleri-new.mp3", youtube: "https://youtu.be/Jqe89M4x3fc?si=z5gAV1bv02Od3P0T" },
+      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg", demo: "./audio/DaughteroftheDawn-new.mp3", youtube: "https://youtu.be/O5AAueMW-kw?si=iMILysZsqbaSctgz" },
+      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg", demo: "./audio/dillosubito-new.mp3", youtube: "https://youtu.be/nhBI62ChpiE?si=uGLdHuCCamw0fYsP" },
+      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg", demo: "./audio/HappyNewYear-new.mp3", youtube: "https://youtu.be/-6ArFqVsgag?si=p35mHkxNCHj9qd4o" },
+      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg", demo: "./audio/iboughtahorseitkickedme-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_k9pWdUxuzRj4xQagLI60ejye_5zBuSzDc&si=i_uCP3smK8p3V3pM" },
+      { title: "Kısır Kısır / Kış Arkası", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg", demo: "./audio/kissarkisi-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kTSG0twUmaUHz577Q6AP7hBhs6vUk8yhg&si=XvKp5Xxj6APDxtSP" },
+      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerdeMiCasa.jpg", demo: "./audio/LaMujerdeMiCasa-new.mp3", youtube: "https://youtu.be/rEqCVU8yojM?si=HsLeVOK0mSyrY7Zf" },
+      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg", demo: "./audio/LaVedetteC'estToi-new.mp3", youtube: "https://youtu.be/M8FLrCBH-aI?si=zpfBioAh092vxcSG" },
+      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", demo: "./audio/Lebleujusqu'auxépaules-new.mp3", youtube: "https://youtu.be/6Kblip3HgQ8?si=1VAmcCXrlO1ja4Sl" },
+      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg", demo: "./audio/MiHombreMiHogar-new.mp3", youtube: "https://youtu.be/mUNm7yr6D4M?si=_a5Ydo2IOUSt_H65" },
+      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg", demo: "./audio/Monchatcâlin-new.mp3", youtube: "https://youtu.be/XP_pF2uXVN0?si=lzhWmSOhu-IyhzFP" },
+      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg", demo: "./audio/Nonscordarmi-new.mp3", youtube: "https://youtu.be/Yl7ONbb6G1I?si=hyXHWAwhdK9Bbs-S" },
+      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg", demo: "./audio/Okendinibiliyor-new.mp3", youtube: "https://youtu.be/A54BoqSipxQ?si=esg-ESG92blQtwc-" },
+      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg", demo: "./audio/PrimeraChispa-new.mp3", youtube: "https://youtu.be/V-MuxtYCmFU?si=CdBtx7HL1O79TlLl" },
+      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg", demo: "./audio/sayitnow-new.mp3", youtube: "https://youtu.be/PryqQskZeN0?si=Tw2KMfOfd_2kqxcr" },
+      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg", demo: "./audio/schastevprazdnike-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kNBoYFRl94jLCB2XOrbyfY6YHMJXm0T_o&si=s7MGEVMnAsU3vfdh" },
+      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg", demo: "./audio/SeninMasalin-new.mp3", youtube: "https://youtu.be/QK8_PCljZN8?si=FGxCQcxkauFmXAw7" },
+      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", demo: "./audio/Sevgisonsuzbiryol-new.mp3", youtube: "https://youtu.be/tmcQJQPeQHQ?si=DLczv6KP9qTcAd-b" },
+      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg", demo: "./audio/StarringYou-new.mp3", youtube: "https://youtu.be/aePI5rggz1g?si=nsN9EGUqZ_DMFszd" },
+      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg", demo: "./audio/SueñodeInvierno-new.mp3", youtube: "https://youtu.be/0UKTl-4anGQ?si=f48nCfWWHH6ujw-Y" },
+      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg", demo: "./audio/TelefonaBak-new.mp3", youtube: "https://youtu.be/FIb8aj7iod8?si=n4vCSU5_9HLJUHoL" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", demo: "./audio/tupeuxetreheureuxtumasperdu-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_lEflYRZfxfbafXGRD3CS8xLIy5-bLKC_A&si=euiqf-qrMqjuiErh" },
+      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg", demo: "./audio/UmCafeUmaFlor-new.mp3", youtube: "https://youtu.be/B4vrHuxaQts?si=Q8zXrCquKCNP-dxC" },
+      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg", demo: "./audio/UzaktaDurma-new.mp3", youtube: "https://youtu.be/jp505Wzhqf4?si=0n0TEt8zE9PgNb3r" },
+      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg", demo: "./audio/wheressupermannow-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_nXWujRmHe_EA1WAtfM6bJng7RafBxzEGw&si=lWrnxc-1FQ2OJdiu" },
+      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg", demo: "./audio/Ахтестарыедни-new.mp3", youtube: "https://youtu.be/qmClFUfYDhs?si=VZoOtNQ-hwdGlET9" },
+      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg", demo: "./audio/ТебяНет-new.mp3", youtube: "https://youtu.be/xIkGLSvohQ0?si=z57__JPkcAOZMO24" },
+      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", demo: "./audio/ЧеловекРусскаяНародная-new.mp3", youtube: "https://youtu.be/f63DLfqXAtU?si=-mj_bO-ub0ozDpk1" }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
+    if (!UI[currentLang]) currentLang = "tr";
+    let currentProject = "all";
+    let activeTrackIndex = -1;
+    let activeClipSec = DEFAULT_CLIP_SEC;
+    let displayOrder = TRACKS.map((_, i) => i);
+    const missingSet = new Set();
+
+    const audio = document.getElementById("audioEngine");
+    const playerBar = document.getElementById("playerBar");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerSub = document.getElementById("playerSub");
+    const playerSeek = document.getElementById("playerSeek");
+    const playerYtLink = document.getElementById("playerYtLink");
+    const togglePlayBtn = document.getElementById("togglePlayBtn");
+
+    const ytModal = document.getElementById("ytModal");
+    const ytIframe = document.getElementById("ytIframe");
+    const ytModalTitle = document.getElementById("ytModalTitle");
+    const ytModalExternal = document.getElementById("ytModalExternal");
+    const ytFallbackText = document.getElementById("ytFallbackText");
+
+    function toYouTubeEmbedUrl(rawUrl) {
+      if (!rawUrl) return null;
+      try {
+        const url = new URL(rawUrl);
+        if (url.hostname.includes("youtu.be")) {
+          const id = url.pathname.replace("/", "").trim();
+          return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : null;
+        }
+        const v = url.searchParams.get("v");
+        if (v) {
+          return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0`;
+        }
+        const list = url.searchParams.get("list");
+        if (list) {
+          return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}&autoplay=1`;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function openYouTubePlayer(track) {
+      if (!track || !track.youtube) return;
+      stopDemo();
+      const embedUrl = toYouTubeEmbedUrl(track.youtube);
+      ytModalTitle.textContent = `${track.title} (${track.lang})`;
+      ytModalExternal.href = track.youtube;
+      ytIframe.src = embedUrl || "";
+      ytModal.classList.add("open");
+    }
+
+    function closeYouTubePlayer() {
+      ytModal.classList.remove("open");
+      ytIframe.src = "";
+    }
+
+    document.getElementById("ytModalClose").addEventListener("click", closeYouTubePlayer);
+    ytModal.addEventListener("click", (e) => {
+      if (e.target === ytModal) closeYouTubePlayer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ytModal.classList.contains("open")) closeYouTubePlayer();
+    });
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function syncPlayerYoutubeLink(track) {
+      if (track && track.youtube) {
+        playerYtLink.href = track.youtube;
+        playerYtLink.textContent = UI[currentLang].listenFull;
+        playerYtLink.hidden = false;
+        playerYtLink.onclick = (e) => {
+          e.preventDefault();
+          openYouTubePlayer(track);
+        };
+      } else {
+        playerYtLink.removeAttribute("href");
+        playerYtLink.onclick = null;
+        playerYtLink.hidden = true;
+      }
+    }
+
+    function stopDemo() {
+      audio.pause();
+      audio.currentTime = 0;
+      activeTrackIndex = -1;
+      playerBar.classList.remove("active");
+      syncPlayerYoutubeLink(null);
+      document.querySelectorAll(".card.playing").forEach((el) => el.classList.remove("playing"));
+      renderCardsActiveState();
+    }
+
+    function playTrackDemo(index) {
+      const track = TRACKS[index];
+      if (!track || !track.demo) return;
+
+      if (activeTrackIndex === index && !audio.paused) {
+        audio.pause();
+        togglePlayBtn.textContent = "▶";
+        return;
+      }
+
+      activeTrackIndex = index;
+      activeClipSec = track.clipSec || DEFAULT_CLIP_SEC;
+      playerSeek.max = activeClipSec;
+      playerSeek.value = 0;
+      playerTitle.textContent = `${track.title} (${track.lang})`;
+      playerSub.textContent = `00:00 / ${fmt(activeClipSec)}`;
+      syncPlayerYoutubeLink(track);
+      playerBar.classList.add("active");
+
+      audio.src = encodeURI(track.demo);
+      audio.currentTime = track.clipStart || 0;
+      audio.play().then(() => {
+        togglePlayBtn.textContent = "❚❚";
+        renderCardsActiveState();
+      }).catch(() => {
+        togglePlayBtn.textContent = "▶";
+      });
+    }
+
+    function renderCardsActiveState() {
+      document.querySelectorAll(".card[data-index]").forEach((card) => {
+        const idx = Number(card.dataset.index);
+        const isPlaying = idx === activeTrackIndex && !audio.paused;
+        card.classList.toggle("playing", idx === activeTrackIndex);
+        const pill = card.querySelector(".demo-pill");
+        if (pill) {
+          const track = TRACKS[idx];
+          const ui = UI[currentLang];
+          pill.textContent = !track.demo ? ui.noDemo : (isPlaying ? `❚❚ ${ui.demoPlaying}` : `▶ ${ui.demoReady}`);
+        }
+      });
+    }
+
+    function shuffleOrder() {
+      stopDemo();
+      for (let i = displayOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [displayOrder[i], displayOrder[j]] = [displayOrder[j], displayOrder[i]];
+      }
+      render();
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (activeTrackIndex < 0) return;
+      const start = TRACKS[activeTrackIndex].clipStart || 0;
+      const elapsed = audio.currentTime - start;
+      if (elapsed >= activeClipSec) {
+        stopDemo();
+        return;
+      }
+      playerSeek.value = elapsed;
+      playerSub.textContent = `${fmt(elapsed)} / ${fmt(activeClipSec)}`;
+    });
+
+    audio.addEventListener("pause", () => {
+      togglePlayBtn.textContent = "▶";
+      renderCardsActiveState();
+    });
+
+    audio.addEventListener("play", () => {
+      togglePlayBtn.textContent = "❚❚";
+      renderCardsActiveState();
+    });
+
+    audio.addEventListener("ended", stopDemo);
+
+    playerSeek.addEventListener("input", () => {
+      if (activeTrackIndex < 0) return;
+      const start = TRACKS[activeTrackIndex].clipStart || 0;
+      audio.currentTime = start + Number(playerSeek.value);
+    });
+
+    togglePlayBtn.addEventListener("click", () => {
+      if (activeTrackIndex < 0) return;
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", stopDemo);
+    document.getElementById("shuffleBtn").addEventListener("click", shuffleOrder);
+
+    function renderTalezonYouTube(ui) {
+      return `
+        <section class="yt-shell">
+          <div class="yt-banner">
+            <div class="yt-channel">
+              <div class="yt-avatar">▶</div>
+              <div>
+                <h2 class="yt-name">Talezon TV</h2>
+                <p class="yt-handle">${ui.ytHandle}</p>
+              </div>
+            </div>
+            <a class="yt-open" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">${ui.ytOpen}</a>
+          </div>
+          <div class="yt-grid">
+            ${TALEZON_SLOTS.map((slot) => `
+              <a class="yt-placeholder" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">
+                <div class="yt-thumb has-image">
+                  <img
+                    src="./${encodeURI(slot.cover)}"
+                    alt="${slot.alt}"
+                    onload="this.parentElement.classList.add('has-image')"
+                    onerror="this.parentElement.classList.remove('has-image'); this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${ui.ytThumb}' }));"
+                  />
+                </div>
+                <p class="yt-title">${ui.ytSlotTitle}</p>
+                <p class="yt-sub">${ui.ytSlotSub}</p>
+              </a>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const ui = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = ui.title;
+      document.getElementById("siteTitle").textContent = ui.brand;
+      document.getElementById("filterAll").textContent = ui.all;
+      document.getElementById("shuffleBtn").textContent = ui.shuffle;
+      ytFallbackText.textContent = ui.ytFallback;
+
+      const bioLink = document.getElementById("bioNavLink");
+      bioLink.textContent = ui.bio;
+      bioLink.href = `./bio.html?lang=${currentLang}`;
+
+      if (activeTrackIndex >= 0) {
+        syncPlayerYoutubeLink(TRACKS[activeTrackIndex]);
+      }
+
+      document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.project === currentProject);
+      });
+
+      const container = document.getElementById("viewContainer");
+      container.innerHTML = "";
+
+      if (currentProject === "Talezon TV") {
+        container.innerHTML = renderTalezonYouTube(ui);
+        updateMissing();
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      displayOrder.forEach((idx) => {
+        const track = TRACKS[idx];
+        if (currentProject !== "all" && track.project !== currentProject) return;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.index = String(idx);
+
+        const img = document.createElement("img");
+        img.src = `./${encodeURI(track.cover)}`;
+        img.alt = track.title;
+        img.addEventListener("error", () => {
+          missingSet.add(track.cover);
+          updateMissing();
+        });
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const projectEl = document.createElement("div");
+        projectEl.className = "project";
+        projectEl.textContent = track.project;
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "title";
+        titleEl.textContent = track.title;
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "meta";
+        metaEl.textContent = track.lang;
+
+        const rowEl = document.createElement("div");
+        rowEl.className = "demo-row";
+
+        const pillEl = document.createElement("span");
+        pillEl.className = "demo-pill";
+        pillEl.textContent = !track.demo ? ui.noDemo : `▶ ${ui.demoReady}`;
+        rowEl.appendChild(pillEl);
+
+        if (track.youtube) {
+          const ytLink = document.createElement("a");
+          ytLink.className = "yt-card-link";
+          ytLink.href = track.youtube;
+          ytLink.target = "_blank";
+          ytLink.rel = "noopener noreferrer";
+          ytLink.textContent = ui.listenFull;
+          ytLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openYouTubePlayer(track);
+          });
+          rowEl.appendChild(ytLink);
+        }
+
+        body.append(projectEl, titleEl, metaEl, rowEl);
+
+        card.addEventListener("click", () => playTrackDemo(idx));
+        card.append(img, body);
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+      renderCardsActiveState();
+      updateMissing();
+    }
+
+    function updateMissing() {
+      const el = document.getElementById("missingCovers");
+      el.textContent = missingSet.size ? UI[currentLang].missing + Array.from(missingSet).join(", ") : "";
+    }
+
+    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem("site_lang", currentLang);
+        missingSet.clear();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentProject = btn.dataset.project;
+        render();
+      });
+    });
+
+    shuffleOrder();
+  </script>
+</body>
+</html>
