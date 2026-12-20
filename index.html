@@ -3,35 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Songolog — Özgeçmiş, Yazılar ve Üretimler</title>
+  <title>R. EREN – Özgeçmiş, Yazılar ve Üretimler</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #0f1216;
       color: #eef2f6;
       max-width: 780px;
-      margin: 48px auto;
-      padding: 0 20px;
-      line-height: 1.7;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+      line-height: 1.75;
     }
-    h1 { color: #d9a441; margin-bottom: 8px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      color: #d9a441;
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 0.3px;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: #1a2028;
+      color: #cbd5e1;
+      border: 1px solid #2d3748;
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      border-color: #d9a441;
+      color: #eef2f6;
+    }
+    .lang-btn.active {
+      background: #d9a441;
+      color: #0f1216;
+      border-color: #d9a441;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin: 0 0 28px;
+    }
     .box {
-      background: #171c22;
-      border: 1px solid #262e38;
-      border-radius: 12px;
-      padding: 20px;
-      margin-top: 24px;
+      background: #171c23;
+      border: 1px solid #262e3a;
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    .box h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+    .box p {
+      margin: 0 0 14px;
+      color: #d8dee6;
+    }
+    .box p:last-child {
+      margin-bottom: 0;
+    }
+    .tagline {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #262e3a;
+      color: #d9a441 !important;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      background: #171c23;
+      border: 1px solid #262e3a;
+      border-radius: 14px;
+      padding: 22px;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #d9a441;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      color: #d9a441;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.55;
     }
   </style>
 </head>
 <body>
-  <h1>Songolog</h1>
-  <p>Gazetecilik, editörlük ve basın danışmanlığı geçmişini; çok dilli şarkılar, anlatılar ve fikir yazılarıyla buluşturan yayın sayfası.</p>
 
-  <div class="box">
-    <h2>Hakkımda</h2>
-    <p>Erzurumlu bir babanın ve Çankırılı bir annenin sekiz çocuğunun yedincisi olarak Ankara’da dünyaya geldim. İlkokuldan liseye kadar Ankara’da okuduktan sonra yükseköğrenimimi gazetecilik alanında sürdürmek üzere Rusya’ya gittim. Eğitimimin ardından İstanbul ve Ankara’da muhabirlik, editörlük, basın danışmanlığı ve internet haberciliği alanlarında çalıştım.</p>
-    <p>Bugün bireysel ve ekip bazlı projelerle üretim çizgimi sürdürüyorum.</p>
-  </div>
+  <header>
+    <h1>Songolog</h1>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('tr')">TR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+  </header>
+
+  <p class="subtitle" id="subtitle"></p>
+
+  <section class="box">
+    <h2 id="about-title"></h2>
+    <div id="about-body"></div>
+    <p class="tagline" id="tagline"></p>
+  </section>
+
+  <section class="projects">
+    <!-- Talezon TV bağlantısını aşağıya yapıştırabilirsin -->
+    <a class="card" href="https://www.youtube.com/" target="_blank" rel="noopener">
+      <h3>Talezon TV</h3>
+      <p id="talezon-desc"></p>
+    </a>
+
+    <!-- Songolog YouTube/Spotify bağlantısını aşağıya yapıştırabilirsin -->
+    <a class="card" href="https://www.youtube.com/" target="_blank" rel="noopener">
+      <h3>Songolog</h3>
+      <p id="songolog-desc"></p>
+    </a>
+  </section>
+
+  <script>
+    const content = {
+      tr: {
+        title: "Songolog – Özgeçmiş, Yazılar ve Üretimler",
+        subtitle: "Gazetecilik, editörlük ve basın danışmanlığı geçmişini; çok dilli şarkılar, anlatılar ve fikir yazılarıyla buluşturan yayın sayfası.",
+        aboutTitle: "Hakkımda",
+        aboutBody: `
+          <p>Ankara'da, Erzurumlu bir babayla Çankırılı bir annenin sekiz çocuğundan yedincisi olarak dünyaya geldim. Kalabalık bir evde büyümek, bana dinlemeyi, gözlemlemeyi ve herkesin farklı bir hikâyesi olduğunu çok erken öğretti.</p>
+          <p>İlkokuldan liseye Ankara'da okudum. Gazetecilik fakültesi için bavulumu toplayıp Rusya'ya gittim; yabancı bir dilin ve başka bir kültürün içinde hem okumayı hem de dünyaya başka bir pencereden bakmayı öğrendim.</p>
+          <p>Mezun olunca yolum medyanın merkezi İstanbul'a düştü. Farklı kurumlarda çalıştım, haber odalarının temposunu yaşadım. Sonra aile hasreti beni yeniden Ankara'ya çağırdı. Burada muhabir ve editör olarak sahada da masada da çalıştım; bir dönem basın danışmanlığı yaptım. İnternet yazılı basının düzenini değiştirirken ben de bu dönüşümün içinde, internet haberciliğinde yer aldım.</p>
+          <p>Yıllarca olayları kelimelerle aktardım. Bugün aynı merakla kelimeleri melodiye, hayalleri animasyona dönüştürüyorum. Kendimi geliştirmek ve huzuru bulmak için çıktığım bu yolda yapay zekâyı bir araç olarak benimsedim; müzik ve animasyon başta olmak üzere bazen tek başıma, bazen ekiple üretiyorum. Talezon TV'de masalları şarkılarla buluşturuyor, Songolog'da kendi bestelerimi farklı dillerde ve farklı tarzlarda hayata geçiriyorum.</p>
+        `,
+        tagline: "Haber odasında gerçeği yazmıştım. Şimdi hayal gücünü sese ve görüntüye döküyorum.",
+        talezonDesc: "Masalları ve hikâyeleri şarkılarla, anlatılarla buluşturan YouTube kanalı.",
+        songologDesc: "Farklı dillerde ve farklı tarzlarda yazılmış özgün şarkıların ve bestelerin buluşma noktası."
+      },
+      en: {
+        title: "Songolog – Bio, Writings & Works",
+        subtitle: "A publishing space bringing a background in journalism, editing, and press consulting together with multilingual songs, narratives, and essays.",
+        aboutTitle: "About Me",
+        aboutBody: `
+          <p>I was born in Ankara as the seventh of eight children to a father from Erzurum and a mother from Çankırı. Growing up in a big, lively household taught me very early on how to listen, how to observe, and that everyone has a story of their own.</p>
+          <p>I went to school in Ankara from elementary through high school. For my journalism degree, I packed my suitcase and moved to Russia; living inside a foreign language and another culture taught me not only how to study, but also how to look at the world through a different window.</p>
+          <p>After graduating, my path led to Istanbul, the heart of the media. I worked at various outlets and lived the fast pace of newsrooms. Later, longing for family called me back to Ankara. There, I worked both in the field and at the desk as a reporter and editor, and spent a period as a press advisor. As the internet reshaped print media, I stepped right into that transformation, working in digital journalism.</p>
+          <p>For years, I captured events in words. Today, with the same curiosity, I turn words into melodies and dreams into animation. On this journey toward personal growth and peace of mind, I have embraced artificial intelligence as a creative tool; sometimes working solo, sometimes with a team, I produce mainly music and animation. On Talezon TV, I bring fairy tales and songs together, and on Songolog, I bring my own compositions to life in different languages and styles.</p>
+        `,
+        tagline: "In the newsroom, I wrote the truth. Now, I pour imagination into sound and vision.",
+        talezonDesc: "A YouTube channel bringing fairy tales and stories together with songs and narration.",
+        songologDesc: "A home for original songs and compositions brought to life across different languages and styles."
+      },
+      ru: {
+        title: "Songolog – Биография, статьи и проекты",
+        subtitle: "Издательская страница, объединяющая опыт журналистики, редактуры и пресс-консалтинга с многоязычными песнями, рассказами и эссе.",
+        aboutTitle: "Обо мне",
+        aboutBody: `
+          <p>Я родился в Анкаре — седьмым из восьми детей у отца из Эрзурума и матери из Чанкыры. Жизнь в большой, шумной семье с самого раннего возраста научила меня слушать, наблюдать и понимать, что у каждого человека есть своя история.</p>
+          <p>С первого класса до окончания лицея я учился в Анкаре. А потом собрал чемодан и уехал в Россию — поступать на факультет журналистики. Жизнь в чужой языковой и культурной среде научила меня не только учиться, но и смотреть на мир через другое окно.</p>
+          <p>После выпуска дорога привела меня в Стамбул — центр медиа. Я работал в разных редакциях и прочувствовал весь ритм новостных комнат. Со временем тоска по семье позвала меня обратно в Анкару. Здесь я работал и в поле, и за столом — репортёром и редактором, а какое-то время был пресс-консультантом. Когда интернет начал менять привычный мир печатной прессы, я оказался внутри этих перемен — в интернет-журналистике.</p>
+          <p>Годами я передавал события словами. Сегодня с тем же любопытством я превращаю слова в мелодии, а мечты — в анимацию. На этом пути, начатом ради саморазвития и внутреннего покоя, я принял искусственный интеллект как рабочий инструмент; в основном в музыке и анимации я творю иногда в одиночку, иногда в команде. На Talezon TV я соединяю сказки с песнями, а в Songolog воплощаю в жизнь собственные композиции на разных языках и в разных стилях.</p>
+        `,
+        tagline: "В редакции я писал правду. Теперь я облекаю воображение в звук и образ.",
+        talezonDesc: "YouTube-канал, соединяющий сказки и истории с песнями и повествованием.",
+        songologDesc: "Пространство для авторских песен и композиций на разных языках и в разных стилях."
+      }
+    };
+
+    function setLang(lang) {
+      const data = content[lang];
+      document.documentElement.lang = lang;
+      document.title = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("about-title").textContent = data.aboutTitle;
+      document.getElementById("about-body").innerHTML = data.aboutBody;
+      document.getElementById("tagline").textContent = data.tagline;
+      document.getElementById("talezon-desc").textContent = data.talezonDesc;
+      document.getElementById("songolog-desc").textContent = data.songologDesc;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent.toLowerCase() === lang);
+      });
+    }
+
+    setLang("tr");
+  </script>
 </body>
 </html>
