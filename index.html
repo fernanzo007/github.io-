@@ -67,6 +67,15 @@
     }
     .title { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
     .meta { font-size: 13px; color: #94a3b8; }
+    .empty {
+      grid-column: 1 / -1;
+      background: #161b22;
+      border: 1px dashed #2b3544;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      color: #94a3b8;
+    }
     .missing { margin-top: 24px; font-size: 13px; color: #fca5a5; }
   </style>
 </head>
@@ -92,22 +101,43 @@
 
   <script>
     const UI = {
-      tr: { title: "R. Eren — Üretimler", brand: "R. Eren", bio: "Biyografi", all: "Tümü", missing: "Eksik kapak dosyaları: " },
-      en: { title: "R. Eren — Releases", brand: "R. Eren", bio: "Bio", all: "All", missing: "Missing cover files: " },
-      ru: { title: "R. Eren — Работы", brand: "R. Eren", bio: "Биография", all: "Все", missing: "Не найденные обложки: " }
+      tr: {
+        title: "R. Eren — Üretimler",
+        brand: "R. Eren",
+        bio: "Biyografi",
+        all: "Tümü",
+        emptyTalezon: "Talezon TV bölümü şu an boş; içerikler daha sonra eklenecek.",
+        missing: "Eksik kapak dosyaları: "
+      },
+      en: {
+        title: "R. Eren — Releases",
+        brand: "R. Eren",
+        bio: "Bio",
+        all: "All",
+        emptyTalezon: "Talezon TV is empty for now; releases will be added later.",
+        missing: "Missing cover files: "
+      },
+      ru: {
+        title: "R. Eren — Работы",
+        brand: "R. Eren",
+        bio: "Биография",
+        all: "Все",
+        emptyTalezon: "Раздел Talezon TV пока пуст; материалы будут добавлены позже.",
+        missing: "Не найденные обложки: "
+      }
     };
 
     const TRACKS = [
       { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg" },
       { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg" },
-      { title: "Başımda Kavak Yelleri", project: "Talezon TV", lang: "TR", cover: "BasimdaKavakYelleri.jpg" },
+      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg" },
       { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerDeMiCasa.jpg" },
       { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "SevgiSonsuzBirYol.jpg" },
       { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg" },
       { title: "Ah Şu Eski Günler", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg" },
-      { title: "Tın Tın Kabacık", project: "Talezon TV", lang: "TR", cover: "TinTinKabacik.jpg" },
-      { title: "Çiçeklere Fısıldayan Kız", project: "Talezon TV", lang: "TR", cover: "CiceklereFisildayanKiz.jpg" },
-      { title: "Oğuz Kağan Destanı", project: "Talezon TV", lang: "TR", cover: "OguzKaganDestani.jpg" }
+      { title: "Tın Tın Kabacık", project: "Songolog", lang: "TR", cover: "TinTinKabacik.jpg" },
+      { title: "Çiçeklere Fısıldayan Kız", project: "Songolog", lang: "TR", cover: "CiceklereFisildayanKiz.jpg" },
+      { title: "Oğuz Kağan Destanı", project: "Songolog", lang: "TR", cover: "OguzKaganDestani.jpg" }
     ];
 
     const params = new URLSearchParams(location.search);
@@ -137,6 +167,15 @@
       const list = TRACKS.filter((t) => currentProject === "all" || t.project === currentProject);
       const grid = document.getElementById("grid");
       grid.innerHTML = "";
+
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = currentProject === "Talezon TV" ? ui.emptyTalezon : "";
+        grid.appendChild(empty);
+        updateMissing();
+        return;
+      }
 
       list.forEach((track) => {
         const card = document.createElement("article");
