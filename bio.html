@@ -3,178 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.Eren – Özgeçmiş, Yazılar ve Üretimler</title>
+  <title>Songolog &amp; Talezon TV — Bio</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0f1216;
-      color: #eef2f6;
-      max-width: 900px;
-      margin: 36px auto;
-      padding: 0 20px 80px;
-      line-height: 1.7;
+    :root {
+      --band-bg: #243433;
+      --band-accent: #d4af37;
+      --page-bg: #f4f3ef;
+      --card-bg: #ffffff;
+      --ink: #1e2423;
+      --muted: #5a6563;
+      --line: #e2e5e4;
     }
-    header {
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+
+    .bio-layout {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      background: var(--card-bg);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* Sol renk bandı */
+    .sidebar {
+      background: var(--band-bg);
+      color: #f2f5f4;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .avatar-wrap {
+      width: 156px;
+      height: 196px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--band-accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .identity {
+      text-align: center;
+    }
+
+    .identity h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .identity p {
+      font-size: 0.85rem;
+      color: #c8d3d1;
+      margin-top: 4px;
+    }
+
+    .side-section {
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+    }
+
+    .side-section h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--band-accent);
+      margin-bottom: 12px;
+    }
+
+    .links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .links-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #eef3f2;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .links-list a:hover {
+      background: rgba(212, 175, 55, 0.2);
+      transform: translateX(2px);
+    }
+
+    .links-list span.tag {
+      font-size: 0.74rem;
+      color: var(--band-accent);
+      opacity: 0.95;
+    }
+
+    /* Sağ ana biyografi alanı */
+    .main-bio {
+      padding: 38px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .top-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--band-bg);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .block h2 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: #eceeed;
+      padding: 6px 12px;
+      border-left: 4px solid var(--band-bg);
       margin-bottom: 12px;
     }
-    .left-nav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+
+    .block p {
+      color: var(--muted);
+      font-size: 0.98rem;
     }
-    h1 {
-      color: #d9a441;
-      margin: 0;
-      font-size: 2.2rem;
-      letter-spacing: 0.3px;
-    }
-    .lang-switch {
+
+    .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 8px;
     }
-    .btn {
-      background: #1a2028;
-      color: #cbd5e1;
-      border: 1px solid #2d3748;
-      border-radius: 8px;
-      padding: 6px 14px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
+
+    .chip {
+      font-size: 0.84rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #eef1f0;
+      color: var(--ink);
+      border: 1px solid var(--line);
     }
-    .btn:hover {
-      border-color: #d9a441;
-      color: #ffffff;
-    }
-    .btn.active {
-      background: #d9a441;
-      color: #0f1216;
-      border-color: #d9a441;
-    }
-    .subtitle {
-      color: #cbd5e1;
-      font-size: 1.02rem;
-      margin: 0 0 26px;
-    }
-    .box {
-      background: #171c23;
-      border: 1px solid #262e3a;
-      border-radius: 14px;
-      padding: 24px 26px;
-      margin-bottom: 24px;
-    }
-    .box h2 { margin: 0 0 12px; font-size: 1.3rem; color: #ffffff; }
-    .box p { margin: 0 0 12px; color: #d8dee6; }
-    .box p:last-child { margin-bottom: 0; }
-    .tagline {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #262e3a;
-      color: #d9a441 !important;
-      font-style: italic;
-      font-weight: 500;
+
+    @media (max-width: 800px) {
+      .bio-layout {
+        grid-template-columns: 1fr;
+      }
+      .main-bio {
+        padding: 26px 22px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="bio-layout">
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <!-- Repoya avatar.jpg yüklersen veya mevcut kapak/profil görselinin adını yazarsan görünür -->
+        <img src="./avatar.jpg" alt="Songolog ve Talezon TV profil fotoğrafı" />
+      </div>
 
-  <header>
-    <div class="left-nav">
-      <a class="btn" id="back-link" href="./index.html">← Vitrin</a>
-      <h1>R.Eren</h1>
-    </div>
-    <div class="lang-switch">
-      <button class="btn lang-btn active" data-lang="tr" onclick="setLang('tr')">TR</button>
-      <button class="btn lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-      <button class="btn lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
-    </div>
-  </header>
+      <div class="identity">
+        <h1>Songolog</h1>
+        <p>Çok Dilli Şarkılar &amp; Talezon TV</p>
+      </div>
 
-  <p class="subtitle" id="subtitle"></p>
+      <div class="side-section">
+        <h2>Sosyal &amp; Yayın</h2>
+        <ul class="links-list">
+          <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube — Songolog <span class="tag">Kanal</span></a></li>
+          <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube — Talezon TV <span class="tag">Masal</span></a></li>
+          <li><a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify <span class="tag">Yayın</span></a></li>
+          <li><a href="https://music.apple.com" target="_blank" rel="noopener">Apple Music <span class="tag">Yayın</span></a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram <span class="tag">Sosyal</span></a></li>
+        </ul>
+      </div>
+    </aside>
 
-  <section class="box">
-    <h2 id="about-title"></h2>
-    <div id="about-body"></div>
-    <p class="tagline" id="tagline"></p>
-  </section>
+    <main class="main-bio">
+      <div class="top-nav">
+        <span>Biyografi</span>
+        <a href="./index.html">← Parça Listesine Dön</a>
+      </div>
 
-  <script>
-    const content = {
-      tr: {
-        title: "R.Eren – Özgeçmiş, Yazılar ve Üretimler",
-        back: "← Vitrin",
-        subtitle: "Gazetecilik, editörlük ve basın danışmanlığı geçmişini; çok dilli şarkılar, anlatılar ve fikir yazılarıyla buluşturan yayın sayfası.",
-        aboutTitle: "Hakkımda",
-        aboutBody: `
-          <p>Ankara'da, Erzurumlu bir babayla Çankırılı bir annenin sekiz çocuğundan yedincisi olarak dünyaya geldim. Kalabalık bir evde büyümek, bana dinlemeyi, gözlemlemeyi ve herkesin farklı bir hikâyesi olduğunu çok erken öğretti.</p>
-          <p>İlkokuldan liseye Ankara'da okudum. Gazetecilik fakültesi için bavulumu toplayıp Rusya'ya gittim; yabancı bir dilin ve başka bir kültürün içinde hem okumayı hem de dünyaya başka bir pencereden bakmayı öğrendim.</p>
-          <p>Mezun olunca yolum medyanın merkezi İstanbul'a düştü. Farklı kurumlarda çalıştım, haber odalarının temposunu yaşadım. Sonra aile hasreti beni yeniden Ankara'ya çağırdı. Burada muhabir ve editör olarak sahada da masada da çalıştım; bir dönem basın danışmanlığı yaptım. İnternet yazılı basının düzenini değiştirirken ben de bu dönüşümün içinde, internet haberciliğinde yer aldım.</p>
-          <p>Yıllarca olayları kelimelerle aktardım. Bugün aynı merakla kelimeleri melodiye, hayalleri animasyona dönüştürüyorum. Kendimi geliştirmek ve huzuru bulmak için çıktığım bu yolda yapay zekâyı bir araç olarak benimsedim; müzik ve animasyon başta olmak üzere bazen tek başıma, bazen ekiple üretiyorum. Talezon TV'de masalları şarkılarla buluşturuyor, Songolog'da kendi bestelerimi farklı dillerde ve farklı tarzlarda hayata geçiriyorum.</p>
-        `,
-        tagline: "Haber odasında gerçeği yazmıştım. Şimdi hayal gücünü sese ve görüntüye döküyorum."
-      },
-      en: {
-        title: "R.Eren – Bio, Writings & Works",
-        back: "← Showcase",
-        subtitle: "A publishing space bringing a background in journalism, editing, and press consulting together with multilingual songs, narratives, and essays.",
-        aboutTitle: "About Me",
-        aboutBody: `
-          <p>I was born in Ankara as the seventh of eight children to a father from Erzurum and a mother from Çankırı. Growing up in a big, lively household taught me very early on how to listen, how to observe, and that everyone has a story of their own.</p>
-          <p>I went to school in Ankara from elementary through high school. For my journalism degree, I packed my suitcase and moved to Russia; living inside a foreign language and another culture taught me not only how to study, but also how to look at the world through a different window.</p>
-          <p>After graduating, my path led to Istanbul, the heart of the media. I worked at various outlets and lived the fast pace of newsrooms. Later, longing for family called me back to Ankara. There, I worked both in the field and at the desk as a reporter and editor, and spent a period as a press advisor. As the internet reshaped print media, I stepped right into that transformation, working in digital journalism.</p>
-          <p>For years, I captured events in words. Today, with the same curiosity, I turn words into melodies and dreams into animation. On this journey toward personal growth and peace of mind, I have embraced artificial intelligence as a creative tool; sometimes working solo, sometimes with a team, I produce mainly music and animation. On Talezon TV, I bring fairy tales and songs together, and on Songolog, I bring my own compositions to life in different languages and styles.</p>
-        `,
-        tagline: "In the newsroom, I wrote the truth. Now, I pour imagination into sound and vision."
-      },
-      ru: {
-        title: "R.Eren – Биография, статьи и проекты",
-        back: "← Витрина",
-        subtitle: "Издательская страница, объединяющая опыт журналистики, редактуры и пресс-консалтинга с многоязычными песнями, рассказами и эссе.",
-        aboutTitle: "Обо мне",
-        aboutBody: `
-          <p>Я родился в Анкаре — седьмым из восьми детей у отца из Эрзурума и матери из Чанкыры. Жизнь в большой, шумной семье с самого раннего возраста научила меня слушать, наблюдать и понимать, что у каждого человека есть своя история.</p>
-          <p>С первого класса до окончания лицея я учился в Анкаре. А потом собрал чемодан и уехал в Россию — поступать на факультет журналистики. Жизнь в чужой языковой и культурной среде научила меня не только учиться, но и смотреть на мир через другое окно.</p>
-          <p>После выпуска дорога привела меня в Стамбул — центр медиа. Я работал в разных редакциях и прочувствовал весь ритм новостных комнат. Со временем тоска по семье позвала меня обратно в Анкару. Здесь я работал и в поле, и за столом — репортёром и редактором, а какое-то время был пресс-консультантом. Когда интернет начал менять привычный мир печатной прессы, я оказался внутри этих перемен — в интернет-журналистике.</p>
-          <p>Годами я передавал события словами. Сегодня с тем же любопытством я превращаю слова в мелодии, а мечты — в анимацию. На этом пути, начатом ради саморазвития и внутреннего покоя, я принял искусственный интеллект как рабочий инструмент; в основном в музыке и анимации я творю иногда в одиночку, иногда в команде. На Talezon TV я соединяю сказки с песнями, а в Songolog воплощаю в жизнь собственные композиции на разных языках и в разных стилях.</p>
-        `,
-        tagline: "В редакции я писал правду. Теперь я облекаю воображение в звук и образ."
-      }
-    };
+      <section class="block">
+        <h2>Hakkında</h2>
+        <p>
+          Söz ve besteleri bana ait, yapay zeka destekli üretimle şekillenen çok dilli şarkı projesi
+          <strong>Songolog</strong> ile anlatı ve müzikal masal kanalı <strong>Talezon TV</strong>'nin
+          ortak vitrini. Odakta İngilizce, İspanyolca, Türkçe ve Rusça başta olmak üzere farklı
+          dillerde kısa önizlemeler ve tam yayınlar yer alır.
+        </p>
+      </section>
 
-    const params = new URLSearchParams(location.search);
-    let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
-    if (!content[currentLang]) currentLang = "tr";
+      <section class="block">
+        <h2>Projeler</h2>
+        <p>
+          <strong>Songolog:</strong> Diller arası katalog ve DistroKid üzerinden dijital platform dağıtımı.
+          <br />
+          <strong>Talezon TV:</strong> Yetişkinlere yönelik anlatı ve müzikal hikâye serileri.
+        </p>
+      </section>
 
-    function setLang(lang) {
-      currentLang = content[lang] ? lang : "tr";
-      localStorage.setItem("site_lang", currentLang);
-      const data = content[currentLang];
-
-      document.documentElement.lang = currentLang;
-      document.title = data.title;
-      document.getElementById("back-link").textContent = data.back;
-      document.getElementById("back-link").href = `./index.html?lang=${currentLang}`;
-      document.getElementById("subtitle").textContent = data.subtitle;
-      document.getElementById("about-title").textContent = data.aboutTitle;
-      document.getElementById("about-body").innerHTML = data.aboutBody;
-      document.getElementById("tagline").textContent = data.tagline;
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-    }
-
-    setLang(currentLang);
-  </script>
+      <section class="block">
+        <h2>Diller &amp; Odak</h2>
+        <div class="chips">
+          <span class="chip">Türkçe</span>
+          <span class="chip">English</span>
+          <span class="chip">Español</span>
+          <span class="chip">Русский</span>
+          <span class="chip">Français</span>
+          <span class="chip">Italiano</span>
+          <span class="chip">Português</span>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
