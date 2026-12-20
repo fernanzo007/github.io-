@@ -51,8 +51,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
     }
 
     .avatar-wrap {
@@ -72,6 +80,32 @@
       object-fit: cover;
       object-position: center top;
       display: block;
+    }
+
+    .photo-socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 260px;
+    }
+
+    .photo-socials a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f3f6f5;
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 18, 22, 0.42);
+      border: 1px solid rgba(217, 164, 65, 0.35);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .photo-socials a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--page-bg);
     }
 
     .identity {
@@ -256,8 +290,16 @@
 
   <div class="sheet">
     <aside class="sidebar">
-      <div class="avatar-wrap">
-        <img src="./resim.png" alt="R.Eren profil fotoğrafı" />
+      <div class="avatar-block">
+        <div class="avatar-wrap">
+          <img src="./resim.png" alt="R.Eren profil fotoğrafı" />
+        </div>
+        <div class="photo-socials" aria-label="Songolog sosyal ve yayın bağlantıları">
+          <a href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer">Apple Music</a>
+          <a href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
       </div>
 
       <div class="identity">
@@ -268,11 +310,12 @@
       <div class="side-box">
         <h2 id="links-title"></h2>
         <ul class="link-rows">
-          <li><a href="https://www.youtube.com/@Songolog" target="_blank" rel="noopener">Songolog <span class="link-tag">YouTube</span></a></li>
-          <li><a href="https://www.youtube.com/@TalezonTV" target="_blank" rel="noopener">Talezon TV <span class="link-tag">YouTube</span></a></li>
-          <li><a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify <span class="link-tag">Audio</span></a></li>
-          <li><a href="https://music.apple.com" target="_blank" rel="noopener">Apple Music <span class="link-tag">Audio</span></a></li>
-          <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram <span class="link-tag">Social</span></a></li>
+          <li><a href="https://www.youtube.com/@Songolog" target="_blank" rel="noopener noreferrer">Songolog <span class="link-tag">YouTube</span></a></li>
+          <li><a href="https://www.youtube.com/@TalezonTV" target="_blank" rel="noopener noreferrer">Talezon TV <span class="link-tag">YouTube</span></a></li>
+          <li><a href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer">Spotify <span class="link-tag">Audio</span></a></li>
+          <li><a href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer">Apple Music <span class="link-tag">Audio</span></a></li>
+          <li><a href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer">Instagram <span class="link-tag">Social</span></a></li>
+          <li><a href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer">Facebook <span class="link-tag">Social</span></a></li>
         </ul>
       </div>
     </aside>
