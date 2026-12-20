@@ -489,4 +489,121 @@
 
     function render() {
       const ui = UI[currentLang];
-      document.document
+      document.documentElement.lang = currentLang;
+      document.title = ui.title;
+      document.getElementById("siteTitle").textContent = ui.brand;
+      document.getElementById("filterAll").textContent = ui.all;
+
+      const bioLink = document.getElementById("bioNavLink");
+      bioLink.textContent = ui.bio;
+      bioLink.href = `./bio.html?lang=${currentLang}`;
+
+      if (activeTrackIndex >= 0) {
+        syncPlayerYoutubeLink(TRACKS[activeTrackIndex]);
+      }
+
+      document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.project === currentProject);
+      });
+
+      const container = document.getElementById("viewContainer");
+      container.innerHTML = "";
+
+      if (currentProject === "Talezon TV") {
+        container.innerHTML = renderTalezonYouTube(ui);
+        updateMissing();
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      TRACKS.forEach((track, idx) => {
+        if (currentProject !== "all" && track.project !== currentProject) return;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.index = String(idx);
+
+        const img = document.createElement("img");
+        img.src = `./${encodeURI(track.cover)}`;
+        img.alt = track.title;
+        img.addEventListener("error", () => {
+          missingSet.add(track.cover);
+          updateMissing();
+        });
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const projectEl = document.createElement("div");
+        projectEl.className = "project";
+        projectEl.textContent = track.project;
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "title";
+        titleEl.textContent = track.title;
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "meta";
+        metaEl.textContent = track.lang;
+
+        const rowEl = document.createElement("div");
+        rowEl.className = "demo-row";
+
+        const pillEl = document.createElement("span");
+        pillEl.className = "demo-pill";
+        pillEl.textContent = !track.demo ? ui.noDemo : `▶ ${ui.demoReady}`;
+        rowEl.appendChild(pillEl);
+
+        if (track.youtube) {
+          const ytLink = document.createElement("a");
+          ytLink.className = "yt-card-link";
+          ytLink.href = track.youtube;
+          ytLink.target = "_blank";
+          ytLink.rel = "noopener noreferrer";
+          ytLink.textContent = ui.listenFull;
+          ytLink.addEventListener("click", (e) => e.stopPropagation());
+          rowEl.appendChild(ytLink);
+        }
+
+        body.append(projectEl, titleEl, metaEl, rowEl);
+
+        card.addEventListener("click", () => playTrackDemo(idx));
+        card.append(img, body);
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+      renderCardsActiveState();
+      updateMissing();
+    }
+
+    function updateMissing() {
+      const el = document.getElementById("missingCovers");
+      el.textContent = missingSet.size ? UI[currentLang].missing + Array.from(missingSet).join(", ") : "";
+    }
+
+    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem("site_lang", currentLang);
+        missingSet.clear();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentProject = btn.dataset.project;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
