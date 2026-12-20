@@ -10,17 +10,17 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #0f1216;
       color: #eef2f6;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 20px 60px;
-      line-height: 1.75;
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 20px 80px;
+      line-height: 1.7;
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 12px;
     }
     h1 {
@@ -29,11 +29,12 @@
       font-size: 2.2rem;
       letter-spacing: 0.3px;
     }
-    .lang-switch {
+    .lang-switch, .platform-switch, .filter-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .lang-btn {
+    .btn {
       background: #1a2028;
       color: #cbd5e1;
       border: 1px solid #2d3748;
@@ -44,41 +45,42 @@
       font-size: 0.9rem;
       transition: all 0.2s ease;
     }
-    .lang-btn:hover {
+    .btn:hover {
       border-color: #d9a441;
-      color: #eef2f6;
+      color: #ffffff;
     }
-    .lang-btn.active {
+    .btn.active {
       background: #d9a441;
       color: #0f1216;
       border-color: #d9a441;
     }
+    .platform-btn.active[data-platform="youtube"] {
+      background: #ff0000;
+      border-color: #ff0000;
+      color: #ffffff;
+    }
+    .platform-btn.active[data-platform="spotify"] {
+      background: #1db954;
+      border-color: #1db954;
+      color: #0b0e11;
+    }
     .subtitle {
       color: #cbd5e1;
-      font-size: 1.05rem;
-      margin: 0 0 28px;
+      font-size: 1.02rem;
+      margin: 0 0 26px;
     }
     .box {
       background: #171c23;
       border: 1px solid #262e3a;
       border-radius: 14px;
-      padding: 26px 28px;
+      padding: 24px 26px;
       margin-bottom: 24px;
     }
-    .box h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      color: #ffffff;
-    }
-    .box p {
-      margin: 0 0 14px;
-      color: #d8dee6;
-    }
-    .box p:last-child {
-      margin-bottom: 0;
-    }
+    .box h2 { margin: 0 0 12px; font-size: 1.3rem; color: #ffffff; }
+    .box p { margin: 0 0 12px; color: #d8dee6; }
+    .box p:last-child { margin-bottom: 0; }
     .tagline {
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid #262e3a;
       color: #d9a441 !important;
@@ -89,6 +91,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
+      margin-bottom: 34px;
     }
     .card {
       display: block;
@@ -96,24 +99,146 @@
       background: #171c23;
       border: 1px solid #262e3a;
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       color: inherit;
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #d9a441;
+    .card:hover { transform: translateY(-2px); border-color: #d9a441; }
+    .card h3 { margin: 0 0 6px; color: #d9a441; font-size: 1.15rem; }
+    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; line-height: 1.5; }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .card h3 {
-      margin: 0 0 8px;
-      color: #d9a441;
-      font-size: 1.15rem;
+    .showcase-top h2 { margin: 0; font-size: 1.4rem; color: #ffffff; }
+    .showcase-shell {
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #262e3a;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .card p {
+
+    .showcase-shell.mode-youtube {
+      background: #0f0f0f;
+      border-color: #2c2c2c;
+    }
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .yt-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .yt-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1f1f1f;
+    }
+    .yt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .yt-card:hover .yt-thumb img { transform: scale(1.03); }
+    .yt-lang {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .yt-title {
       margin: 0;
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      line-height: 1.55;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f1f1f1;
+      line-height: 1.35;
+    }
+    .yt-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: #aaaaaa;
+    }
+
+    .showcase-shell.mode-spotify {
+      background: linear-gradient(180deg, #1b2f21 0%, #121212 180px);
+      border-color: #243b2a;
+    }
+    .sp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .sp-row {
+      display: grid;
+      grid-template-columns: 32px 52px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+    .sp-row:hover { background: rgba(255, 255, 255, 0.08); }
+    .sp-num {
+      color: #a7a7a7;
+      font-size: 0.92rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .sp-cover {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #282828;
+      display: block;
+    }
+    .sp-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .sp-artist {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: #b3b3b3;
+    }
+    .sp-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1db954;
+      border: 1px solid rgba(29, 185, 84, 0.4);
+      border-radius: 999px;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+    @media (max-width: 520px) {
+      .sp-row { grid-template-columns: 48px 1fr auto; }
+      .sp-num { display: none; }
     }
   </style>
 </head>
@@ -122,9 +247,9 @@
   <header>
     <h1>R.Eren</h1>
     <div class="lang-switch">
-      <button class="lang-btn active" onclick="setLang('tr')">TR</button>
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="btn lang-btn active" data-lang="tr" onclick="setLang('tr')">TR</button>
+      <button class="btn lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
     </div>
   </header>
 
@@ -141,11 +266,25 @@
       <h3>Talezon TV</h3>
       <p id="talezon-desc"></p>
     </a>
-
     <a class="card" href="https://www.youtube.com/@songolog" target="_blank" rel="noopener">
       <h3>Songolog</h3>
       <p id="songolog-desc"></p>
     </a>
+  </section>
+
+  <section>
+    <div class="showcase-top">
+      <h2 id="archive-title"></h2>
+      <div class="platform-switch">
+        <button class="btn platform-btn active" data-platform="youtube" onclick="setPlatform('youtube')">YouTube</button>
+        <button class="btn platform-btn" data-platform="spotify" onclick="setPlatform('spotify')">Spotify</button>
+      </div>
+    </div>
+
+    <div class="showcase-shell mode-youtube" id="showcase-shell">
+      <div class="filter-bar" id="filter-bar"></div>
+      <div id="tracks-container"></div>
+    </div>
   </section>
 
   <script>
@@ -162,7 +301,11 @@
         `,
         tagline: "Haber odasında gerçeği yazmıştım. Şimdi hayal gücünü sese ve görüntüye döküyorum.",
         talezonDesc: "Masalları ve hikâyeleri şarkılarla, anlatılarla buluşturan YouTube kanalı.",
-        songologDesc: "Farklı dillerde ve farklı tarzlarda yazılmış özgün şarkıların ve bestelerin buluşma noktası."
+        songologDesc: "Farklı dillerde ve farklı tarzlarda yazılmış özgün şarkıların ve bestelerin buluşma noktası.",
+        archiveTitle: "Songolog Vitrini",
+        filters: { all: "Tümü", tr: "TR", en: "EN", ru: "RU", other: "Diğer" },
+        ytSub: "Songolog • YouTube'da izle",
+        spSub: "Songolog"
       },
       en: {
         title: "R.Eren – Bio, Writings & Works",
@@ -176,7 +319,11 @@
         `,
         tagline: "In the newsroom, I wrote the truth. Now, I pour imagination into sound and vision.",
         talezonDesc: "A YouTube channel bringing fairy tales and stories together with songs and narration.",
-        songologDesc: "A home for original songs and compositions brought to life across different languages and styles."
+        songologDesc: "A home for original songs and compositions brought to life across different languages and styles.",
+        archiveTitle: "Songolog Showcase",
+        filters: { all: "All", tr: "TR", en: "EN", ru: "RU", other: "Other" },
+        ytSub: "Songolog • Watch on YouTube",
+        spSub: "Songolog"
       },
       ru: {
         title: "R.Eren – Биография, статьи и проекты",
@@ -190,11 +337,124 @@
         `,
         tagline: "В редакции я писал правду. Теперь я облекаю воображение в звук и образ.",
         talezonDesc: "YouTube-канал, соединяющий сказки и истории с песнями и повествованием.",
-        songologDesc: "Пространство для авторских песен и композиций на разных языках и в разных стилях."
+        songologDesc: "Пространство для авторских песен и композиций на разных языках и в разных стилях.",
+        archiveTitle: "Витрина Songolog",
+        filters: { all: "Все", tr: "TR", en: "EN", ru: "RU", other: "Другие" },
+        ytSub: "Songolog • Смотреть на YouTube",
+        spSub: "Songolog"
       }
     };
 
+    const tracks = [
+      { title: "Ah Deli Kız", lang: "tr", cover: "Ahdelikız.jpg" },
+      { title: "A Winter Fairy Tale", lang: "en", cover: "AWinterFairy Tale.jpg" },
+      { title: "Başımda Kavak Yelleri", lang: "tr", cover: "BasimdaKavakYelleri.jpg" },
+      { title: "Daughter of the Dawn", lang: "en", cover: "DaughteroftheDawn.jpg" },
+      { title: "Dillo Subito", lang: "other", cover: "dillosubito.jpg" },
+      { title: "Happy New Year", lang: "en", cover: "HappyNewYear.jpg" },
+      { title: "I Bought a Horse It Kicked Me", lang: "en", cover: "iboughtahorseitkickedme.jpg" },
+      { title: "Kısır Kısır / Kış Arkası", lang: "tr", cover: "kissarkisi.jpg" },
+      { title: "La Mujer de Mi Casa", lang: "other", cover: "LaMujerde MiCasa.jpg" },
+      { title: "La Vedette C'est Toi", lang: "other", cover: "LaVedetteC'estToi.jpg" },
+      { title: "Le Bleu Jusqu'aux Épaules", lang: "other", cover: "Lebleujusqu'auxépaules.jpg" },
+      { title: "Mi Hombre Mi Hogar", lang: "other", cover: "MiHombreMiHogar.jpg" },
+      { title: "Mon Chat Câlin", lang: "other", cover: "Monchatcâlin.jpg" },
+      { title: "Non Scordar Mi", lang: "other", cover: "Nonscordarmi.jpg" },
+      { title: "O Kendini Biliyor", lang: "tr", cover: "Okendinibiliyor.jpg" },
+      { title: "Primera Chispa", lang: "other", cover: "PrimeraChispa.jpg" },
+      { title: "Say It Now", lang: "en", cover: "sayitnow.jpg" },
+      { title: "Счастья в празднике", lang: "ru", cover: "schastevprazdnike.jpg" },
+      { title: "Senin Masalın", lang: "tr", cover: "SeninMasalin.jpg" },
+      { title: "Sevgi Sonsuz Bir Yol", lang: "tr", cover: "Sevgisonsuzbiryol.jpg" },
+      { title: "Starring You", lang: "en", cover: "StarringYou.jpg" },
+      { title: "Sueño de Invierno", lang: "other", cover: "SueñodeInvierno.jpg" },
+      { title: "Telefona Bak", lang: "tr", cover: "TelefonaBak.jpg" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", lang: "other", cover: "tupeuxetreheureuxtumasperdu.jpg" },
+      { title: "Um Café Uma Flor", lang: "other", cover: "UmCafeUmaFlor.jpg" },
+      { title: "Uzakta Durma", lang: "tr", cover: "UzaktaDurma.jpg" },
+      { title: "Where's Superman Now", lang: "en", cover: "wheressupermannow.jpg" },
+      { title: "Ах, те старые дни", lang: "ru", cover: "Ахтестарыедни.jpg" },
+      { title: "Тебя нет", lang: "ru", cover: "ТебяНет.jpg" },
+      { title: "Человек — русская народная", lang: "ru", cover: "ЧеловекРусскаяНародная.jpg" }
+    ].map(t => ({
+      ...t,
+      youtubeUrl: t.youtubeUrl || "https://www.youtube.com/@songolog",
+      spotifyUrl: t.spotifyUrl || "https://open.spotify.com/"
+    }));
+
+    let currentLang = "tr";
+    let currentPlatform = "youtube";
+    let currentFilter = "all";
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      const labels = content[currentLang].filters;
+      bar.innerHTML = Object.entries(labels).map(([key, label]) => `
+        <button class="btn ${currentFilter === key ? "active" : ""}" onclick="setFilter('${key}')">${label}</button>
+      `).join("");
+    }
+
+    function renderTracks() {
+      const container = document.getElementById("tracks-container");
+      const shell = document.getElementById("showcase-shell");
+      shell.className = `showcase-shell mode-${currentPlatform}`;
+
+      const filtered = currentFilter === "all"
+        ? tracks
+        : tracks.filter(t => t.lang === currentFilter);
+
+      if (currentPlatform === "youtube") {
+        container.className = "yt-grid";
+        container.innerHTML = filtered.map(t => {
+          const safeCover = encodeURI(t.cover);
+          return `
+            <a class="yt-card" href="${t.youtubeUrl}" target="_blank" rel="noopener">
+              <div class="yt-thumb">
+                <img src="${safeCover}" alt="${t.title}" loading="lazy">
+                <span class="yt-lang">${t.lang}</span>
+              </div>
+              <div>
+                <p class="yt-title">${t.title}</p>
+                <p class="yt-sub">${content[currentLang].ytSub}</p>
+              </div>
+            </a>
+          `;
+        }).join("");
+      } else {
+        container.className = "sp-list";
+        container.innerHTML = filtered.map((t, i) => {
+          const safeCover = encodeURI(t.cover);
+          return `
+            <a class="sp-row" href="${t.spotifyUrl}" target="_blank" rel="noopener">
+              <span class="sp-num">${i + 1}</span>
+              <img class="sp-cover" src="${safeCover}" alt="${t.title}" loading="lazy">
+              <div>
+                <p class="sp-title">${t.title}</p>
+                <p class="sp-artist">${content[currentLang].spSub}</p>
+              </div>
+              <span class="sp-pill">${t.lang}</span>
+            </a>
+          `;
+        }).join("");
+      }
+    }
+
+    function setPlatform(platform) {
+      currentPlatform = platform;
+      document.querySelectorAll(".platform-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.platform === platform);
+      });
+      renderTracks();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      renderFilters();
+      renderTracks();
+    }
+
     function setLang(lang) {
+      currentLang = lang;
       const data = content[lang];
       document.documentElement.lang = lang;
       document.title = data.title;
@@ -204,10 +464,14 @@
       document.getElementById("tagline").textContent = data.tagline;
       document.getElementById("talezon-desc").textContent = data.talezonDesc;
       document.getElementById("songolog-desc").textContent = data.songologDesc;
+      document.getElementById("archive-title").textContent = data.archiveTitle;
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.textContent.toLowerCase() === lang);
+        btn.classList.toggle("active", btn.dataset.lang === lang);
       });
+
+      renderFilters();
+      renderTracks();
     }
 
     setLang("tr");
