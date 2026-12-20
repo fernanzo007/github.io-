@@ -3,478 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.Eren – Özgeçmiş, Yazılar ve Üretimler</title>
+  <title>R. Eren — Üretimler</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #0f1216;
       color: #eef2f6;
-      max-width: 900px;
+      max-width: 1040px;
       margin: 36px auto;
       padding: 0 20px 80px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
-    header {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      color: #d9a441;
-      margin: 0;
-      font-size: 2.2rem;
-      letter-spacing: 0.3px;
-    }
-    .lang-switch, .platform-switch, .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .btn {
-      background: #1a2028;
-      color: #cbd5e1;
-      border: 1px solid #2d3748;
-      border-radius: 8px;
-      padding: 6px 14px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-    }
-    .btn:hover {
-      border-color: #d9a441;
-      color: #ffffff;
-    }
-    .btn.active {
-      background: #d9a441;
-      color: #0f1216;
-      border-color: #d9a441;
-    }
-    .platform-btn.active[data-platform="youtube"] {
-      background: #ff0000;
-      border-color: #ff0000;
-      color: #ffffff;
-    }
-    .platform-btn.active[data-platform="spotify"] {
-      background: #1db954;
-      border-color: #1db954;
-      color: #0b0e11;
-    }
-    .subtitle {
-      color: #cbd5e1;
-      font-size: 1.02rem;
-      margin: 0 0 26px;
-    }
-    .box {
-      background: #171c23;
-      border: 1px solid #262e3a;
-      border-radius: 14px;
-      padding: 24px 26px;
+      gap: 12px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
     }
-    .box h2 { margin: 0 0 12px; font-size: 1.3rem; color: #ffffff; }
-    .box p { margin: 0 0 12px; color: #d8dee6; }
-    .box p:last-child { margin-bottom: 0; }
-    .tagline {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #262e3a;
-      color: #d9a441 !important;
-      font-style: italic;
-      font-weight: 500;
+    .brand { font-size: 24px; font-weight: 700; margin: 0; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
-    .projects {
+    button, a.nav-bio {
+      color: #eef2f6;
+      text-decoration: none;
+      background: #1a2029;
+      border: 1px solid #2b3544;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.active {
+      background: #2f6fed;
+      border-color: #2f6fed;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
-      margin-bottom: 34px;
     }
     .card {
-      display: block;
-      text-decoration: none;
-      background: #171c23;
-      border: 1px solid #262e3a;
+      background: #161b22;
+      border: 1px solid #26303d;
       border-radius: 14px;
-      padding: 20px;
-      color: inherit;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .card:hover { transform: translateY(-2px); border-color: #d9a441; }
-    .card h3 { margin: 0 0 6px; color: #d9a441; font-size: 1.15rem; }
-    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; line-height: 1.5; }
-
-    .showcase-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .showcase-top h2 { margin: 0; font-size: 1.4rem; color: #ffffff; }
-    .showcase-shell {
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid #262e3a;
-      transition: background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .showcase-shell.mode-youtube {
-      background: #0f0f0f;
-      border-color: #2c2c2c;
-    }
-    .yt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
-    .yt-card {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .yt-thumb {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
       overflow: hidden;
-      background: #1f1f1f;
-    }
-    .yt-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.2s ease;
-    }
-    .yt-card:hover .yt-thumb img { transform: scale(1.03); }
-    .yt-lang {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(0, 0, 0, 0.82);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-    .yt-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #f1f1f1;
-      line-height: 1.35;
-    }
-    .yt-sub {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      color: #aaaaaa;
-    }
-
-    .showcase-shell.mode-spotify {
-      background: linear-gradient(180deg, #1b2f21 0%, #121212 180px);
-      border-color: #243b2a;
-    }
-    .sp-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 16px;
     }
-    .sp-row {
-      display: grid;
-      grid-template-columns: 32px 52px 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s ease;
-    }
-    .sp-row:hover { background: rgba(255, 255, 255, 0.08); }
-    .sp-num {
-      color: #a7a7a7;
-      font-size: 0.92rem;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-    .sp-cover {
-      width: 48px;
-      height: 48px;
-      border-radius: 4px;
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      background: #282828;
+      background: #0b0e12;
       display: block;
     }
-    .sp-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
-    .sp-artist {
-      margin: 2px 0 0;
-      font-size: 0.83rem;
-      color: #b3b3b3;
-    }
-    .sp-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #1db954;
-      border: 1px solid rgba(29, 185, 84, 0.4);
-      border-radius: 999px;
-      padding: 3px 10px;
+    .card-body { padding: 14px; }
+    .project {
+      font-size: 12px;
+      color: #93c5fd;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
     }
-    @media (max-width: 520px) {
-      .sp-row { grid-template-columns: 48px 1fr auto; }
-      .sp-num { display: none; }
+    .title { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+    .meta { font-size: 13px; color: #94a3b8; }
+    .missing {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #fca5a5;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>R.Eren</h1>
-    <div class="lang-switch">
-      <button class="btn lang-btn active" data-lang="tr" onclick="setLang('tr')">TR</button>
-      <button class="btn lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-      <button class="btn lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+  <header class="topbar">
+    <h1 class="brand" id="siteTitle">R. Eren</h1>
+    <div class="controls">
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+      <a id="bioNavLink" class="nav-bio" href="./bio.html">Biyografi</a>
     </div>
   </header>
 
-  <p class="subtitle" id="subtitle"></p>
+  <nav class="filters">
+    <button type="button" data-project="all" class="active" id="filterAll">Tümü</button>
+    <button type="button" data-project="Songolog">Songolog</button>
+    <button type="button" data-project="Talezon TV">Talezon TV</button>
+  </nav>
 
-  <section class="box">
-    <h2 id="about-title"></h2>
-    <div id="about-body"></div>
-    <p class="tagline" id="tagline"></p>
-  </section>
-
-  <section class="projects">
-    <a class="card" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">
-      <h3>Talezon TV</h3>
-      <p id="talezon-desc"></p>
-    </a>
-    <a class="card" href="https://www.youtube.com/@songolog" target="_blank" rel="noopener">
-      <h3>Songolog</h3>
-      <p id="songolog-desc"></p>
-    </a>
-  </section>
-
-  <section>
-    <div class="showcase-top">
-      <h2 id="archive-title"></h2>
-      <div class="platform-switch">
-        <button class="btn platform-btn active" data-platform="youtube" onclick="setPlatform('youtube')">YouTube</button>
-        <button class="btn platform-btn" data-platform="spotify" onclick="setPlatform('spotify')">Spotify</button>
-      </div>
-    </div>
-
-    <div class="showcase-shell mode-youtube" id="showcase-shell">
-      <div class="filter-bar" id="filter-bar"></div>
-      <div id="tracks-container"></div>
-    </div>
-  </section>
+  <main class="grid" id="grid"></main>
+  <div class="missing" id="missingCovers"></div>
 
   <script>
-    const content = {
+    const UI = {
       tr: {
-        title: "R.Eren – Özgeçmiş, Yazılar ve Üretimler",
-        subtitle: "Gazetecilik, editörlük ve basın danışmanlığı geçmişini; çok dilli şarkılar, anlatılar ve fikir yazılarıyla buluşturan yayın sayfası.",
-        aboutTitle: "Hakkımda",
-        aboutBody: `
-          <p>Ankara'da, Erzurumlu bir babayla Çankırılı bir annenin sekiz çocuğundan yedincisi olarak dünyaya geldim. Kalabalık bir evde büyümek, bana dinlemeyi, gözlemlemeyi ve herkesin farklı bir hikâyesi olduğunu çok erken öğretti.</p>
-          <p>İlkokuldan liseye Ankara'da okudum. Gazetecilik fakültesi için bavulumu toplayıp Rusya'ya gittim; yabancı bir dilin ve başka bir kültürün içinde hem okumayı hem de dünyaya başka bir pencereden bakmayı öğrendim.</p>
-          <p>Mezun olunca yolum medyanın merkezi İstanbul'a düştü. Farklı kurumlarda çalıştım, haber odalarının temposunu yaşadım. Sonra aile hasreti beni yeniden Ankara'ya çağırdı. Burada muhabir ve editör olarak sahada da masada da çalıştım; bir dönem basın danışmanlığı yaptım. İnternet yazılı basının düzenini değiştirirken ben de bu dönüşümün içinde, internet haberciliğinde yer aldım.</p>
-          <p>Yıllarca olayları kelimelerle aktardım. Bugün aynı merakla kelimeleri melodiye, hayalleri animasyona dönüştürüyorum. Kendimi geliştirmek ve huzuru bulmak için çıktığım bu yolda yapay zekâyı bir araç olarak benimsedim; müzik ve animasyon başta olmak üzere bazen tek başıma, bazen ekiple üretiyorum. Talezon TV'de masalları şarkılarla buluşturuyor, Songolog'da kendi bestelerimi farklı dillerde ve farklı tarzlarda hayata geçiriyorum.</p>
-        `,
-        tagline: "Haber odasında gerçeği yazmıştım. Şimdi hayal gücünü sese ve görüntüye döküyorum.",
-        talezonDesc: "Masalları ve hikâyeleri şarkılarla, anlatılarla buluşturan YouTube kanalı.",
-        songologDesc: "Farklı dillerde ve farklı tarzlarda yazılmış özgün şarkıların ve bestelerin buluşma noktası.",
-        archiveTitle: "Songolog Vitrini",
-        filters: { all: "Tümü", tr: "TR", en: "EN", ru: "RU", other: "Diğer" },
-        ytSub: "Songolog • YouTube'da izle",
-        spSub: "Songolog"
+        title: "R. Eren — Üretimler",
+        brand: "R. Eren",
+        bio: "Biyografi",
+        all: "Tümü",
+        missingPrefix: "Eksik kapak dosyaları: "
       },
       en: {
-        title: "R.Eren – Bio, Writings & Works",
-        subtitle: "A publishing space bringing a background in journalism, editing, and press consulting together with multilingual songs, narratives, and essays.",
-        aboutTitle: "About Me",
-        aboutBody: `
-          <p>I was born in Ankara as the seventh of eight children to a father from Erzurum and a mother from Çankırı. Growing up in a big, lively household taught me very early on how to listen, how to observe, and that everyone has a story of their own.</p>
-          <p>I went to school in Ankara from elementary through high school. For my journalism degree, I packed my suitcase and moved to Russia; living inside a foreign language and another culture taught me not only how to study, but also how to look at the world through a different window.</p>
-          <p>After graduating, my path led to Istanbul, the heart of the media. I worked at various outlets and lived the fast pace of newsrooms. Later, longing for family called me back to Ankara. There, I worked both in the field and at the desk as a reporter and editor, and spent a period as a press advisor. As the internet reshaped print media, I stepped right into that transformation, working in digital journalism.</p>
-          <p>For years, I captured events in words. Today, with the same curiosity, I turn words into melodies and dreams into animation. On this journey toward personal growth and peace of mind, I have embraced artificial intelligence as a creative tool; sometimes working solo, sometimes with a team, I produce mainly music and animation. On Talezon TV, I bring fairy tales and songs together, and on Songolog, I bring my own compositions to life in different languages and styles.</p>
-        `,
-        tagline: "In the newsroom, I wrote the truth. Now, I pour imagination into sound and vision.",
-        talezonDesc: "A YouTube channel bringing fairy tales and stories together with songs and narration.",
-        songologDesc: "A home for original songs and compositions brought to life across different languages and styles.",
-        archiveTitle: "Songolog Showcase",
-        filters: { all: "All", tr: "TR", en: "EN", ru: "RU", other: "Other" },
-        ytSub: "Songolog • Watch on YouTube",
-        spSub: "Songolog"
+        title: "R. Eren — Releases",
+        brand: "R. Eren",
+        bio: "Bio",
+        all: "All",
+        missingPrefix: "Missing cover files: "
       },
       ru: {
-        title: "R.Eren – Биография, статьи и проекты",
-        subtitle: "Издательская страница, объединяющая опыт журналистики, редактуры и пресс-консалтинга с многоязычными песнями, рассказами и эссе.",
-        aboutTitle: "Обо мне",
-        aboutBody: `
-          <p>Я родился в Анкаре — седьмым из восьми детей у отца из Эрзурума и матери из Чанкыры. Жизнь в большой, шумной семье с самого раннего возраста научила меня слушать, наблюдать и понимать, что у каждого человека есть своя история.</p>
-          <p>С первого класса до окончания лицея я учился в Анкаре. А потом собрал чемодан и уехал в Россию — поступать на факультет журналистики. Жизнь в чужой языковой и культурной среде научила меня не только учиться, но и смотреть на мир через другое окно.</p>
-          <p>После выпуска дорога привела меня в Стамбул — центр медиа. Я работал в разных редакциях и прочувствовал весь ритм новостных комнат. Со временем тоска по семье позвала меня обратно в Анкару. Здесь я работал и в поле, и за столом — репортёром и редактором, а какое-то время был пресс-консультантом. Когда интернет начал менять привычный мир печатной прессы, я оказался внутри этих перемен — в интернет-журналистике.</p>
-          <p>Годами я передавал события словами. Сегодня с тем же любопытством я превращаю слова в мелодии, а мечты — в анимацию. На этом пути, начатом ради саморазвития и внутреннего покоя, я принял искусственный интеллект как рабочий инструмент; в основном в музыке и анимации я творю иногда в одиночку, иногда в команде. На Talezon TV я соединяю сказки с песнями, а в Songolog воплощаю в жизнь собственные композиции на разных языках и в разных стилях.</p>
-        `,
-        tagline: "В редакции я писал правду. Теперь я облекаю воображение в звук и образ.",
-        talezonDesc: "YouTube-канал, соединяющий сказки и истории с песнями и повествованием.",
-        songologDesc: "Пространство для авторских песен и композиций на разных языках и в разных стилях.",
-        archiveTitle: "Витрина Songolog",
-        filters: { all: "Все", tr: "TR", en: "EN", ru: "RU", other: "Другие" },
-        ytSub: "Songolog • Смотреть на YouTube",
-        spSub: "Songolog"
+        title: "R. Eren — Работы",
+        brand: "R. Eren",
+        bio: "Биография",
+        all: "Все",
+        missingPrefix: "Не найденные обложки: "
       }
     };
 
-    const tracks = [
-      { title: "Ah Deli Kız", lang: "tr", cover: "Ahdelikiz.jpg" },
-      { title: "A Winter Fairy Tale", lang: "en", cover: "AWinterFairyTale.jpg" },
-      { title: "Başımda Kavak Yelleri", lang: "tr", cover: "BasimdaKavakYelleri.jpg" },
-      { title: "Daughter of the Dawn", lang: "en", cover: "DaughteroftheDawn.jpg" },
-      { title: "Dillo Subito", lang: "other", cover: "dillosubito.jpg" },
-      { title: "Happy New Year", lang: "en", cover: "HappyNewYear.jpg" },
-      { title: "I Bought a Horse It Kicked Me", lang: "en", cover: "iboughtahorseitkickedme.jpg" },
-      { title: "Kısır Kısır / Kış Arkası", lang: "tr", cover: "kissarkisi.jpg" },
-      { title: "La Mujer de Mi Casa", lang: "other", cover: "LaMujerdeMiCasa.jpg" },
-      { title: "La Vedette C'est Toi", lang: "other", cover: "LaVedetteC'estToi.jpg" },
-      { title: "Le Bleu Jusqu'aux Épaules", lang: "other", cover: "Lebleujusqu'auxépaules.jpg" },
-      { title: "Mi Hombre Mi Hogar", lang: "other", cover: "MiHombreMiHogar.jpg" },
-      { title: "Mon Chat Câlin", lang: "other", cover: "Monchatcâlin.jpg" },
-      { title: "Non Scordar Mi", lang: "other", cover: "Nonscordarmi.jpg" },
-      { title: "O Kendini Biliyor", lang: "tr", cover: "Okendinibiliyor.jpg" },
-      { title: "Primera Chispa", lang: "other", cover: "PrimeraChispa.jpg" },
-      { title: "Say It Now", lang: "en", cover: "sayitnow.jpg" },
-      { title: "Счастья в празднике", lang: "ru", cover: "schastevprazdnike.jpg" },
-      { title: "Senin Masalın", lang: "tr", cover: "SeninMasalin.jpg" },
-      { title: "Sevgi Sonsuz Bir Yol", lang: "tr", cover: "Sevgisonsuzbiryol.jpg" },
-      { title: "Starring You", lang: "en", cover: "StarringYou.jpg" },
-      { title: "Sueño de Invierno", lang: "other", cover: "SueñodeInvierno.jpg" },
-      { title: "Telefona Bak", lang: "tr", cover: "TelefonaBak.jpg" },
-      { title: "Tu Peux Être Heureux Tu Mas Perdu", lang: "other", cover: "tupeuxetreheureuxtumasperdu.jpg" },
-      { title: "Um Café Uma Flor", lang: "other", cover: "UmCafeUmaFlor.jpg" },
-      { title: "Uzakta Durma", lang: "tr", cover: "UzaktaDurma.jpg" },
-      { title: "Where's Superman Now", lang: "en", cover: "wheressupermannow.jpg" },
-      { title: "Ах, те старые дни", lang: "ru", cover: "Ахтестарыедни.jpg" },
-      { title: "Тебя нет", lang: "ru", cover: "ТебяНет.jpg" },
-      { title: "Человек — русская народная", lang: "ru", cover: "ЧеловекРусскаяНародная.jpg" }
-    ].map(t => ({
-      ...t,
-      youtubeUrl: t.youtubeUrl || "https://www.youtube.com/@songolog",
-      spotifyUrl: t.spotifyUrl || "https://open.spotify.com/"
-    }));
+    const TRACKS = [
+      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg" },
+      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg" },
+      { title: "Başımda Kavak Yelleri", project: "Talezon TV", lang: "TR", cover: "BasimdaKavakYelleri.jpg" }
+    ];
 
-    let currentLang = "tr";
-    let currentPlatform = "youtube";
-    let currentFilter = "all";
+    const params = new URLSearchParams(location.search);
+    let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
+    if (!UI[currentLang]) currentLang = "tr";
+    let currentProject = "all";
 
-    function renderFilters() {
-      const bar = document.getElementById("filter-bar");
-      const labels = content[currentLang].filters;
-      bar.innerHTML = Object.entries(labels).map(([key, label]) => `
-        <button class="btn ${currentFilter === key ? "active" : ""}" onclick="setFilter('${key}')">${label}</button>
-      `).join("");
+    const missingSet = new Set();
+
+    function render() {
+      const ui = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = ui.title;
+      document.getElementById("siteTitle").textContent = ui.brand;
+      document.getElementById("filterAll").textContent = ui.all;
+
+      const bioLink = document.getElementById("bioNavLink");
+      bioLink.textContent = ui.bio;
+      bioLink.href = `./bio.html?lang=${currentLang}`;
+
+      document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.project === currentProject);
+      });
+
+      const list = TRACKS.filter((t) => currentProject === "all" || t.project === currentProject);
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      list.forEach((track) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = `./${track.cover}`;
+        img.alt = track.title;
+        img.addEventListener("error", () => {
+          missingSet.add(track.cover);
+          updateMissing();
+        });
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div class="project">${track.project}</div>
+          <h2 class="title">${track.title}</h2>
+          <div class="meta">${track.lang} · ${track.cover}</div>
+        `;
+
+        card.appendChild(img);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      updateMissing();
     }
 
-    function renderTracks() {
-      const container = document.getElementById("tracks-container");
-      const shell = document.getElementById("showcase-shell");
-      shell.className = `showcase-shell mode-${currentPlatform}`;
-
-      const filtered = currentFilter === "all"
-        ? tracks
-        : tracks.filter(t => t.lang === currentFilter);
-
-      if (currentPlatform === "youtube") {
-        container.className = "yt-grid";
-        container.innerHTML = filtered.map(t => {
-          const safeCover = encodeURI(t.cover);
-          return `
-            <a class="yt-card" href="${t.youtubeUrl}" target="_blank" rel="noopener">
-              <div class="yt-thumb">
-                <img src="${safeCover}" alt="${t.title}" loading="lazy">
-                <span class="yt-lang">${t.lang}</span>
-              </div>
-              <div>
-                <p class="yt-title">${t.title}</p>
-                <p class="yt-sub">${content[currentLang].ytSub}</p>
-              </div>
-            </a>
-          `;
-        }).join("");
-      } else {
-        container.className = "sp-list";
-        container.innerHTML = filtered.map((t, i) => {
-          const safeCover = encodeURI(t.cover);
-          return `
-            <a class="sp-row" href="${t.spotifyUrl}" target="_blank" rel="noopener">
-              <span class="sp-num">${i + 1}</span>
-              <img class="sp-cover" src="${safeCover}" alt="${t.title}" loading="lazy">
-              <div>
-                <p class="sp-title">${t.title}</p>
-                <p class="sp-artist">${content[currentLang].spSub}</p>
-              </div>
-              <span class="sp-pill">${t.lang}</span>
-            </a>
-          `;
-        }).join("");
+    function updateMissing() {
+      const el = document.getElementById("missingCovers");
+      if (!missingSet.size) {
+        el.textContent = "";
+        return;
       }
+      el.textContent = UI[currentLang].missingPrefix + Array.from(missingSet).join(", ");
     }
 
-    function setPlatform(platform) {
-      currentPlatform = platform;
-      document.querySelectorAll(".platform-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.platform === platform);
+    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem("site_lang", currentLang);
+        missingSet.clear();
+        render();
       });
-      renderTracks();
-    }
+    });
 
-    function setFilter(filter) {
-      currentFilter = filter;
-      renderFilters();
-      renderTracks();
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      const data = content[lang];
-      document.documentElement.lang = lang;
-      document.title = data.title;
-      document.getElementById("subtitle").textContent = data.subtitle;
-      document.getElementById("about-title").textContent = data.aboutTitle;
-      document.getElementById("about-body").innerHTML = data.aboutBody;
-      document.getElementById("tagline").textContent = data.tagline;
-      document.getElementById("talezon-desc").textContent = data.talezonDesc;
-      document.getElementById("songolog-desc").textContent = data.songologDesc;
-      document.getElementById("archive-title").textContent = data.archiveTitle;
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+    document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentProject = btn.dataset.project;
+        render();
       });
+    });
 
-      renderFilters();
-      renderTracks();
-    }
-
-    setLang("tr");
+    render();
   </script>
 </body>
 </html>
