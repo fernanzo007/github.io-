@@ -3,151 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R. Eren — Biyografi</title>
+  <title>R.Eren – Özgeçmiş, Yazılar ve Üretimler</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #0f1216;
       color: #eef2f6;
-      max-width: 920px;
+      max-width: 900px;
       margin: 36px auto;
       padding: 0 20px 80px;
-      line-height: 1.75;
+      line-height: 1.7;
     }
-    .topbar {
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .left-nav {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 28px;
       flex-wrap: wrap;
     }
-    a, button {
-      color: #eef2f6;
-      text-decoration: none;
-      background: #1a2029;
-      border: 1px solid #2b3544;
-      padding: 6px 12px;
+    h1 {
+      color: #d9a441;
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 0.3px;
+    }
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      background: #1a2028;
+      color: #cbd5e1;
+      border: 1px solid #2d3748;
       border-radius: 8px;
-      font-size: 14px;
+      padding: 6px 14px;
       cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
-    .lang-switch { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    button.active { background: #2f6fed; border-color: #2f6fed; }
-    .card {
-      background: #161b22;
-      border: 1px solid #26303d;
+    .btn:hover {
+      border-color: #d9a441;
+      color: #ffffff;
+    }
+    .btn.active {
+      background: #d9a441;
+      color: #0f1216;
+      border-color: #d9a441;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin: 0 0 26px;
+    }
+    .box {
+      background: #171c23;
+      border: 1px solid #262e3a;
       border-radius: 14px;
-      padding: 28px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
     }
-    h1 { margin: 0 0 14px; font-size: 28px; }
-    h2 { margin: 22px 0 8px; font-size: 18px; color: #93c5fd; }
-    p { margin: 0 0 14px; color: #cbd5e1; }
-    ul { margin: 0 0 14px; padding-left: 20px; color: #cbd5e1; }
+    .box h2 { margin: 0 0 12px; font-size: 1.3rem; color: #ffffff; }
+    .box p { margin: 0 0 12px; color: #d8dee6; }
+    .box p:last-child { margin-bottom: 0; }
+    .tagline {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #262e3a;
+      color: #d9a441 !important;
+      font-style: italic;
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a id="backLink" href="./index.html">← Vitrin</a>
-    <div class="lang-switch">
-      <button type="button" data-lang="tr">TR</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="ru">RU</button>
-    </div>
-  </div>
 
-  <main class="card">
-    <h1 id="bioHeading"></h1>
-    <p id="bioLead"></p>
-    <h2 id="projectsTitle"></h2>
-    <ul id="projectsList"></ul>
-    <h2 id="processTitle"></h2>
-    <p id="bioProcess"></p>
-  </main>
+  <header>
+    <div class="left-nav">
+      <a class="btn" id="back-link" href="./index.html">← Vitrin</a>
+      <h1>R.Eren</h1>
+    </div>
+    <div class="lang-switch">
+      <button class="btn lang-btn active" data-lang="tr" onclick="setLang('tr')">TR</button>
+      <button class="btn lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+    </div>
+  </header>
+
+  <p class="subtitle" id="subtitle"></p>
+
+  <section class="box">
+    <h2 id="about-title"></h2>
+    <div id="about-body"></div>
+    <p class="tagline" id="tagline"></p>
+  </section>
 
   <script>
-    const BIO = {
+    const content = {
       tr: {
-        title: "R. Eren — Biyografi",
+        title: "R.Eren – Özgeçmiş, Yazılar ve Üretimler",
         back: "← Vitrin",
-        heading: "R. Eren — Özgeçmiş ve Üretimler",
-        lead: "Çok dilli müzik, anlatı ve görsel üretim alanında çalışan bağımsız üretici. Söz ve bestelerin bizzat bana ait olduğu çalışmalarda yapay zeka destekli ses üretimini, yerel otomasyon araçlarını ve kendi kurduğum yayın akışını bir arada kullanıyorum.",
-        projectsTitle: "Projeler ve Kanallar",
-        projects: [
-          "Songolog: Türkçe, İngilizce, İspanyolca ve Rusça ağırlıklı olmak üzere çok dilli şarkılar; DistroKid üzerinden Spotify, Apple Music, YouTube Music ve Snapchat dağıtımı.",
-          "Talezon TV: Masal, halk anlatısı ve müzikal hikaye uyarlamaları; anlatım ve görsel kurgu odaklı içerik serileri.",
-          "Görsel ve Otomasyon: Kapak tasarımı, dikey kısa format çıktıları ve toplu yayın hazırlığı."
-        ],
-        processTitle: "Çalışma Yaklaşımı",
-        process: "Her parçanın fikri, sözü ve melodik çekirdeği özgün bir üretim hattından çıkar. Dijital vitrinde kapak dosyalarının ad ve dizin tutarlılığı korunarak tüm katalog tek merkezde toplanır."
+        subtitle: "Gazetecilik, editörlük ve basın danışmanlığı geçmişini; çok dilli şarkılar, anlatılar ve fikir yazılarıyla buluşturan yayın sayfası.",
+        aboutTitle: "Hakkımda",
+        aboutBody: `
+          <p>Ankara'da, Erzurumlu bir babayla Çankırılı bir annenin sekiz çocuğundan yedincisi olarak dünyaya geldim. Kalabalık bir evde büyümek, bana dinlemeyi, gözlemlemeyi ve herkesin farklı bir hikâyesi olduğunu çok erken öğretti.</p>
+          <p>İlkokuldan liseye Ankara'da okudum. Gazetecilik fakültesi için bavulumu toplayıp Rusya'ya gittim; yabancı bir dilin ve başka bir kültürün içinde hem okumayı hem de dünyaya başka bir pencereden bakmayı öğrendim.</p>
+          <p>Mezun olunca yolum medyanın merkezi İstanbul'a düştü. Farklı kurumlarda çalıştım, haber odalarının temposunu yaşadım. Sonra aile hasreti beni yeniden Ankara'ya çağırdı. Burada muhabir ve editör olarak sahada da masada da çalıştım; bir dönem basın danışmanlığı yaptım. İnternet yazılı basının düzenini değiştirirken ben de bu dönüşümün içinde, internet haberciliğinde yer aldım.</p>
+          <p>Yıllarca olayları kelimelerle aktardım. Bugün aynı merakla kelimeleri melodiye, hayalleri animasyona dönüştürüyorum. Kendimi geliştirmek ve huzuru bulmak için çıktığım bu yolda yapay zekâyı bir araç olarak benimsedim; müzik ve animasyon başta olmak üzere bazen tek başıma, bazen ekiple üretiyorum. Talezon TV'de masalları şarkılarla buluşturuyor, Songolog'da kendi bestelerimi farklı dillerde ve farklı tarzlarda hayata geçiriyorum.</p>
+        `,
+        tagline: "Haber odasında gerçeği yazmıştım. Şimdi hayal gücünü sese ve görüntüye döküyorum."
       },
       en: {
-        title: "R. Eren — Biography",
+        title: "R.Eren – Bio, Writings & Works",
         back: "← Showcase",
-        heading: "R. Eren — Bio & Productions",
-        lead: "Independent creator working across multilingual music, narrative storytelling, and visual production. Lyrics and compositions are my own, combined with AI-assisted audio synthesis, local automation pipelines, and self-managed release workflows.",
-        projectsTitle: "Projects & Channels",
-        projects: [
-          "Songolog: Multilingual songs focused primarily on English, Spanish, Turkish, and Russian, distributed via DistroKid to Spotify, Apple Music, YouTube Music, and Snapchat.",
-          "Talezon TV: Fairy tales, folklore, and musical story adaptations built around narration and visual pacing.",
-          "Visuals & Automation: Cover artwork, vertical short-form crops, and batch publishing preparation."
-        ],
-        processTitle: "Approach",
-        process: "Every release starts from an original concept, lyric sheet, and melodic core. This showcase keeps the full catalog in one place with exact filename and root-path alignment."
+        subtitle: "A publishing space bringing a background in journalism, editing, and press consulting together with multilingual songs, narratives, and essays.",
+        aboutTitle: "About Me",
+        aboutBody: `
+          <p>I was born in Ankara as the seventh of eight children to a father from Erzurum and a mother from Çankırı. Growing up in a big, lively household taught me very early on how to listen, how to observe, and that everyone has a story of their own.</p>
+          <p>I went to school in Ankara from elementary through high school. For my journalism degree, I packed my suitcase and moved to Russia; living inside a foreign language and another culture taught me not only how to study, but also how to look at the world through a different window.</p>
+          <p>After graduating, my path led to Istanbul, the heart of the media. I worked at various outlets and lived the fast pace of newsrooms. Later, longing for family called me back to Ankara. There, I worked both in the field and at the desk as a reporter and editor, and spent a period as a press advisor. As the internet reshaped print media, I stepped right into that transformation, working in digital journalism.</p>
+          <p>For years, I captured events in words. Today, with the same curiosity, I turn words into melodies and dreams into animation. On this journey toward personal growth and peace of mind, I have embraced artificial intelligence as a creative tool; sometimes working solo, sometimes with a team, I produce mainly music and animation. On Talezon TV, I bring fairy tales and songs together, and on Songolog, I bring my own compositions to life in different languages and styles.</p>
+        `,
+        tagline: "In the newsroom, I wrote the truth. Now, I pour imagination into sound and vision."
       },
       ru: {
-        title: "R. Eren — Биография",
+        title: "R.Eren – Биография, статьи и проекты",
         back: "← Витрина",
-        heading: "R. Eren — Биография и проекты",
-        lead: "Независимый автор на стыке многоязычной музыки, повествования и визуального продакшна. Тексты и мелодическая основа принадлежат мне, а для синтеза звука, автоматизации и релиза используется выстроенный локальный конвейер.",
-        projectsTitle: "Проекты и каналы",
-        projects: [
-          "Songolog: многоязычные песни с акцентом на английский, испанский, турецкий и русский; дистрибуция через DistroKid на Spotify, Apple Music, YouTube Music и Snapchat.",
-          "Talezon TV: сказки, фольклор и музыкальные адаптации историй с упором на голос и атмосферу.",
-          "Визуал и автоматизация: обложки, вертикальные нарезки и подготовка пакетов к публикации."
-        ],
-        processTitle: "Подход",
-        process: "Каждая работа опирается на собственную идею, текст и мелодию. Витрина объединяет каталог в одном месте при точном совпадении имён файлов в корне репозитория."
+        subtitle: "Издательская страница, объединяющая опыт журналистики, редактуры и пресс-консалтинга с многоязычными песнями, рассказами и эссе.",
+        aboutTitle: "Обо мне",
+        aboutBody: `
+          <p>Я родился в Анкаре — седьмым из восьми детей у отца из Эрзурума и матери из Чанкыры. Жизнь в большой, шумной семье с самого раннего возраста научила меня слушать, наблюдать и понимать, что у каждого человека есть своя история.</p>
+          <p>С первого класса до окончания лицея я учился в Анкаре. А потом собрал чемодан и уехал в Россию — поступать на факультет журналистики. Жизнь в чужой языковой и культурной среде научила меня не только учиться, но и смотреть на мир через другое окно.</p>
+          <p>После выпуска дорога привела меня в Стамбул — центр медиа. Я работал в разных редакциях и прочувствовал весь ритм новостных комнат. Со временем тоска по семье позвала меня обратно в Анкару. Здесь я работал и в поле, и за столом — репортёром и редактором, а какое-то время был пресс-консультантом. Когда интернет начал менять привычный мир печатной прессы, я оказался внутри этих перемен — в интернет-журналистике.</p>
+          <p>Годами я передавал события словами. Сегодня с тем же любопытством я превращаю слова в мелодии, а мечты — в анимацию. На этом пути, начатом ради саморазвития и внутреннего покоя, я принял искусственный интеллект как рабочий инструмент; в основном в музыке и анимации я творю иногда в одиночку, иногда в команде. На Talezon TV я соединяю сказки с песнями, а в Songolog воплощаю в жизнь собственные композиции на разных языках и в разных стилях.</p>
+        `,
+        tagline: "В редакции я писал правду. Теперь я облекаю воображение в звук и образ."
       }
     };
 
     const params = new URLSearchParams(location.search);
-    let lang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
-    if (!BIO[lang]) lang = "tr";
+    let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
+    if (!content[currentLang]) currentLang = "tr";
 
-    function applyLang(next) {
-      lang = next;
-      localStorage.setItem("site_lang", lang);
-      document.documentElement.lang = lang;
-      const d = BIO[lang];
-      document.title = d.title;
-      document.getElementById("backLink").textContent = d.back;
-      document.getElementById("backLink").href = `./index.html?lang=${lang}`;
-      document.getElementById("bioHeading").textContent = d.heading;
-      document.getElementById("bioLead").textContent = d.lead;
-      document.getElementById("projectsTitle").textContent = d.projectsTitle;
-      document.getElementById("processTitle").textContent = d.processTitle;
-      document.getElementById("bioProcess").textContent = d.process;
+    function setLang(lang) {
+      currentLang = content[lang] ? lang : "tr";
+      localStorage.setItem("site_lang", currentLang);
+      const data = content[currentLang];
 
-      const ul = document.getElementById("projectsList");
-      ul.innerHTML = "";
-      d.projects.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        ul.appendChild(li);
-      });
+      document.documentElement.lang = currentLang;
+      document.title = data.title;
+      document.getElementById("back-link").textContent = data.back;
+      document.getElementById("back-link").href = `./index.html?lang=${currentLang}`;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("about-title").textContent = data.aboutTitle;
+      document.getElementById("about-body").innerHTML = data.aboutBody;
+      document.getElementById("tagline").textContent = data.tagline;
 
-      document.querySelectorAll(".lang-switch button").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
     }
 
-    document.querySelectorAll(".lang-switch button").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
-
-    applyLang(lang);
+    setLang(currentLang);
   </script>
 </body>
 </html>
