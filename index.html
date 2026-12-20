@@ -58,7 +58,7 @@
       border-color: #4b6584;
       background: #1b222c;
     }
-    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -325,6 +325,7 @@
     <button type="button" data-project="all" class="active" id="filterAll">Tümü</button>
     <button type="button" data-project="Songolog">Songolog</button>
     <button type="button" data-project="Talezon TV">Talezon TV</button>
+    <button type="button" id="shuffleBtn" title="Sırayı karıştır">🔀 Karıştır</button>
   </nav>
 
   <main id="viewContainer"></main>
@@ -373,6 +374,7 @@
         brand: "R. Eren",
         bio: "Biyografi",
         all: "Tümü",
+        shuffle: "🔀 Karıştır",
         missing: "Eksik kapak dosyaları: ",
         demoReady: "30 sn demo",
         demoPlaying: "Çalıyor",
@@ -390,6 +392,7 @@
         brand: "R. Eren",
         bio: "Bio",
         all: "All",
+        shuffle: "🔀 Shuffle",
         missing: "Missing cover files: ",
         demoReady: "30s preview",
         demoPlaying: "Playing",
@@ -407,6 +410,7 @@
         brand: "R. Eren",
         bio: "Биография",
         all: "Все",
+        shuffle: "🔀 Перемешать",
         missing: "Не найденные обложки: ",
         demoReady: "Демо 30 сек",
         demoPlaying: "Играет",
@@ -462,6 +466,7 @@
     let currentProject = "all";
     let activeTrackIndex = -1;
     let activeClipSec = DEFAULT_CLIP_SEC;
+    let displayOrder = TRACKS.map((_, i) => i);
     const missingSet = new Set();
 
     const audio = document.getElementById("audioEngine");
@@ -595,6 +600,15 @@
       });
     }
 
+    function shuffleOrder() {
+      stopDemo();
+      for (let i = displayOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [displayOrder[i], displayOrder[j]] = [displayOrder[j], displayOrder[i]];
+      }
+      render();
+    }
+
     audio.addEventListener("timeupdate", () => {
       if (activeTrackIndex < 0) return;
       const start = TRACKS[activeTrackIndex].clipStart || 0;
@@ -632,6 +646,7 @@
     });
 
     document.getElementById("stopBtn").addEventListener("click", stopDemo);
+    document.getElementById("shuffleBtn").addEventListener("click", shuffleOrder);
 
     function renderTalezonYouTube(ui) {
       return `
@@ -665,6 +680,7 @@
       document.title = ui.title;
       document.getElementById("siteTitle").textContent = ui.brand;
       document.getElementById("filterAll").textContent = ui.all;
+      document.getElementById("shuffleBtn").textContent = ui.shuffle;
       ytFallbackText.textContent = ui.ytFallback;
 
       const bioLink = document.getElementById("bioNavLink");
@@ -694,7 +710,8 @@
       const grid = document.createElement("div");
       grid.className = "grid";
 
-      TRACKS.forEach((track, idx) => {
+      displayOrder.forEach((idx) => {
+        const track = TRACKS[idx];
         if (currentProject !== "all" && track.project !== currentProject) return;
 
         const card = document.createElement("article");
@@ -780,7 +797,7 @@
       });
     });
 
-    render();
+    shuffleOrder();
   </script>
 </body>
 </html>
