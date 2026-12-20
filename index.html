@@ -12,7 +12,7 @@
       color: #eef2f6;
       max-width: 1080px;
       margin: 36px auto;
-      padding: 0 20px 80px;
+      padding: 0 20px 110px;
       line-height: 1.6;
     }
     .topbar {
@@ -49,7 +49,11 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
+    .card:hover { border-color: #4b6584; transform: translateY(-2px); }
+    .card.playing { border-color: #2f6fed; box-shadow: 0 0 0 1px #2f6fed; }
     .card img {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -57,16 +61,35 @@
       background: #0b0e12;
       display: block;
     }
-    .card-body { padding: 14px; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .project {
       font-size: 12px;
       color: #93c5fd;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 4px;
     }
-    .title { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+    .title { font-size: 16px; font-weight: 600; margin: 0; }
     .meta { font-size: 13px; color: #94a3b8; }
+    .demo-row {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .demo-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    .card.playing .demo-pill {
+      background: #2f6fed;
+      border-color: #2f6fed;
+      color: #fff;
+    }
 
     /* YouTube tarzı Talezon TV arayüzü */
     .yt-shell {
@@ -85,11 +108,7 @@
       margin-bottom: 18px;
       border-bottom: 1px solid #272727;
     }
-    .yt-channel {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .yt-channel { display: flex; align-items: center; gap: 14px; }
     .yt-avatar {
       width: 56px;
       height: 56px;
@@ -103,255 +122,4 @@
       font-size: 20px;
       flex-shrink: 0;
     }
-    .yt-name { margin: 0; font-size: 20px; color: #f1f1f1; }
-    .yt-handle { margin: 2px 0 0; font-size: 13px; color: #aaaaaa; }
-    .yt-open {
-      background: #ff0000;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 999px;
-    }
-    .yt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .yt-placeholder {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .yt-thumb {
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      background: #1f1f1f;
-      border: 1px dashed #3a3a3a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #aaaaaa;
-      font-size: 13px;
-      padding: 12px;
-      text-align: center;
-    }
-    .yt-title { margin: 0; font-size: 14px; font-weight: 600; color: #f1f1f1; }
-    .yt-sub { margin: 0; font-size: 12px; color: #aaaaaa; }
-
-    .missing { margin-top: 24px; font-size: 13px; color: #fca5a5; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <h1 class="brand" id="siteTitle">R. Eren</h1>
-    <div class="controls">
-      <button type="button" data-lang="tr">TR</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="ru">RU</button>
-      <a id="bioNavLink" class="nav-bio" href="./bio.html">Biyografi</a>
-    </div>
-  </header>
-
-  <nav class="filters">
-    <button type="button" data-project="all" class="active" id="filterAll">Tümü</button>
-    <button type="button" data-project="Songolog">Songolog</button>
-    <button type="button" data-project="Talezon TV">Talezon TV</button>
-  </nav>
-
-  <main id="viewContainer"></main>
-  <div class="missing" id="missingCovers"></div>
-
-  <script>
-    const UI = {
-      tr: {
-        title: "R. Eren — Üretimler",
-        brand: "R. Eren",
-        bio: "Biyografi",
-        all: "Tümü",
-        missing: "Eksik kapak dosyaları: ",
-        ytHandle: "@talezontv • Henüz video eklenmedi",
-        ytOpen: "YouTube'da Aç",
-        ytThumb: "Yeni bölüm yakında",
-        ytSlotTitle: "Talezon TV Arşivi",
-        ytSlotSub: "Masallar ve anlatılar buraya eklenecek"
-      },
-      en: {
-        title: "R. Eren — Releases",
-        brand: "R. Eren",
-        bio: "Bio",
-        all: "All",
-        missing: "Missing cover files: ",
-        ytHandle: "@talezontv • No videos added yet",
-        ytOpen: "Open on YouTube",
-        ytThumb: "Coming soon",
-        ytSlotTitle: "Talezon TV Archive",
-        ytSlotSub: "Stories and narrations will appear here"
-      },
-      ru: {
-        title: "R. Eren — Работы",
-        brand: "R. Eren",
-        bio: "Биография",
-        all: "Все",
-        missing: "Не найденные обложки: ",
-        ytHandle: "@talezontv • Видео пока не добавлены",
-        ytOpen: "Открыть на YouTube",
-        ytThumb: "Скоро",
-        ytSlotTitle: "Архив Talezon TV",
-        ytSlotSub: "Сказки и истории появятся здесь"
-      }
-    };
-
-    const TRACKS = [
-      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg" },
-      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg" },
-      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg" },
-      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg" },
-      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg" },
-      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg" },
-      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg" },
-      { title: "Kısır Kısır / Kış Arkası", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg" },
-      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerdeMiCasa.jpg" },
-      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg" },
-      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg" },
-      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg" },
-      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg" },
-      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg" },
-      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg" },
-      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg" },
-      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg" },
-      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg" },
-      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg" },
-      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg" },
-      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg" },
-      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg" },
-      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg" },
-      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg" },
-      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg" },
-      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg" },
-      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg" },
-      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg" },
-      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg" },
-      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg" }
-    ];
-
-    const params = new URLSearchParams(location.search);
-    let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
-    if (!UI[currentLang]) currentLang = "tr";
-    let currentProject = "all";
-    const missingSet = new Set();
-
-    function renderTalezonYouTube(ui) {
-      return `
-        <section class="yt-shell">
-          <div class="yt-banner">
-            <div class="yt-channel">
-              <div class="yt-avatar">▶</div>
-              <div>
-                <h2 class="yt-name">Talezon TV</h2>
-                <p class="yt-handle">${ui.ytHandle}</p>
-              </div>
-            </div>
-            <a class="yt-open" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">${ui.ytOpen}</a>
-          </div>
-          <div class="yt-grid">
-            ${[1, 2, 3].map(() => `
-              <a class="yt-placeholder" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">
-                <div class="yt-thumb">${ui.ytThumb}</div>
-                <p class="yt-title">${ui.ytSlotTitle}</p>
-                <p class="yt-sub">${ui.ytSlotSub}</p>
-              </a>
-            `).join("")}
-          </div>
-        </section>
-      `;
-    }
-
-    function render() {
-      const ui = UI[currentLang];
-      document.documentElement.lang = currentLang;
-      document.title = ui.title;
-      document.getElementById("siteTitle").textContent = ui.brand;
-      document.getElementById("filterAll").textContent = ui.all;
-
-      const bioLink = document.getElementById("bioNavLink");
-      bioLink.textContent = ui.bio;
-      bioLink.href = `./bio.html?lang=${currentLang}`;
-
-      document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-      document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.project === currentProject);
-      });
-
-      const container = document.getElementById("viewContainer");
-      container.innerHTML = "";
-
-      if (currentProject === "Talezon TV") {
-        container.innerHTML = renderTalezonYouTube(ui);
-        updateMissing();
-        return;
-      }
-
-      const list = TRACKS.filter((t) => currentProject === "all" || t.project === currentProject);
-      const grid = document.createElement("div");
-      grid.className = "grid";
-
-      list.forEach((track) => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const img = document.createElement("img");
-        img.src = `./${encodeURI(track.cover)}`;
-        img.alt = track.title;
-        img.addEventListener("error", () => {
-          missingSet.add(track.cover);
-          updateMissing();
-        });
-
-        const body = document.createElement("div");
-        body.className = "card-body";
-        body.innerHTML = `
-          <div class="project">${track.project}</div>
-          <h2 class="title">${track.title}</h2>
-          <div class="meta">${track.lang} · ${track.cover}</div>
-        `;
-
-        card.appendChild(img);
-        card.appendChild(body);
-        grid.appendChild(card);
-      });
-
-      container.appendChild(grid);
-      updateMissing();
-    }
-
-    function updateMissing() {
-      const el = document.getElementById("missingCovers");
-      el.textContent = missingSet.size ? UI[currentLang].missing + Array.from(missingSet).join(", ") : "";
-    }
-
-    document.querySelectorAll(".controls button[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentLang = btn.dataset.lang;
-        localStorage.setItem("site_lang", currentLang);
-        missingSet.clear();
-        render();
-      });
-    });
-
-    document.querySelectorAll(".filters button[data-project]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentProject = btn.dataset.project;
-        render();
-      });
-    });
-
-    render();
-  </script>
-</body>
-</html>
+    .yt-name { margin: 0; font-size: 20px; color: #f1f1f1;
