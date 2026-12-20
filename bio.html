@@ -55,14 +55,6 @@
       border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .avatar-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-
     .avatar-wrap {
       width: 164px;
       height: 206px;
@@ -80,32 +72,6 @@
       object-fit: cover;
       object-position: center top;
       display: block;
-    }
-
-    .photo-socials {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      max-width: 260px;
-    }
-
-    .photo-socials a {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #f3f6f5;
-      text-decoration: none;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(15, 18, 22, 0.42);
-      border: 1px solid rgba(217, 164, 65, 0.35);
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .photo-socials a:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--page-bg);
     }
 
     .identity {
@@ -177,6 +143,35 @@
       letter-spacing: 0.06em;
       color: var(--accent);
       white-space: nowrap;
+    }
+
+    .bottom-socials {
+      width: 100%;
+      margin-top: auto;
+      border-top: 1px solid var(--band-border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .bottom-socials a {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #f3f6f5;
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(15, 18, 22, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .bottom-socials a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--page-bg);
     }
 
     /* Sağ biyografi alanı */
@@ -280,6 +275,10 @@
         border-bottom: 1px solid var(--card-border);
       }
 
+      .bottom-socials {
+        margin-top: 4px;
+      }
+
       .content-pane {
         padding: 24px 20px 30px;
       }
@@ -290,16 +289,8 @@
 
   <div class="sheet">
     <aside class="sidebar">
-      <div class="avatar-block">
-        <div class="avatar-wrap">
-          <img src="./resim.png" alt="R.Eren profil fotoğrafı" />
-        </div>
-        <div class="photo-socials" aria-label="Songolog sosyal ve yayın bağlantıları">
-          <a href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer">Apple Music</a>
-          <a href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer">Spotify</a>
-          <a href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        </div>
+      <div class="avatar-wrap">
+        <img src="./resim.png" alt="R.Eren profil fotoğrafı" />
       </div>
 
       <div class="identity">
@@ -318,6 +309,13 @@
           <li><a href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer">Facebook <span class="link-tag">Social</span></a></li>
         </ul>
       </div>
+
+      <nav class="bottom-socials" aria-label="Songolog sosyal ve yayın bağlantıları">
+        <a href="https://music.apple.com/us/artist/songolog/6843527568" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        <a href="https://open.spotify.com/intl-tr/artist/5Xdi7FxJ9FwuXz7nYUiG6y?si=iopEIkqZSDSFJg5OJtAwDA" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://www.instagram.com/songologtv/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/songolog/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </nav>
     </aside>
 
     <div class="content-pane">
