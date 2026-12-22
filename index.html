@@ -106,7 +106,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       font-size: 12px;
       color: #cbd5e1;
@@ -123,21 +123,13 @@
       border-color: #2f6fed;
       color: #fff;
     }
-    .lyric-card-btn {
-      color: #cbd5e1;
-      background: #141920;
-      border: 1px solid #334155;
+    .lyric-btn {
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-    .lyric-card-btn:hover {
-      color: #ffffff;
-      border-color: #60a5fa;
-      background: #1d2736;
+      background: #141920;
+      border: 1px solid #334155;
+      color: #e2e8f0;
     }
     .yt-card-link {
       color: #fca5a5;
@@ -277,7 +269,7 @@
     }
     .missing { margin-top: 24px; font-size: 13px; color: #fca5a5; }
 
-    /* Gömülü YouTube & Şarkı Sözü modal oynatıcıları */
+    /* Gömülü YouTube / Söz modal oynatıcı */
     .yt-modal {
       position: fixed;
       inset: 0;
@@ -297,12 +289,6 @@
       border: 1px solid #2b3544;
       border-radius: 14px;
       overflow: hidden;
-    }
-    .lyric-modal-box {
-      max-width: 560px;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
     }
     .yt-modal-head {
       display: flex;
@@ -333,17 +319,6 @@
       border: 0;
       display: block;
     }
-    .lyric-body {
-      padding: 18px 20px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      font-family: inherit;
-      font-size: 15px;
-      line-height: 1.75;
-      color: #eef2f6;
-      background: #0f1216;
-      margin: 0;
-    }
     .yt-fallback {
       padding: 12px 16px;
       font-size: 13px;
@@ -356,52 +331,32 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    .lyrics-pre {
+      margin: 0;
+      padding: 20px;
+      max-height: 60vh;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      background: #0f1216;
+    }
 
     @media (max-width: 640px) {
-      body {
-        margin: 18px auto;
-        padding: 0 12px 130px;
-      }
-      .topbar {
-        gap: 8px;
-      }
-      .brand {
-        font-size: 20px;
-      }
-      .social-link span {
-        display: none;
-      }
-      .social-link {
-        padding: 7px 9px;
-      }
-      .grid,
-      .yt-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .card-body {
-        padding: 10px;
-        gap: 4px;
-      }
-      .title {
-        font-size: 14px;
-      }
-      .demo-row {
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .yt-shell {
-        padding: 14px;
-      }
-      .player-bar {
-        flex-wrap: wrap;
-        padding: 8px 12px;
-        gap: 8px;
-      }
-      .player-progress {
-        order: 4;
-        width: 100%;
-      }
+      body { margin: 18px auto; padding: 0 12px 130px; }
+      .topbar { gap: 8px; }
+      .brand { font-size: 20px; }
+      .social-link span { display: none; }
+      .social-link { padding: 7px 9px; }
+      .grid, .yt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card-body { padding: 10px; gap: 4px; }
+      .title { font-size: 14px; }
+      .demo-row { flex-wrap: wrap; gap: 6px; }
+      .yt-shell { padding: 14px; }
+      .player-bar { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+      .player-progress { order: 4; width: 100%; }
     }
   </style>
 </head>
@@ -456,18 +411,6 @@
     <button type="button" id="stopBtn">✕</button>
   </div>
 
-  <div class="yt-modal" id="lyricModal" role="dialog" aria-modal="true" aria-labelledby="lyricModalTitle">
-    <div class="yt-modal-box lyric-modal-box">
-      <div class="yt-modal-head">
-        <h2 class="yt-modal-title" id="lyricModalTitle">—</h2>
-        <div class="yt-modal-actions">
-          <button type="button" id="lyricModalClose">✕</button>
-        </div>
-      </div>
-      <pre class="lyric-body" id="lyricModalBody"></pre>
-    </div>
-  </div>
-
   <div class="yt-modal" id="ytModal" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
     <div class="yt-modal-box">
       <div class="yt-modal-head">
@@ -491,9 +434,35 @@
     </div>
   </div>
 
+  <div class="yt-modal" id="lyricsModal" role="dialog" aria-modal="true" aria-labelledby="lyricsModalTitle">
+    <div class="yt-modal-box">
+      <div class="yt-modal-head">
+        <h2 class="yt-modal-title" id="lyricsModalTitle">—</h2>
+        <div class="yt-modal-actions">
+          <button type="button" id="lyricsModalClose">✕</button>
+        </div>
+      </div>
+      <pre class="lyrics-pre" id="lyricsContent"></pre>
+    </div>
+  </div>
+
   <audio id="audioEngine" preload="none"></audio>
 
   <script>
+    const COVERS_DIR = "./covers";
+    const IMAGES_DIR = "./images";
+    const LYRICS_DIR = "./lyrics";
+    const AUDIO_DIR  = "./audio";
+
+    const getCoverPath = (file) => `${COVERS_DIR}/${encodeURI(file)}`;
+    const getImagePath = (file) => `${IMAGES_DIR}/${encodeURI(file)}`;
+    const getLyricPath = (file) => `${LYRICS_DIR}/${encodeURI(file)}`;
+    const getAudioPath = (file) => {
+      if (!file) return "";
+      if (file.startsWith("./") || file.startsWith("http")) return encodeURI(file);
+      return `${AUDIO_DIR}/${encodeURI(file)}`;
+    };
+
     const UI = {
       tr: {
         title: "R. Eren — Üretimler",
@@ -505,9 +474,8 @@
         demoReady: "30 sn demo",
         demoPlaying: "Çalıyor",
         noDemo: "Demo yok",
-        lyricsBtn: "Sözler",
-        lyricsLoading: "Sözler yükleniyor...",
-        lyricsMissing: "Şarkı sözü dosyası bulunamadı.",
+        lyrics: "Sözler",
+        lyricsMissing: "Bu şarkı için söz dosyası bulunamadı.",
         listenFull: "Tamamını dinle",
         ytFallback: "Video açılmazsa (özellikle albüm/liste linklerinde) sağdaki butondan açabilirsin.",
         ytHandle: "@talezontv • Henüz video eklenmedi",
@@ -526,9 +494,8 @@
         demoReady: "30s preview",
         demoPlaying: "Playing",
         noDemo: "No preview",
-        lyricsBtn: "Lyrics",
-        lyricsLoading: "Loading lyrics...",
-        lyricsMissing: "Lyrics file not found.",
+        lyrics: "Lyrics",
+        lyricsMissing: "Lyrics file not found for this track.",
         listenFull: "Listen full",
         ytFallback: "If the embed fails (especially for playlists), open it via the button on the right.",
         ytHandle: "@talezontv • No videos added yet",
@@ -547,9 +514,8 @@
         demoReady: "Демо 30 сек",
         demoPlaying: "Играет",
         noDemo: "Нет демо",
-        lyricsBtn: "Текст",
-        lyricsLoading: "Загрузка текста...",
-        lyricsMissing: "Файл текста не найден.",
+        lyrics: "Текст",
+        lyricsMissing: "Файл текста для этого трека не найден.",
         listenFull: "Полностью",
         ytFallback: "Если плеер не открылся (особенно для плейлистов), нажмите кнопку справа.",
         ytHandle: "@talezontv • Видео пока не добавлены",
@@ -561,55 +527,45 @@
     };
 
     const DEFAULT_CLIP_SEC = 30;
-    const LYRICS_DIR = "./lyrics";
 
-    const TALEZON_SLOTS = [
-      { cover: "masal1.jpg", alt: "Masal 1" },
-      { cover: "masal2.jpg", alt: "Masal 2" },
-      { cover: "masal3.jpg", alt: "Masal 3" }
-    ];
+  const TALEZON_SLOTS = [
+  { cover: "covers/masal1.jpg", alt: "Masal 1" },
+  { cover: "covers/masal2.jpg", alt: "Masal 2" },
+  { cover: "covers/masal3.jpg", alt: "Masal 3" }
+];
 
     const TRACKS = [
-      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg", demo: "./audio/Ahdelikiz-new.mp3", youtube: "https://youtu.be/l2w0YgELLv0?si=i5SpT2U2M9LqpVbw" },
-      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg", demo: "./audio/AWinterFairyTale-new.mp3", youtube: "https://youtu.be/AseQiJmWG4I?si=dTH20RGuUiVqDW6N" },
-      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg", demo: "./audio/BasimdaKavakYelleri-new.mp3", youtube: "https://youtu.be/Jqe89M4x3fc?si=z5gAV1bv02Od3P0T" },
-      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg", demo: "./audio/DaughteroftheDawn-new.mp3", youtube: "https://youtu.be/O5AAueMW-kw?si=iMILysZsqbaSctgz" },
-      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg", demo: "./audio/dillosubito-new.mp3", youtube: "https://youtu.be/nhBI62ChpiE?si=uGLdHuCCamw0fYsP" },
-      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg", demo: "./audio/HappyNewYear-new.mp3", youtube: "https://youtu.be/-6ArFqVsgag?si=p35mHkxNCHj9qd4o" },
-      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg", demo: "./audio/iboughtahorseitkickedme-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_k9pWdUxuzRj4xQagLI60ejye_5zBuSzDc&si=i_uCP3smK8p3V3pM" },
-      { title: "Kış Şarkısı", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg", demo: "./audio/kissarkisi-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kTSG0twUmaUHz577Q6AP7hBhs6vUk8yhg&si=XvKp5Xxj6APDxtSP" },
-      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerdeMiCasa.jpg", demo: "./audio/LaMujerdeMiCasa-new.mp3", youtube: "https://youtu.be/rEqCVU8yojM?si=HsLeVOK0mSyrY7Zf" },
-      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg", demo: "./audio/LaVedetteC'estToi-new.mp3", youtube: "https://youtu.be/M8FLrCBH-aI?si=zpfBioAh092vxcSG" },
-      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", demo: "./audio/Lebleujusqu'auxépaules-new.mp3", youtube: "https://youtu.be/6Kblip3HgQ8?si=1VAmcCXrlO1ja4Sl" },
-      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg", demo: "./audio/MiHombreMiHogar-new.mp3", youtube: "https://youtu.be/mUNm7yr6D4M?si=_a5Ydo2IOUSt_H65" },
-      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg", demo: "./audio/Monchatcâlin-new.mp3", youtube: "https://youtu.be/XP_pF2uXVN0?si=lzhWmSOhu-IyhzFP" },
-      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg", demo: "./audio/Nonscordarmi-new.mp3", youtube: "https://youtu.be/Yl7ONbb6G1I?si=hyXHWAwhdK9Bbs-S" },
-      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg", demo: "./audio/Okendinibiliyor-new.mp3", youtube: "https://youtu.be/A54BoqSipxQ?si=esg-ESG92blQtwc-" },
-      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg", demo: "./audio/PrimeraChispa-new.mp3", youtube: "https://youtu.be/V-MuxtYCmFU?si=CdBtx7HL1O79TlLl" },
-      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg", demo: "./audio/sayitnow-new.mp3", youtube: "https://youtu.be/PryqQskZeN0?si=Tw2KMfOfd_2kqxcr" },
-      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg", demo: "./audio/schastevprazdnike-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kNBoYFRl94jLCB2XOrbyfY6YHMJXm0T_o&si=s7MGEVMnAsU3vfdh" },
-      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg", demo: "./audio/SeninMasalin-new.mp3", youtube: "https://youtu.be/QK8_PCljZN8?si=FGxCQcxkauFmXAw7" },
-      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", demo: "./audio/Sevgisonsuzbiryol-new.mp3", youtube: "https://youtu.be/tmcQJQPeQHQ?si=DLczv6KP9qTcAd-b" },
-      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg", demo: "./audio/StarringYou-new.mp3", youtube: "https://youtu.be/aePI5rggz1g?si=nsN9EGUqZ_DMFszd" },
-      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg", demo: "./audio/SueñodeInvierno-new.mp3", youtube: "https://youtu.be/0UKTl-4anGQ?si=f48nCfWWHH6ujw-Y" },
-      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg", demo: "./audio/TelefonaBak-new.mp3", youtube: "https://youtu.be/FIb8aj7iod8?si=n4vCSU5_9HLJUHoL" },
-      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", demo: "./audio/tupeuxetreheureuxtumasperdu-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_lEflYRZfxfbafXGRD3CS8xLIy5-bLKC_A&si=euiqf-qrMqjuiErh" },
-      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg", demo: "./audio/UmCafeUmaFlor-new.mp3", youtube: "https://youtu.be/B4vrHuxaQts?si=Q8zXrCquKCNP-dxC" },
-      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg", demo: "./audio/UzaktaDurma-new.mp3", youtube: "https://youtu.be/jp505Wzhqf4?si=0n0TEt8zE9PgNb3r" },
-      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg", demo: "./audio/wheressupermannow-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_nXWujRmHe_EA1WAtfM6bJng7RafBxzEGw&si=lWrnxc-1FQ2OJdiu" },
-      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg", demo: "./audio/Ахтестарыедни-new.mp3", youtube: "https://youtu.be/qmClFUfYDhs?si=VZoOtNQ-hwdGlET9" },
-      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg", demo: "./audio/ТебяНет-new.mp3", youtube: "https://youtu.be/xIkGLSvohQ0?si=z57__JPkcAOZMO24" },
-      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", demo: "./audio/ЧеловекРусскаяНародная-new.mp3", youtube: "https://youtu.be/f63DLfqXAtU?si=-mj_bO-ub0ozDpk1" }
+      { title: "Ah Deli Kız", project: "Songolog", lang: "TR", cover: "Ahdelikiz.jpg", lyric: "Ahdelikiz.txt", demo: "Ahdelikiz-new.mp3", youtube: "https://youtu.be/l2w0YgELLv0?si=i5SpT2U2M9LqpVbw" },
+      { title: "A Winter Fairy Tale", project: "Songolog", lang: "EN", cover: "AWinterFairyTale.jpg", lyric: "AWinterFairyTale.txt", demo: "AWinterFairyTale-new.mp3", youtube: "https://youtu.be/AseQiJmWG4I?si=dTH20RGuUiVqDW6N" },
+      { title: "Başımda Kavak Yelleri", project: "Songolog", lang: "TR", cover: "BasimdaKavakYelleri.jpg", lyric: "BasimdaKavakYelleri.txt", demo: "BasimdaKavakYelleri-new.mp3", youtube: "https://youtu.be/Jqe89M4x3fc?si=z5gAV1bv02Od3P0T" },
+      { title: "Daughter of the Dawn", project: "Songolog", lang: "EN", cover: "DaughteroftheDawn.jpg", lyric: "DaughteroftheDawn.txt", demo: "DaughteroftheDawn-new.mp3", youtube: "https://youtu.be/O5AAueMW-kw?si=iMILysZsqbaSctgz" },
+      { title: "Dillo Subito", project: "Songolog", lang: "IT", cover: "dillosubito.jpg", lyric: "dillosubito.txt", demo: "dillosubito-new.mp3", youtube: "https://youtu.be/nhBI62ChpiE?si=uGLdHuCCamw0fYsP" },
+      { title: "Happy New Year", project: "Songolog", lang: "EN", cover: "HappyNewYear.jpg", lyric: "HappyNewYear.txt", demo: "HappyNewYear-new.mp3", youtube: "https://youtu.be/-6ArFqVsgag?si=p35mHkxNCHj9qd4o" },
+      { title: "I Bought a Horse It Kicked Me", project: "Songolog", lang: "EN", cover: "iboughtahorseitkickedme.jpg", lyric: "iboughtahorseitkickedme.txt", demo: "iboughtahorseitkickedme-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_k9pWdUxuzRj4xQagLI60ejye_5zBuSzDc&si=i_uCP3smK8p3V3pM" },
+      { title: "Kış Şarkısı", project: "Songolog", lang: "TR", cover: "kissarkisi.jpg", lyric: "kissarkisi.txt", demo: "kissarkisi-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kTSG0twUmaUHz577Q6AP7hBhs6vUk8yhg&si=XvKp5Xxj6APDxtSP" },
+      { title: "La Mujer de Mi Casa", project: "Songolog", lang: "ES", cover: "LaMujerdeMiCasa.jpg", lyric: "LaMujerdeMiCasa.txt", demo: "LaMujerdeMiCasa-new.mp3", youtube: "https://youtu.be/rEqCVU8yojM?si=HsLeVOK0mSyrY7Zf" },
+      { title: "La Vedette C'est Toi", project: "Songolog", lang: "FR", cover: "LaVedetteC'estToi.jpg", lyric: "LaVedetteC'estToi.txt", demo: "LaVedetteC'estToi-new.mp3", youtube: "https://youtu.be/M8FLrCBH-aI?si=zpfBioAh092vxcSG" },
+      { title: "Le Bleu Jusqu'aux Épaules", project: "Songolog", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", lyric: "Lebleujusqu'auxépaules.txt", demo: "Lebleujusqu'auxépaules-new.mp3", youtube: "https://youtu.be/6Kblip3HgQ8?si=1VAmcCXrlO1ja4Sl" },
+      { title: "Mi Hombre Mi Hogar", project: "Songolog", lang: "ES", cover: "MiHombreMiHogar.jpg", lyric: "MiHombreMiHogar.txt", demo: "MiHombreMiHogar-new.mp3", youtube: "https://youtu.be/mUNm7yr6D4M?si=_a5Ydo2IOUSt_H65" },
+      { title: "Mon Chat Câlin", project: "Songolog", lang: "FR", cover: "Monchatcâlin.jpg", lyric: "Monchatcâlin.txt", demo: "Monchatcâlin-new.mp3", youtube: "https://youtu.be/XP_pF2uXVN0?si=lzhWmSOhu-IyhzFP" },
+      { title: "Non Scordar Mi", project: "Songolog", lang: "IT", cover: "Nonscordarmi.jpg", lyric: "Nonscordarmi.txt", demo: "Nonscordarmi-new.mp3", youtube: "https://youtu.be/Yl7ONbb6G1I?si=hyXHWAwhdK9Bbs-S" },
+      { title: "O Kendini Biliyor", project: "Songolog", lang: "TR", cover: "Okendinibiliyor.jpg", lyric: "Okendinibiliyor.txt", demo: "Okendinibiliyor-new.mp3", youtube: "https://youtu.be/A54BoqSipxQ?si=esg-ESG92blQtwc-" },
+      { title: "Primera Chispa", project: "Songolog", lang: "ES", cover: "PrimeraChispa.jpg", lyric: "PrimeraChispa.txt", demo: "PrimeraChispa-new.mp3", youtube: "https://youtu.be/V-MuxtYCmFU?si=CdBtx7HL1O79TlLl" },
+      { title: "Say It Now", project: "Songolog", lang: "EN", cover: "sayitnow.jpg", lyric: "sayitnow.txt", demo: "sayitnow-new.mp3", youtube: "https://youtu.be/PryqQskZeN0?si=Tw2KMfOfd_2kqxcr" },
+      { title: "Счастья в празднике", project: "Songolog", lang: "RU", cover: "schastevprazdnike.jpg", lyric: "schastevprazdnike.txt", demo: "schastevprazdnike-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kNBoYFRl94jLCB2XOrbyfY6YHMJXm0T_o&si=s7MGEVMnAsU3vfdh" },
+      { title: "Senin Masalın", project: "Songolog", lang: "TR", cover: "SeninMasalin.jpg", lyric: "SeninMasalin.txt", demo: "SeninMasalin-new.mp3", youtube: "https://youtu.be/QK8_PCljZN8?si=FGxCQcxkauFmXAw7" },
+      { title: "Sevgi Sonsuz Bir Yol", project: "Songolog", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", lyric: "Sevgisonsuzbiryol.txt", demo: "Sevgisonsuzbiryol-new.mp3", youtube: "https://youtu.be/tmcQJQPeQHQ?si=DLczv6KP9qTcAd-b" },
+      { title: "Starring You", project: "Songolog", lang: "EN", cover: "StarringYou.jpg", lyric: "StarringYou.txt", demo: "StarringYou-new.mp3", youtube: "https://youtu.be/aePI5rggz1g?si=nsN9EGUqZ_DMFszd" },
+      { title: "Sueño de Invierno", project: "Songolog", lang: "ES", cover: "SueñodeInvierno.jpg", lyric: "SueñodeInvierno.txt", demo: "SueñodeInvierno-new.mp3", youtube: "https://youtu.be/0UKTl-4anGQ?si=f48nCfWWHH6ujw-Y" },
+      { title: "Telefona Bak", project: "Songolog", lang: "TR", cover: "TelefonaBak.jpg", lyric: "TelefonaBak.txt", demo: "TelefonaBak-new.mp3", youtube: "https://youtu.be/FIb8aj7iod8?si=n4vCSU5_9HLJUHoL" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", project: "Songolog", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", lyric: "tupeuxetreheureuxtumasperdu.txt", demo: "tupeuxetreheureuxtumasperdu-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_lEflYRZfxfbafXGRD3CS8xLIy5-bLKC_A&si=euiqf-qrMqjuiErh" },
+      { title: "Um Café Uma Flor", project: "Songolog", lang: "PT", cover: "UmCafeUmaFlor.jpg", lyric: "UmCafeUmaFlor.txt", demo: "UmCafeUmaFlor-new.mp3", youtube: "https://youtu.be/B4vrHuxaQts?si=Q8zXrCquKCNP-dxC" },
+      { title: "Uzakta Durma", project: "Songolog", lang: "TR", cover: "UzaktaDurma.jpg", lyric: "UzaktaDurma.txt", demo: "UzaktaDurma-new.mp3", youtube: "https://youtu.be/jp505Wzhqf4?si=0n0TEt8zE9PgNb3r" },
+      { title: "Where's Superman Now", project: "Songolog", lang: "EN", cover: "wheressupermannow.jpg", lyric: "wheressupermannow.txt", demo: "wheressupermannow-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_nXWujRmHe_EA1WAtfM6bJng7RafBxzEGw&si=lWrnxc-1FQ2OJdiu" },
+      { title: "Ах, те старые дни", project: "Songolog", lang: "RU", cover: "Ахтестарыедни.jpg", lyric: "Ахтестарыедни.txt", demo: "Ахтестарыедни-new.mp3", youtube: "https://youtu.be/qmClFUfYDhs?si=VZoOtNQ-hwdGlET9" },
+      { title: "Тебя нет", project: "Songolog", lang: "RU", cover: "ТебяНет.jpg", lyric: "ТебяНет.txt", demo: "ТебяНет-new.mp3", youtube: "https://youtu.be/xIkGLSvohQ0?si=z57__JPkcAOZMO24" },
+      { title: "Человек — русская народная", project: "Songolog", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", lyric: "ЧеловекРусскаяНародная.txt", demo: "ЧеловекРусскаяНародная-new.mp3", youtube: "https://youtu.be/f63DLfqXAtU?si=-mj_bO-ub0ozDpk1" }
     ];
-
-    function getLyricPath(track) {
-      if (track.lyric) return track.lyric;
-      if (track.demo) {
-        const base = track.demo.split("/").pop().replace(/-new\.mp3$/i, "").replace(/\.mp3$/i, "");
-        return `${LYRICS_DIR}/${base}.txt`;
-      }
-      return `${LYRICS_DIR}/${track.cover.replace(/\.[^.]+$/, "")}.txt`;
-    }
 
     const params = new URLSearchParams(location.search);
     let currentLang = params.get("lang") || localStorage.getItem("site_lang") || "tr";
@@ -619,7 +575,6 @@
     let activeClipSec = DEFAULT_CLIP_SEC;
     let displayOrder = TRACKS.map((_, i) => i);
     const missingSet = new Set();
-    const lyricCache = new Map();
 
     const audio = document.getElementById("audioEngine");
     const playerBar = document.getElementById("playerBar");
@@ -629,51 +584,47 @@
     const playerYtLink = document.getElementById("playerYtLink");
     const togglePlayBtn = document.getElementById("togglePlayBtn");
 
-    const lyricModal = document.getElementById("lyricModal");
-    const lyricModalTitle = document.getElementById("lyricModalTitle");
-    const lyricModalBody = document.getElementById("lyricModalBody");
-
     const ytModal = document.getElementById("ytModal");
     const ytIframe = document.getElementById("ytIframe");
     const ytModalTitle = document.getElementById("ytModalTitle");
     const ytModalExternal = document.getElementById("ytModalExternal");
     const ytFallbackText = document.getElementById("ytFallbackText");
 
-    async function openLyricModal(track) {
-      const ui = UI[currentLang];
-      const path = getLyricPath(track);
-      lyricModalTitle.textContent = `${track.title} (${track.lang})`;
-      lyricModalBody.textContent = ui.lyricsLoading;
-      lyricModal.classList.add("open");
+    const lyricsModal = document.getElementById("lyricsModal");
+    const lyricsModalTitle = document.getElementById("lyricsModalTitle");
+    const lyricsContent = document.getElementById("lyricsContent");
 
-      if (lyricCache.has(path)) {
-        lyricModalBody.textContent = lyricCache.get(path);
+    function updateMissing() {
+      const el = document.getElementById("missingCovers");
+      if (!missingSet.size) {
+        el.textContent = "";
         return;
       }
+      el.textContent = UI[currentLang].missing + Array.from(missingSet).join(", ");
+    }
 
+    async function openLyricsModal(track) {
+      const ui = UI[currentLang];
+      const fileName = track.lyric || track.cover.replace(/\.[^.]+$/, ".txt");
+      lyricsModalTitle.textContent = `${track.title} — ${ui.lyrics}`;
+      lyricsContent.textContent = "...";
+      lyricsModal.classList.add("open");
       try {
-        const res = await fetch(encodeURI(path), { cache: "no-store" });
+        const res = await fetch(getLyricPath(fileName));
         if (!res.ok) throw new Error("not found");
-        const text = (await res.text()).replace(/^\uFEFF/, "").trim();
-        const finalText = text || ui.lyricsMissing;
-        lyricCache.set(path, finalText);
-        if (lyricModal.classList.contains("open")) {
-          lyricModalBody.textContent = finalText;
-        }
+        lyricsContent.textContent = await res.text();
       } catch (_) {
-        if (lyricModal.classList.contains("open")) {
-          lyricModalBody.textContent = ui.lyricsMissing;
-        }
+        lyricsContent.textContent = ui.lyricsMissing;
       }
     }
 
-    function closeLyricModal() {
-      lyricModal.classList.remove("open");
+    function closeLyricsModal() {
+      lyricsModal.classList.remove("open");
     }
 
-    document.getElementById("lyricModalClose").addEventListener("click", closeLyricModal);
-    lyricModal.addEventListener("click", (e) => {
-      if (e.target === lyricModal) closeLyricModal();
+    document.getElementById("lyricsModalClose").addEventListener("click", closeLyricsModal);
+    lyricsModal.addEventListener("click", (e) => {
+      if (e.target === lyricsModal) closeLyricsModal();
     });
 
     function toYouTubeEmbedUrl(rawUrl) {
@@ -685,13 +636,9 @@
           return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : null;
         }
         const v = url.searchParams.get("v");
-        if (v) {
-          return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0`;
-        }
+        if (v) return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0`;
         const list = url.searchParams.get("list");
-        if (list) {
-          return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}&autoplay=1`;
-        }
+        if (list) return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}&autoplay=1`;
       } catch (_) {}
       return null;
     }
@@ -699,10 +646,9 @@
     function openYouTubePlayer(track) {
       if (!track || !track.youtube) return;
       stopDemo();
-      const embedUrl = toYouTubeEmbedUrl(track.youtube);
       ytModalTitle.textContent = `${track.title} (${track.lang})`;
       ytModalExternal.href = track.youtube;
-      ytIframe.src = embedUrl || "";
+      ytIframe.src = toYouTubeEmbedUrl(track.youtube) || "";
       ytModal.classList.add("open");
     }
 
@@ -717,8 +663,8 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (lyricModal.classList.contains("open")) closeLyricModal();
         if (ytModal.classList.contains("open")) closeYouTubePlayer();
+        if (lyricsModal.classList.contains("open")) closeLyricsModal();
       }
     });
 
@@ -772,7 +718,7 @@
       syncPlayerYoutubeLink(track);
       playerBar.classList.add("active");
 
-      audio.src = encodeURI(track.demo);
+      audio.src = getAudioPath(track.demo);
       audio.currentTime = track.clipStart || 0;
       audio.play().then(() => {
         togglePlayBtn.textContent = "❚❚";
@@ -844,15 +790,6 @@
     document.getElementById("stopBtn").addEventListener("click", stopDemo);
     document.getElementById("shuffleBtn").addEventListener("click", shuffleOrder);
 
-    function updateMissing() {
-      const el = document.getElementById("missingCovers");
-      if (!missingSet.size) {
-        el.textContent = "";
-        return;
-      }
-      el.textContent = UI[currentLang].missing + Array.from(missingSet).join(", ");
-    }
-
     function renderTalezonYouTube(ui) {
       return `
         <section class="yt-shell">
@@ -871,7 +808,7 @@
               <a class="yt-placeholder" href="https://www.youtube.com/@talezontv" target="_blank" rel="noopener">
                 <div class="yt-thumb has-image">
                   <img
-                    src="./${encodeURI(slot.cover)}"
+                    src="${getCoverPath(slot.cover)}"
                     alt="${slot.alt}"
                     onload="this.parentElement.classList.add('has-image')"
                     onerror="this.parentElement.classList.remove('has-image'); this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${ui.ytThumb}' }));"
@@ -912,6 +849,7 @@
 
       const container = document.getElementById("viewContainer");
       container.innerHTML = "";
+      missingSet.clear();
 
       if (currentProject === "Talezon TV") {
         container.innerHTML = renderTalezonYouTube(ui);
@@ -922,22 +860,22 @@
       const grid = document.createElement("div");
       grid.className = "grid";
 
-      displayOrder.forEach((idx) => {
-        const track = TRACKS[idx];
+      displayOrder.forEach((index) => {
+        const track = TRACKS[index];
         if (currentProject !== "all" && track.project !== currentProject) return;
 
         const card = document.createElement("article");
-        card.className = "card" + (idx === activeTrackIndex ? " playing" : "");
-        card.dataset.index = idx;
+        card.className = "card" + (index === activeTrackIndex ? " playing" : "");
+        card.dataset.index = String(index);
 
         const img = document.createElement("img");
-        img.src = `./${encodeURI(track.cover)}`;
+        img.src = getCoverPath(track.cover);
         img.alt = track.title;
         img.loading = "lazy";
-        img.onerror = () => {
+        img.addEventListener("error", () => {
           missingSet.add(track.cover);
           updateMissing();
-        };
+        });
 
         const body = document.createElement("div");
         body.className = "card-body";
@@ -959,16 +897,16 @@
 
         const pill = document.createElement("span");
         pill.className = "demo-pill";
-        const isPlaying = idx === activeTrackIndex && !audio.paused;
+        const isPlaying = index === activeTrackIndex && !audio.paused;
         pill.textContent = !track.demo ? ui.noDemo : (isPlaying ? `❚❚ ${ui.demoPlaying}` : `▶ ${ui.demoReady}`);
 
         const lyricBtn = document.createElement("button");
         lyricBtn.type = "button";
-        lyricBtn.className = "lyric-card-btn";
-        lyricBtn.textContent = ui.lyricsBtn;
+        lyricBtn.className = "lyric-btn";
+        lyricBtn.textContent = ui.lyrics;
         lyricBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          openLyricModal(track);
+          openLyricsModal(track);
         });
 
         demoRow.append(pill, lyricBtn);
@@ -992,7 +930,7 @@
         card.append(img, body);
 
         card.addEventListener("click", () => {
-          if (track.demo) playTrackDemo(idx);
+          if (track.demo) playTrackDemo(index);
           else if (track.youtube) openYouTubePlayer(track);
         });
 
