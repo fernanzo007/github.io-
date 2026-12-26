@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "songolog_ornek_tr",
+    "title": "İlk İz",
+    "language": "TR",
+    "subtitle": "Özgün Şarkı",
+    "duration": "3:12",
+    "youtube": "https://youtube.com/@songolog",
+    "spotify": "",
+    "cover": "covers/songolog_ornek_tr.jpg",
+    "audio": "audio/songolog_ornek_tr.mp3",
+    "lyrics": "lyrics/songolog_ornek_tr.txt",
+    "lyrics_text": "Söz ve besteler bana ait,\nHer dizede yeni bir iz."
+  }
+]
