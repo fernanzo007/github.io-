@@ -225,7 +225,7 @@ a { color: inherit; text-decoration: none; }
     white-space: nowrap;
   }
   .news-track {
-    display: inline-flex;
+    display: inline-flex !important;
     gap: 10px;
     padding: 0 10px;
     animation: newsScroll 32s linear infinite;
@@ -284,7 +284,6 @@ a { color: inherit; text-decoration: none; }
   .mobile-header, .mobile-menu, .mobile-searchbar { display: none !important; }
 }
 
-/* Masaüstü arkaplanı */
 body { background: transparent; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("arkaplan.jpg") center / cover no-repeat; }
 </style>
@@ -564,7 +563,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       });
     }
 
-    // Haberler: masaüstünde 3, mobilde 6 (2 kere) kart
     function renderNews() {
       var grid = document.getElementById("newsGrid");
       grid.innerHTML = '<div class="news-track"></div>';
