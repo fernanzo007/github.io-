@@ -61,6 +61,7 @@ a { color: inherit; text-decoration: none; }
 .stage-lyric-btn { background: #2a303a; color: #ffd98e; border: 1px solid #3a4556; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 800; padding: 8px 12px; border-radius: 4px; cursor: pointer; white-space: nowrap; margin-right: 8px; }
 .stage-lyric-btn:hover { background: #3a4556; }
 .news-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.news-3 .news-track { display: contents; }
 .news-card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
 .news-card:hover { border-color: var(--accent); }
 .news-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; background: #141820; }
@@ -109,7 +110,6 @@ a { color: inherit; text-decoration: none; }
   .topbar { display: none; }
   .masthead { display: none; }
 
-  /* === Sabit üst başlık (logo + menü) === */
   .mobile-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 14px; position: sticky; top: 0; z-index: 60;
@@ -145,7 +145,6 @@ a { color: inherit; text-decoration: none; }
   .mobile-menu .lang-switch button.on { background: #a855f7; border-color: #a855f7; color: #fff; }
   .mobile-menu a { display: inline-block; color: #e879f9; font-size: 13px; margin-right: 14px; }
 
-  /* === Arama çubuğu === */
   .mobile-searchbar {
     position: sticky; top: 49px; z-index: 50;
     display: flex; gap: 8px; padding: 8px 14px;
@@ -164,7 +163,6 @@ a { color: inherit; text-decoration: none; }
 
   #arsiv { display: none; }
 
-  /* === Ana sahne: normal akış, çerçeveli, yapışkan DEĞİL === */
   .portal-grid {
     display: flex;
     flex-direction: column;
@@ -188,7 +186,6 @@ a { color: inherit; text-decoration: none; }
   .stage-yt-btn { background: #a855f7; color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 11px; }
   .stage-lyric-btn { background: rgba(255,255,255,.08); color: #e879f9; border-color: rgba(232,121,249,.4); border-radius: 999px; padding: 6px 12px; font-size: 11px; margin-right: 6px; }
 
-  /* === Yan kartlar === */
   .side-col {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -209,13 +206,11 @@ a { color: inherit; text-decoration: none; }
   .side-tale-body strong { color: #fff; font-size: 11px; line-height: 1.2; }
   .side-tale-body small { color: #e879f9; font-size: 9px; }
 
-  /* === Bölüm başlığı === */
   .sec-head { background: transparent; border-bottom: none; margin: 0; padding: 0; }
   .sec-head h2 { color: #fff; font-size: 12px; }
   .sec-head h2::before { content: ""; }
   .sec-head span { display: none; }
 
-  /* === Haberler: çerçeveli kayan bant === */
   #haberler { display: none; }
   .news-3 {
     position: relative;
@@ -229,7 +224,6 @@ a { color: inherit; text-decoration: none; }
     display: block;
     white-space: nowrap;
   }
-  .news-3 .news-track { display: contents; }
   .news-track {
     display: inline-flex;
     gap: 10px;
@@ -258,7 +252,6 @@ a { color: inherit; text-decoration: none; }
   .news-card p { display: none; }
   .news-cat { color: #e879f9; font-size: 9px; }
 
-  /* === Şarkı listesi === */
   .song-grid {
     display: flex;
     flex-direction: column;
@@ -571,14 +564,15 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       });
     }
 
-    // Haberler: mobilde sonsuz kayan bant — 2 kere çizilir, .news-track içine konur
+    // Haberler: masaüstünde 3, mobilde 6 (2 kere) kart
     function renderNews() {
       var grid = document.getElementById("newsGrid");
       grid.innerHTML = '<div class="news-track"></div>';
       var track = grid.querySelector(".news-track");
       var items = NEWS.slice(0, 3);
-      var doubled = items.concat(items);
-      doubled.forEach(function(n) {
+      var isMobile = window.innerWidth <= 960;
+      var list = isMobile ? items.concat(items) : items;
+      list.forEach(function(n) {
         var card = document.createElement("article");
         card.className = "news-card";
         card.innerHTML = '<img src="' + n.img + '" alt="' + n.title + '" /><div class="news-card-body"><span class="news-cat">' + n.cat + '</span><h3>' + n.title + '</h3><p>' + n.summary + '</p></div>';
