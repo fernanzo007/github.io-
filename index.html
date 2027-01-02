@@ -477,6 +477,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       { title: "Ах, те старые дни", lang: "RU", cover: "Ахтестарыедни.jpg", lyric: "Ахтестарыедни.txt", youtube: "https://youtu.be/qmClFUfYDhs" },
       { title: "Тебя нет", lang: "RU", cover: "ТебяНет.jpg", lyric: "ТебяНет.txt", youtube: "https://youtu.be/xIkGLSvohQ0" },
       { title: "Человек — русская народная", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", lyric: "ЧеловекРусскаяНародная.txt", youtube: "https://youtu.be/f63DLfqXAtU" }
+      { title: "봄날의 약속", lang: "KR", cover: "neonnaeinsaenguijjansaelleodeuyeyo.jpg", lyric: "neonnaeinsaenguijjansaelleodeuyeyo.txt", youtube: "https://youtu.be/4bM8clQE1zM?list=OLAK5uy_lI7mc4C1oRQBk_ZXYr2gI_64ZP1a2N3ow" }
     ];
 
     var NEWS = [
@@ -616,26 +617,28 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       });
     }
 
-    function init() {
+        function init() {
       currentLang = detectLang(); defaultLang = currentLang;
-      rebuildTales(); applyUI(); renderSides(); renderNews(); renderSongs();
+      rebuildTales();
+      fillLangFilter();
+      applyUI(); renderSides(); renderNews(); renderSongs();
       var def = tales.filter(function(tr) { return tr.yt_id; })[0] || tales[0];
       if (def) openStage(def, false, null);
     }
 
-    ["searchInput","searchInputMobile"].forEach(function(id){ var el=document.getElementById(id); if(el) el.oninput = renderSongs; });
-    ["catFilter","catFilterMobile"].forEach(function(id){ var el=document.getElementById(id); if(el) el.onchange = renderSongs; });
-
-    document.querySelectorAll("#langSwitch, #langSwitchMobile").forEach(function(sw) {
-      sw.addEventListener("click", function(e) {
-        var b = e.target.closest("button"); if (!b) return;
-        if (b.dataset.l === "auto") { localStorage.removeItem("songolog_lang"); currentLang = detectLang(); }
-        else { currentLang = b.dataset.l; localStorage.setItem("songolog_lang", currentLang); }
-        defaultLang = currentLang; rebuildTales(); applyUI(); renderSides(); renderSongs();
-        var def = tales.filter(function(tr) { return tr.yt_id; })[0] || tales[0];
-        if (def) openStage(def, false, null);
+    function fillLangFilter() {
+      ["catFilter","catFilterMobile"].forEach(function(id) {
+        var sel = document.getElementById(id);
+        if (!sel) return;
+        var existing = {};
+        for (var i = 0; i < sel.options.length; i++) existing[sel.options[i].value] = true;
+        var langs = {};
+        tales.forEach(function(t) { if (t.lang) langs[t.lang] = true; });
+        Object.keys(langs).sort().forEach(function(l) {
+          if (!existing[l]) sel.add(new Option(l, l));
+        });
       });
-    });
+    }
 
     document.getElementById("stageLyricBtn").addEventListener("click", function() { if (activeStageItem) openLyrics(activeStageItem); });
     init();
