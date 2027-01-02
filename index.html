@@ -94,15 +94,22 @@ a { color: inherit; text-decoration: none; }
 .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .modal-yt-link { display: inline-block; margin-top: 12px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 4px; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
 
-/* ================= MOBİL: SADE MÜZİK UYGULAMASI ================= */
+/* ================= MOBİL ================= */
 @media (max-width: 960px) {
   body { background: #0d0b18; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
-  body::before { display: none; }
+  /* Arkaplan: koyu katman + görsel */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgba(13,11,24,.85), rgba(13,11,24,.85)),
+                url("arkaplan.jpg") center / cover no-repeat;
+  }
 
   .topbar { display: none; }
   .masthead { display: none; }
 
-  /* Mobil üst başlık */
   .mobile-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 14px; position: sticky; top: 0; z-index: 50;
@@ -114,7 +121,6 @@ a { color: inherit; text-decoration: none; }
     border-radius: 12px; padding: 6px 12px; font-size: 13px; cursor: pointer;
   }
 
-  /* Mobil menü (dil + bio) */
   .mobile-menu {
     display: none; padding: 12px 14px; background: #141020;
     border-bottom: 1px solid rgba(255,255,255,.08);
@@ -128,7 +134,6 @@ a { color: inherit; text-decoration: none; }
   .mobile-menu .lang-switch button.on { background: #a855f7; border-color: #a855f7; color: #fff; }
   .mobile-menu a { display: inline-block; color: #e879f9; font-size: 13px; margin-right: 14px; }
 
-  /* Arama + filtre — üstte yapışkan tek satır */
   .mobile-searchbar {
     position: sticky; top: 52px; z-index: 45;
     display: flex; gap: 8px; padding: 8px 12px;
@@ -144,12 +149,10 @@ a { color: inherit; text-decoration: none; }
   }
   .mobile-searchbar select { flex: 0 0 110px; }
 
-  /* Masaüstü arama kutusu + başlığı mobilde gizle */
   #arsiv .controls { display: none; }
   #arsiv h2 { display: none; }
   #arsiv { display: none; }
 
-  /* Ana sahne yapışkan */
   .portal-grid { display: flex; flex-direction: column; gap: 10px; padding: 0 12px; }
   .portal-grid .stage {
     order: -1; position: sticky; top: 100px; z-index: 40;
@@ -164,7 +167,6 @@ a { color: inherit; text-decoration: none; }
   .stage-yt-btn { background: #a855f7; color: #fff; border-radius: 999px; padding: 6px 10px; font-size: 11px; }
   .stage-lyric-btn { background: rgba(255,255,255,.08); color: #e879f9; border-color: rgba(232,121,249,.4); border-radius: 999px; padding: 6px 10px; font-size: 11px; margin-right: 6px; }
 
-  /* Yan kartlar */
   .side-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; height: auto; }
   .side-tale { background: #1a1428; border-color: rgba(255,255,255,.1); border-radius: 12px; padding: 6px; }
   .side-tale img { height: 90px; border-radius: 8px; }
@@ -177,7 +179,6 @@ a { color: inherit; text-decoration: none; }
   .sec-head h2::before { content: ""; }
   .sec-head span { display: none; }
 
-  /* Haberler: ince kayan bant (üst/alt boşluk yok) */
   #haberler { display: none; }
   .news-3 {
     display: flex;
@@ -208,7 +209,6 @@ a { color: inherit; text-decoration: none; }
   .news-card p { display: none; }
   .news-cat { color: #e879f9; font-size: 9px; }
 
-  /* Şarkı listesi satır satır */
   .song-grid { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 24px; }
   .song-card {
     flex-direction: row; align-items: center; background: #1a1428;
@@ -230,19 +230,18 @@ a { color: inherit; text-decoration: none; }
   .mobile-header, .mobile-menu, .mobile-searchbar { display: none !important; }
 }
 
+/* Masaüstü arkaplanı */
 body { background: transparent; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("arkaplan.jpg") center / cover no-repeat; }
 </style>
 </head>
 <body>
 
-  <!-- Mobil üst başlık -->
   <div class="mobile-header">
     <span class="m-logo">SONGOLOG</span>
     <button class="m-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
   </div>
 
-  <!-- Mobil menü (dil + bio) -->
   <div class="mobile-menu" id="mobileMenu">
     <span class="lang-switch" id="langSwitchMobile">
       <button type="button" data-l="auto">AUTO</button>
@@ -260,7 +259,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     </div>
   </div>
 
-  <!-- Mobil arama çubuğu (yapışkan üstte) -->
   <div class="mobile-searchbar">
     <input id="searchInputMobile" type="search" placeholder="Şarkı ara..." />
     <select id="catFilterMobile">
@@ -268,7 +266,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     </select>
   </div>
 
-  <!-- Masaüstü üst bar -->
   <div class="topbar">
     <span id="tbLabel">Songolog · Bir Ses, Bir Nefes</span>
     <div class="topbar-links">
@@ -513,7 +510,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       });
     }
 
-    // Haberler: mobilde sonsuz kayan bant (2 kere çizilir)
     function renderNews() {
       var grid = document.getElementById("newsGrid");
       grid.innerHTML = "";
