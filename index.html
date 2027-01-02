@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONGOLOG — Bir Ses, Bir Nefes</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #ffffff;
+      --ink: #17191c;
+      --muted: #5c636d;
+      --line: #dcd6ca;
+      --accent: #9e2a2b;
+      --dark: #141820;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--dark);
+      color: #d6dde6;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .topbar-links a:hover { color: #f2c96b; }
+
+    .lang-switch { display: flex; gap: 3px; flex-wrap: wrap; }
+    .lang-switch button {
+      background: #222a36;
+      color: #d6dde6;
+      border: 1px solid #3a4556;
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
+      line-height: 1.4;
+    }
+    .lang-switch button.on {
+      background: #ffd98e;
+      color: #17191c;
+      border-color: #ffd98e;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+    .masthead {
+      background: var(--paper);
+      border-bottom: 3px solid var(--ink);
+      padding: 14px 0;
+    }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .logo-box {
+      border-right: 1px solid var(--line);
+      padding-right: 14px;
+    }
+    .logo-box a { display: block; color: inherit; }
+    .logo-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--ink);
+      display: inline-block;
+      transform-origin: center;
+      animation: logoPulse 8s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 90%, 100% { transform: scale(1); }
+      94% { transform: scale(1.04); }
+      97% { transform: scale(0.99); }
+    }
+    .logo-sub {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .ad-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: 1px solid #c9a86a;
+      background: linear-gradient(90deg, #1b1f29 0%, #2c1e22 55%, #182635 100%);
+      color: #f8f4ec;
+      font-family: system-ui, sans-serif;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .ad-text { flex: 1; min-width: 0; overflow: hidden; }
+    .ad-text strong {
+      display: block;
+      font-size: 14px;
+      color: #ffd98e;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ad-text span { font-size: 12px; color: #d5dce4; }
+    .ad-cta {
+      background: #ffd98e;
+      color: #17191c;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      margin: 22px 0 14px;
+      padding-bottom: 6px;
+      font-family: system-ui, sans-serif;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(244,241,234,.9);
+      padding: 8px 12px;
+      border-radius: 8px 8px 0 0;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .sec-head h2::before {
+      content: "| ";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+    .side-tale {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .side-tale:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .side-tale.active { border: 2px solid var(--accent); }
+    .side-tale img {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: #141820;
+    }
+    .side-tale-body { padding: 7px 9px; flex: 0 0 auto; }
+    .side-tale-body strong { display: block; font-size: 12.5px; line-height:1.25; }
+    .side-tale-body small { font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); }
+
+    .stage {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .stage-hero {
+      position: relative;
+      background: #0f131a;
+      flex: 1 1 auto;
+      min-height: 300px;
+      width: 100%;
+    }
+    .stage-hero img,
+    .stage-hero iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .stage-caption {
+      padding: 10px 14px;
+      background: #181d26;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+    }
+    .stage-badge {
+      display: inline-block;
+      background: var(--accent);
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 4px;
+    }
+    .stage-caption h1 { margin: 0; font-size: 20px; line-height: 1.2; }
+    .stage-caption p { margin: 4px 0 0; font-family: system-ui, sans-serif; font-size: 12px; color: #d5dce4; }
+    .stage-yt-btn {
+      background: #ffd98e;
+      color: #17191c;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .stage-lyric-btn {
+      background: #2a303a;
+      color: #ffd98e;
+      border: 1px solid #3a4556;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .stage-lyric-btn:hover { background: #3a4556; }
+
+    .news-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .news-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card:hover { border-color: var(--accent); }
+    .news-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; background:#141820; }
+    .news-card-body { padding: 12px; }
+    .news-cat {
+      font-family: system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .news-card h3 { margin: 4px 0 6px; font-size: 15px; line-height: 1.3; }
+    .news-card p { margin: 0; font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .controls input, .controls select {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .song-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .song-card:hover { border-color: var(--accent); }
+    .song-card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .song-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; cursor: pointer; background:#141820; }
+    .song-card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .song-card strong { font-size: 14px; line-height: 1.3; }
+    .song-lang {
+      font-family: system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .song-actions {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .play-mini {
+      background: var(--dark);
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .lyric-mini {
+      background: #f0ece1;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .lyric-mini:hover { border-color: var(--accent); color: var(--accent); }
+    .song-link { color: var(--accent); }
+
+    .player-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--dark);
+      color: #fff;
+      border-top: 2px solid var(--accent);
+      padding: 10px 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 60;
+    }
+    .player-bar.active { display: flex; }
+    .player-info { min-width: 0; flex: 1; }
+    .player-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-sub { font-size: 12px; color: #b9c1cc; font-family: system-ui, sans-serif; }
+    .player-progress { width: 140px; accent-color: var(--accent); cursor: pointer; }
+    .player-yt {
+      color: #17191c;
+      background: #ffd98e;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .player-stop {
+      background: #2a303a;
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 70;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: var(--paper);
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--dark);
+      color: #fff;
+      flex: 0 0 auto;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-close {
+      background: #ffd98e;
+      color: #17191c;
+      border: 0;
+      border-radius: 4px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 800;
+      font-family: system-ui, sans-serif;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .modal-body p {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: #2b3038;
+      white-space: pre-line;
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+    .yt-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .modal-yt-link {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .masthead-grid, .portal-grid { grid-template-columns: 1fr; }
+      .logo-box { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+      .news-3 { grid-template-columns: 1fr; }
+      .song-grid { grid-template-columns: repeat(2, 1fr); }
+      .side-tale img { height: 105px; flex: 0 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .song-grid { grid-template-columns: 1fr; }
+      .player-bar { flex-wrap: wrap; }
+      .player-progress { order: 4; width: 100%; }
+    }
+
+    body { background: transparent; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("images/arkaplan.jpg") center / cover no-repeat; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="tbLabel">Songolog · Bir Ses, Bir Nefes</span>
+    <div class="topbar-links">
+      <a href="https://youtube.com/@songolog" target="_blank" rel="noopener">YouTube @songolog</a>
+      <a href="./bio.html" id="tbBio">Biyografi</a>
+      <a href="#arsiv" id="tbAll">Tüm Şarkılar</a>
+      <span class="lang-switch" id="langSwitch">
+        <button type="button" data-l="auto">AUTO</button>
+        <button type="button" data-l="tr">TR</button>
+        <button type="button" data-l="en">EN</button>
+        <button type="button" data-l="fr">FR</button>
+        <button type="button" data-l="es">ES</button>
+        <button type="button" data-l="it">IT</button>
+        <button type="button" data-l="pt">PT</button>
+        <button type="button" data-l="ru">RU</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead-grid">
+      <div class="logo-box">
+        <a href="./" title="Ana sayfa">
+          <div class="logo-title">SONGOLOG</div>
+          <div class="logo-sub" id="logoSub">Bir Ses · Bir Nefes</div>
+        </a>
+      </div>
+
+      <a class="ad-banner" id="topBanner" href="https://youtube.com/@songolog" target="_blank" rel="noopener">
+        <div class="ad-text">
+          <strong id="bannerTitle">Beğendiğiniz şarkılarımı YouTube'da ve tüm müzik marketlerde dinleyebilirsiniz</strong>
+          <span id="bannerSub">Bir ses · Bir nefes · Yeni kayıtlar düzenli ekleniyor</span>
+        </div>
+        <span class="ad-cta" id="bannerCta">Dinle →</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sec-head">
+      <h2 id="secStageTitle">Ana Sahne</h2>
+      <span style="font-size:12px;color:var(--muted)" id="secStageHint">Soldaki veya sağdaki şarkılara tıkla; YouTube videosu sahnede açılır</span>
+    </div>
+
+    <section class="portal-grid">
+      <div class="side-col" id="leftTales"></div>
+
+      <div class="stage">
+        <div class="stage-hero" id="stageHero"></div>
+        <div class="stage-caption">
+          <div>
+            <span class="stage-badge" id="stageBadge">Songolog</span>
+            <h1 id="stageTitle">Songolog</h1>
+            <p id="stageDesc">Bir Ses, Bir Nefes</p>
+          </div>
+          <div>
+            <button class="stage-lyric-btn" id="stageLyricBtn" type="button">Sözler</button>
+            <a class="stage-yt-btn" id="stageYtLink" href="https://youtube.com/@songolog" target="_blank" rel="noopener">YouTube'da Aç →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col" id="rightTales"></div>
+    </section>
+
+    <div class="sec-head" id="haberler">
+      <h2 id="secNewsTitle">Haberler &amp; Makaleler</h2>
+      <span style="font-size:12px;color:var(--muted)" id="secNewsHint">Tıklayınca yazı açılır</span>
+    </div>
+    <section class="news-3" id="newsGrid"></section>
+
+    <div class="sec-head" id="arsiv">
+      <h2><span id="secAllTitle">Bütün Şarkılar</span> (<span id="songCount">0</span>)</h2>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Şarkı ara..." />
+        <select id="catFilter"><option value="ALL">Tüm Diller</option></select>
+      </div>
+    </div>
+    <section class="song-grid" id="songGrid"></section>
+  </main>
+
+  <div class="player-bar" id="playerBar">
+    <button type="button" id="togglePlayBtn">❚❚</button>
+    <div class="player-info">
+      <div class="player-title" id="playerTitle">—</div>
+      <div class="player-sub" id="playerSub">00:00 / 00:30</div>
+    </div>
+    <input type="range" class="player-progress" id="playerSeek" min="0" max="30" step="0.1" value="0" />
+    <a class="player-yt" id="playerYtLink" href="#" target="_blank" rel="noopener" hidden>Tamamını dinle</a>
+    <button type="button" class="player-stop" id="stopBtn">✕</button>
+  </div>
+
+  <div class="modal-backdrop" id="ytModal" onclick="if(event.target===this)closeYt()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="ytModalTitle">—</h3>
+        <button class="modal-close" type="button" onclick="closeYt()" id="ytCloseBtn">Kapat</button>
+      </div>
+      <div class="yt-frame"><iframe id="ytIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="modal-body" style="display:flex;justify-content:flex-end">
+        <a class="modal-yt-link" id="ytModalExternal" href="#" target="_blank" rel="noopener">YouTube'da Aç →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lyricsModal" onclick="if(event.target===this)closeLyrics()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="lyricsModalTitle">—</h3>
+        <button class="modal-close" type="button" onclick="closeLyrics()" id="lyricsCloseBtn">Kapat</button>
+      </div>
+      <div class="modal-body">
+        <p id="lyricsContent" style="white-space:pre-line">...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="newsModal" onclick="if(event.target===this)closeNews()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="newsModalTitle">—</h3>
+        <button class="modal-close" type="button" onclick="closeNews()" id="newsCloseBtn">Kapat</button>
+      </div>
+      <div class="modal-body">
+        <p id="newsModalBody" style="white-space:pre-line"></p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioEngine" preload="none"></audio>
+
+  <script>
+    var UI = {
+      tr: {
+        tbLabel: "Songolog · Bir Ses, Bir Nefes", tbBio: "Biyografi", tbAll: "Tüm Şarkılar",
+        logoSub: "Bir Ses · Bir Nefes",
+        bannerTitle: "Beğendiğiniz şarkılarımı YouTube'da ve tüm müzik marketlerde dinleyebilirsiniz",
+        bannerSub: "Bir ses · Bir nefes · Yeni kayıtlar düzenli ekleniyor", bannerCta: "Dinle →",
+        secStage: "Ana Sahne", secStageHint: "Soldaki veya sağdaki şarkılara tıkla; YouTube videosu sahnede açılır",
+        secNews: "Haberler & Makaleler", secNewsHint: "Tıklayınca yazı açılır",
+        secAll: "Bütün Şarkılar", searchPh: "Şarkı ara...", allLangs: "Tüm Diller",
+        stageBtn: "YouTube'da Aç →", playFull: "Tamamını dinle", onStage: "Sahneye Al",
+        lyricsBtn: "Sözler", lyricsTitle: "Sözler",
+        noSong: "Şarkı bulunamadı.", lyricsMissing: "Bu şarkının sözleri henüz eklenmedi.", close: "Kapat",
+        defaultDesc: "Bir Ses, Bir Nefes"
+      },
+      en: {
+        tbLabel: "Songolog · One Voice, One Breath", tbBio: "Biography", tbAll: "All Songs",
+        logoSub: "One Voice · One Breath",
+        bannerTitle: "You can listen to the songs you liked on YouTube and all music markets",
+        bannerSub: "One voice · One breath · New releases added regularly", bannerCta: "Listen →",
+        secStage: "Main Stage", secStageHint: "Click a song on the left or right; the YouTube video opens on stage",
+        secNews: "News & Articles", secNewsHint: "Click to open the article",
+        secAll: "All Songs", searchPh: "Search songs...", allLangs: "All Languages",
+        stageBtn: "Open on YouTube →", playFull: "Listen full", onStage: "Put on stage",
+        lyricsBtn: "Lyrics", lyricsTitle: "Lyrics",
+        noSong: "No songs found.", lyricsMissing: "Lyrics for this song haven't been added yet.", close: "Close",
+        defaultDesc: "One Voice, One Breath"
+      },
+      fr: {
+        tbLabel: "Songolog · Une voix, un souffle", tbBio: "Biographie", tbAll: "Toutes les chansons",
+        logoSub: "Une voix · Un souffle",
+        bannerTitle: "Vous pouvez écouter les chansons que vous aimez sur YouTube et sur tous les marchés de la musique",
+        bannerSub: "Une voix · Un souffle · Nouvelles sorties ajoutées régulièrement", bannerCta: "Écouter →",
+        secStage: "Scène principale", secStageHint: "Cliquez sur une chanson à gauche ou à droite ; la vidéo YouTube s'ouvre sur scène",
+        secNews: "Actualités & Articles", secNewsHint: "Cliquez pour ouvrir l'article",
+        secAll: "Toutes les chansons", searchPh: "Rechercher...", allLangs: "Toutes les langues",
+        stageBtn: "Ouvrir sur YouTube →", playFull: "Écouter en entier", onStage: "Sur scène",
+        lyricsBtn: "Paroles", lyricsTitle: "Paroles",
+        noSong: "Aucune chanson trouvée.", lyricsMissing: "Les paroles de cette chanson ne sont pas encore ajoutées.", close: "Fermer",
+        defaultDesc: "Une voix, un souffle"
+      },
+      es: {
+        tbLabel: "Songolog · Una voz, un aliento", tbBio: "Biografía", tbAll: "Todas las canciones",
+        logoSub: "Una voz · Un aliento",
+        bannerTitle: "Puedes escuchar las canciones que te gustan en YouTube y en todos los mercados musicales",
+        bannerSub: "Una voz · Un aliento · Nuevos lanzamientos añadidos regularmente", bannerCta: "Escuchar →",
+        secStage: "Escenario principal", secStageHint: "Haz clic en una canción a la izquierda o derecha; el vídeo de YouTube se abre en el escenario",
+        secNews: "Noticias y Artículos", secNewsHint: "Haz clic para abrir el artículo",
+        secAll: "Todas las canciones", searchPh: "Buscar canciones...", allLangs: "Todos los idiomas",
+        stageBtn: "Abrir en YouTube →", playFull: "Escuchar completo", onStage: "Al escenario",
+        lyricsBtn: "Letras", lyricsTitle: "Letras",
+        noSong: "No se encontraron canciones.", lyricsMissing: "Las letras de esta canción aún no se han añadido.", close: "Cerrar",
+        defaultDesc: "Una voz, un aliento"
+      },
+      it: {
+        tbLabel: "Songolog · Una voce, un respiro", tbBio: "Biografia", tbAll: "Tutte le canzoni",
+        logoSub: "Una voce · Un respiro",
+        bannerTitle: "Puoi ascoltare le canzoni che ti piacciono su YouTube e in tutti i negozi di musica",
+        bannerSub: "Una voce · Un respiro · Nuove uscite aggiunte regolarmente", bannerCta: "Ascolta →",
+        secStage: "Palco principale", secStageHint: "Clicca una canzone a sinistra o a destra; il video YouTube si apre sul palco",
+        secNews: "Notizie e Articoli", secNewsHint: "Clicca per aprire l'articolo",
+        secAll: "Tutte le canzoni", searchPh: "Cerca canzoni...", allLangs: "Tutte le lingue",
+        stageBtn: "Apri su YouTube →", playFull: "Ascolta tutto", onStage: "Sul palco",
+        lyricsBtn: "Testi", lyricsTitle: "Testi",
+        noSong: "Nessuna canzone trovata.", lyricsMissing: "I testi di questa canzone non sono ancora stati aggiunti.", close: "Chiudi",
+        defaultDesc: "Una voce, un respiro"
+      },
+      pt: {
+        tbLabel: "Songolog · Uma voz, um sopro", tbBio: "Biografia", tbAll: "Todas as músicas",
+        logoSub: "Uma voz · Um sopro",
+        bannerTitle: "Você pode ouvir as músicas que gostou no YouTube e em todos os mercados musicais",
+        bannerSub: "Uma voz · Um sopro · Novos lançamentos adicionados regularmente", bannerCta: "Ouvir →",
+        secStage: "Palco principal", secStageHint: "Clique numa música à esquerda ou à direita; o vídeo do YouTube abre no palco",
+        secNews: "Notícias e Artigos", secNewsHint: "Clique para abrir o artigo",
+        secAll: "Todas as músicas", searchPh: "Pesquisar músicas...", allLangs: "Todos os idiomas",
+        stageBtn: "Abrir no YouTube →", playFull: "Ouvir tudo", onStage: "Ao palco",
+        lyricsBtn: "Letras", lyricsTitle: "Letras",
+        noSong: "Nenhuma música encontrada.", lyricsMissing: "As letras desta música ainda não foram adicionadas.", close: "Fechar",
+        defaultDesc: "Uma voz, um sopro"
+      },
+      ru: {
+        tbLabel: "Songolog · Один голос, одно дыхание", tbBio: "Биография", tbAll: "Все песни",
+        logoSub: "Один голос · Одно дыхание",
+        bannerTitle: "Понравившиеся песни можно слушать на YouTube и во всех музыкальных сервисах",
+        bannerSub: "Один голос · Одно дыхание · Новые записи регулярно", bannerCta: "Слушать →",
+        secStage: "Главная сцена", secStageHint: "Нажмите на песню слева или справа — видео YouTube откроется на сцене",
+        secNews: "Новости и статьи", secNewsHint: "Нажмите, чтобы открыть текст",
+        secAll: "Все песни", searchPh: "Поиск песен...", allLangs: "Все языки",
+        stageBtn: "Открыть на YouTube →", playFull: "Слушать полностью", onStage: "На сцену",
+        lyricsBtn: "Текст", lyricsTitle: "Текст",
+        noSong: "Песни не найдены.", lyricsMissing: "Текст этой песни пока не добавлен.", close: "Закрыть",
+        defaultDesc: "Один голос, одно дыхание"
+      }
+    };
+
+    var COVERS_DIR = "./covers";
+    var LYRICS_DIR = "./lyrics";
+    var AUDIO_DIR  = "./audio";
+    var DEFAULT_CLIP_SEC = 30;
+
+    function getCoverPath(file) {
+      var clean = String(file || "").replace(/^\.\/covers\/|^covers\//, "");
+      return COVERS_DIR + "/" + encodeURI(clean);
+    }
+    function getLyricPath(file) { return LYRICS_DIR + "/" + encodeURI(file); }
+    function getAudioPath(file) {
+      if (!file) return "";
+      if (file.indexOf("./") === 0 || file.indexOf("http") === 0) return encodeURI(file);
+      return AUDIO_DIR + "/" + encodeURI(file);
+    }
+    function ytIdFromUrl(url) {
+      if (!url) return null;
+      var m = String(url).match(/(?:youtu\.be\/|v=|\/embed\/|shorts\/)([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+    function ytPlaylistIdFromUrl(url) {
+      if (!url) return null;
+      var m = String(url).match(/[?&]list=([\w-]+)/);
+      return m ? m[1] : null;
+    }
+
+    var PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect fill='%23141820' width='320' height='180'/%3E%3Ctext x='160' y='98' fill='%239e2a2b' font-family='Georgia' font-size='22' text-anchor='middle'%3ESONGOLOG%3C/text%3E%3C/svg%3E";
+
+    var TRACKS = [
+      { title: "Yaktı içimi", lang: "TR", cover: "yakti_icimi.jpg", lyric: "yakti_icimi.txt", demo: "yakti_icimi.mp3", youtube: "https://youtu.be/KmYrw2gaOgI" },
+      { title: "My Old Car Ran on Gas", lang: "EN", cover: "my_old_car_ran_on_gas.jpg", lyric: "my_old_car_ran_on_gas.txt", demo: "my_old_car_ran_on_gas.mp3", youtube: "https://youtu.be/zqjF0U5eIow" },
+      { title: "Je suis journaliste", lang: "FR", cover: "je_suis_journaliste.jpg", lyric: "je_suis_journaliste.txt", demo: "je_suis_journaliste.mp3", youtube: "https://youtu.be/5ZVGr3JEl6o" },
+      { title: "Ah Deli Kız", lang: "TR", cover: "Ahdelikiz.jpg", lyric: "Ahdelikiz.txt", demo: "Ahdelikiz-new.mp3", youtube: "https://youtu.be/l2w0YgELLv0" },
+      { title: "A Winter Fairy Tale", lang: "EN", cover: "AWinterFairyTale.jpg", lyric: "AWinterFairyTale.txt", demo: "AWinterFairyTale-new.mp3", youtube: "https://youtu.be/AseQiJmWG4I" },
+      { title: "Başımda Kavak Yelleri", lang: "TR", cover: "BasimdaKavakYelleri.jpg", lyric: "BasimdaKavakYelleri.txt", demo: "BasimdaKavakYelleri-new.mp3", youtube: "https://youtu.be/Jqe89M4x3fc" },
+      { title: "Daughter of the Dawn", lang: "EN", cover: "DaughteroftheDawn.jpg", lyric: "DaughteroftheDawn.txt", demo: "DaughteroftheDawn-new.mp3", youtube: "https://youtu.be/O5AAueMW-kw" },
+      { title: "Dillo Subito", lang: "IT", cover: "dillosubito.jpg", lyric: "dillosubito.txt", demo: "dillosubito-new.mp3", youtube: "https://youtu.be/nhBI62ChpiE" },
+      { title: "Happy New Year", lang: "EN", cover: "HappyNewYear.jpg", lyric: "HappyNewYear.txt", demo: "HappyNewYear-new.mp3", youtube: "https://youtu.be/-6ArFqVsgag" },
+      { title: "I Bought a Horse It Kicked Me", lang: "EN", cover: "iboughtahorseitkickedme.jpg", lyric: "iboughtahorseitkickedme.txt", demo: "iboughtahorseitkickedme-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_k9pWdUxuzRj4xQagLI60ejye_5zBuSzDc" },
+      { title: "Kış Şarkısı", lang: "TR", cover: "kissarkisi.jpg", lyric: "kissarkisi.txt", demo: "kissarkisi-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kTSG0twUmaUHz577Q6AP7hBhs6vUk8yhg" },
+      { title: "La Mujer de Mi Casa", lang: "ES", cover: "LaMujerdeMiCasa.jpg", lyric: "LaMujerdeMiCasa.txt", demo: "LaMujerdeMiCasa-new.mp3", youtube: "https://youtu.be/rEqCVU8yojM" },
+      { title: "La Vedette C'est Toi", lang: "FR", cover: "LaVedetteC'estToi.jpg", lyric: "LaVedetteC'estToi.txt", demo: "LaVedetteC'estToi-new.mp3", youtube: "https://youtu.be/M8FLrCBH-aI" },
+      { title: "Le Bleu Jusqu'aux Épaules", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", lyric: "Lebleujusqu'auxépaules.txt", demo: "Lebleujusqu'auxépaules-new.mp3", youtube: "https://youtu.be/6Kblip3HgQ8" },
+      { title: "Mi Hombre Mi Hogar", lang: "ES", cover: "MiHombreMiHogar.jpg", lyric: "MiHombreMiHogar.txt", demo: "MiHombreMiHogar-new.mp3", youtube: "https://youtu.be/mUNm7yr6D4M" },
+      { title: "Mon Chat Câlin", lang: "FR", cover: "Monchatcâlin.jpg", lyric: "Monchatcâlin.txt", demo: "Monchatcâlin-new.mp3", youtube: "https://youtu.be/XP_pF2uXVN0" },
+      { title: "Non Scordar Mi", lang: "IT", cover: "Nonscordarmi.jpg", lyric: "Nonscordarmi.txt", demo: "Nonscordarmi-new.mp3", youtube: "https://youtu.be/Yl7ONbb6G1I" },
+      { title: "O Kendini Biliyor", lang: "TR", cover: "Okendinibiliyor.jpg", lyric: "Okendinibiliyor.txt", demo: "Okendinibiliyor-new.mp3", youtube: "https://youtu.be/A54BoqSipxQ" },
+      { title: "Primera Chispa", lang: "ES", cover: "PrimeraChispa.jpg", lyric: "PrimeraChispa.txt", demo: "PrimeraChispa-new.mp3", youtube: "https://youtu.be/V-MuxtYCmFU" },
+      { title: "Say It Now", lang: "EN", cover: "sayitnow.jpg", lyric: "sayitnow.txt", demo: "sayitnow-new.mp3", youtube: "https://youtu.be/PryqQskZeN0" },
+      { title: "Счастья в празднике", lang: "RU", cover: "schastevprazdnike.jpg", lyric: "schastevprazdnike.txt", demo: "schastevprazdnike-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kNBoYFRl94jLCB2XOrbyfY6YHMJXm0T_o" },
+      { title: "Senin Masalın", lang: "TR", cover: "SeninMasalin.jpg", lyric: "SeninMasalin.txt", demo: "SeninMasalin-new.mp3", youtube: "https://youtu.be/QK8_PCljZN8" },
+      { title: "Sevgi Sonsuz Bir Yol", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", lyric: "Sevgisonsuzbiryol.txt", demo: "Sevgisonsuzbiryol-new.mp3", youtube: "https://youtu.be/tmcQJQPeQHQ" },
+      { title: "Starring You", lang: "EN", cover: "StarringYou.jpg", lyric: "StarringYou.txt", demo: "StarringYou-new.mp3", youtube: "https://youtu.be/aePI5rggz1g" },
+      { title: "Sueño de Invierno", lang: "ES", cover: "SueñodeInvierno.jpg", lyric: "SueñodeInvierno.txt", demo: "SueñodeInvierno-new.mp3", youtube: "https://youtu.be/0UKTl-4anGQ" },
+      { title: "Telefona Bak", lang: "TR", cover: "TelefonaBak.jpg", lyric: "TelefonaBak.txt", demo: "TelefonaBak-new.mp3", youtube: "https://youtu.be/FIb8aj7iod8" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", lyric: "tupeuxetreheureuxtumasperdu.txt", demo: "tupeuxetreheureuxtumasperdu-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_lEflYRZfxfbafXGRD3CS8xLIy5-bLKC_A" },
+      { title: "Um Café Uma Flor", lang: "PT", cover: "UmCafeUmaFlor.jpg", lyric: "UmCafeUmaFlor.txt", demo: "UmCafeUmaFlor-new.mp3", youtube: "https://youtu.be/B4vrHuxaQts" },
+      { title: "Uzakta Durma", lang: "TR", cover: "UzaktaDurma.jpg", lyric: "UzaktaDurma.txt", demo: "UzaktaDurma-new.mp3", youtube: "https://youtu.be/jp505Wzhqf4" },
+      { title: "Where's Superman Now", lang: "EN", cover: "wheressupermannow.jpg", lyric: "wheressupermannow.txt", demo: "wheressupermannow-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_nXWujRmHe_EA1WAtfM6bJng7RafBxzEGw" },
+      { title: "Ах, те старые дни", lang: "RU", cover: "Ахтестарыедни.jpg", lyric: "Ахтестарыедни.txt", demo: "Ахтестарыедни-new.mp3", youtube: "https://youtu.be/qmClFUfYDhs" },
+      { title: "Тебя нет", lang: "RU", cover: "ТебяНет.jpg", lyric: "ТебяНет.txt", demo: "ТебяНет-new.mp3", youtube: "https://youtu.be/xIkGLSvohQ0" },
+      { title: "Человек — русская народная", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", lyric: "ЧеловекРусскаяНародная.txt", demo: "ЧеловекРусскаяНародная-new.mp3", youtube: "https://youtu.be/f63DLfqXAtU" }
+    ];
+
+    var NEWS = [
+      { cat: "Yeni", title: "Yeni şarkı ve anlatılar yolda", summary: "Songolog kataloğuna yeni diller eklenmeye devam ediyor.", img: "https://i.ytimg.com/vi/KmYrw2gaOgI/hqdefault.jpg", body: "Songolog çok dilli katalog genişliyor. Yeni kayıtlar YouTube kanalında ve tüm müzik marketlerde." },
+      { cat: "Not", title: "Çok dilli katalog nasıl işliyor?", summary: "Türkçe, İngilizce, Fransızca, İtalyanca, İspanyolca, Portekizce ve Rusça.", img: "https://i.ytimg.com/vi/5ZVGr3JEl6o/hqdefault.jpg", body: "Her dildeki şarkı ayrı bir dinleyici kitlesine ulaşıyor. Site artık tarayıcı dilinize göre açılıyor." },
+      { cat: "Duyuru", title: "Biyografi sayfası yenilendi", summary: "Biyografi artık seçtiğiniz dilde açılıyor.", img: "https://i.ytimg.com/vi/zqjF0U5eIow/hqdefault.jpg", body: "Biyografi sayfası dil seçimine göre çevriliyor. Üst bardaki dil düğmeleri artık biyografiyi de yönlendiriyor." }
+    ];
+
+    var tales = [];
+    var currentLang = "tr";
+    var defaultLang = "tr";
+    var activeStageItem = null;
+
+    function detectLang() {
+      var saved = localStorage.getItem("songolog_lang");
+      if (saved && UI[saved]) return saved;
+      var nav = (navigator.language || navigator.userLanguage || "tr").toLowerCase();
+      var base = nav.split("-")[0];
+      if (UI[base]) return base;
+      return "tr";
+    }
+
+    function t(key) { return (UI[currentLang] && UI[currentLang][key]) || (UI["tr"][key]) || ""; }
+
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function rebuildTales() {
+      tales = TRACKS.map(function(tr) {
+        return {
+          title: tr.title,
+          lang: tr.lang,
+          cover: tr.cover,
+          lyric: tr.lyric,
+          demo: tr.demo,
+          youtube: tr.youtube,
+          yt_id: ytIdFromUrl(tr.youtube),
+          playlist_id: ytPlaylistIdFromUrl(tr.youtube)
+        };
+      });
+      tales = shuffle(tales);
+      var code = (defaultLang || "tr").toUpperCase();
+      var same = tales.filter(function(x) { return x.lang === code; });
+      var rest = tales.filter(function(x) { return x.lang !== code; });
+      tales = same.concat(rest);
+    }
+
+    function thumb(item) {
+      if (item.cover) return getCoverPath(item.cover);
+      if (item.yt_id) return "https://i.ytimg.com/vi/" + item.yt_id + "/hqdefault.jpg";
+      return PLACEHOLDER;
+    }
+
+    function applyUI() {
+      var u = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = u.tbLabel;
+      document.getElementById("tbLabel").textContent = u.tbLabel;
+      document.getElementById("tbBio").textContent = u.tbBio;
+      document.getElementById("tbAll").textContent = u.tbAll;
+      document.getElementById("logoSub").textContent = u.logoSub;
+      document.getElementById("bannerTitle").textContent = u.bannerTitle;
+      document.getElementById("bannerSub").textContent = u.bannerSub;
+      document.getElementById("bannerCta").textContent = u.bannerCta;
+      document.getElementById("secStageTitle").textContent = u.secStage;
+      document.getElementById("secStageHint").textContent = u.secStageHint;
+      document.getElementById("secNewsTitle").textContent = u.secNews;
+      document.getElementById("secNewsHint").textContent = u.secNewsHint;
+      document.getElementById("secAllTitle").textContent = u.secAll;
+      document.getElementById("searchInput").placeholder = u.searchPh;
+      document.getElementById("catFilter").options[0].textContent = u.allLangs;
+      document.getElementById("stageYtLink").textContent = u.stageBtn;
+      document.getElementById("stageLyricBtn").textContent = u.lyricsBtn;
+      document.getElementById("ytModalExternal").textContent = u.stageBtn;
+      document.getElementById("ytCloseBtn").textContent = u.close;
+      document.getElementById("lyricsCloseBtn").textContent = u.close;
+      document.getElementById("newsCloseBtn").textContent = u.close;
+
+      var btns = document.querySelectorAll("#langSwitch button");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("on", btns[i].dataset.l === localStorage.getItem("songolog_lang") || (btns[i].dataset.l === "auto" && !localStorage.getItem("songolog_lang")));
+      }
+      document.getElementById("tbBio").href = "./bio.html?lang=" + currentLang;
+    }
+
+    function embedSrc(item, autoplay) {
+      var ap = autoplay ? 1 : 0;
+      if (item.yt_id) {
+        return "https://www.youtube-nocookie.com/embed/" + item.yt_id + "?autoplay=" + ap + "&rel=0";
+      }
+      if (item.playlist_id) {
+        return "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(item.playlist_id) + "&autoplay=" + ap + "&rel=0";
+      }
+      return "";
+    }
+
+    function openStage(item, autoplay, el) {
+      if (autoplay === undefined) autoplay = true;
+      activeStageItem = item;
+      var sideTales = document.querySelectorAll(".side-tale");
+      for (var i = 0; i < sideTales.length; i++) sideTales[i].classList.remove("active");
+      if (el) el.classList.add("active");
+      var hero = document.getElementById("stageHero");
+      var src = embedSrc(item, autoplay);
+      if (src) {
+        hero.innerHTML = '<iframe src="' + src + '" title="' + item.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      } else {
+        hero.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" />';
+      }
+      document.getElementById("stageBadge").textContent = item.lang || "Songolog";
+      document.getElementById("stageTitle").textContent = item.title;
+      document.getElementById("stageDesc").textContent = t("defaultDesc");
+      document.getElementById("stageYtLink").href = item.youtube || "#";
+    }
+
+    function renderSides() {
+      var left = document.getElementById("leftTales");
+      var right = document.getElementById("rightTales");
+      left.innerHTML = "";
+      right.innerHTML = "";
+      var lItems = [tales[0], tales[1]].filter(Boolean);
+      var rItems = [tales[2], tales[3]].filter(Boolean);
+      lItems.forEach(function(item) {
+        var d = document.createElement("div");
+        d.className = "side-tale";
+        d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.lang + '</small></div>';
+        d.onclick = function() { openStage(item, true, d); };
+        left.appendChild(d);
+      });
+      rItems.forEach(function(item) {
+        var d = document.createElement("div");
+        d.className = "side-tale";
+        d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.lang + '</small></div>';
+        d.onclick = function() { openStage(item, true, d); };
+        right.appendChild(d);
+      });
+    }
+
+    function renderNews() {
+      var grid = document.getElementById("newsGrid");
+      grid.innerHTML = "";
+      NEWS.slice(0, 3).forEach(function(n) {
+        var card = document.createElement("article");
+        card.className = "news-card";
+        card.innerHTML = '<img src="' + n.img + '" alt="' + n.title + '" /><div class="news-card-body"><span class="news-cat">' + n.cat + '</span><h3>' + n.title + '</h3><p>' + n.summary + '</p></div>';
+        card.onclick = function() {
+          document.getElementById("newsModalTitle").textContent = n.title;
+          document.getElementById("newsModalBody").textContent = n.body;
+          document.getElementById("newsModal").classList.add("open");
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSongs() {
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      var cat = document.getElementById("catFilter").value;
+      var filtered = tales.filter(function(x) {
+        return (cat === "ALL" || x.lang === cat) && (!q || x.title.toLowerCase().indexOf(q) !== -1);
+      });
+      document.getElementById("songCount").textContent = filtered.length;
+      var grid = document.getElementById("songGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:#5c636d;font-family:system-ui;font-size:14px">' + t("noSong") + '</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(function(x, i) {
+        return '<article class="song-card" data-idx="' + i + '">'
+          + '<img src="' + thumb(x) + '" alt="' + x.title + '" data-idx="' + i + '" />'
+          + '<div class="song-card-body">'
+          + '<span class="song-lang">' + x.lang + '</span>'
+          + '<strong>' + x.title + '</strong>'
+          + '<div class="song-actions">'
+          + '<button class="play-mini" type="button" data-idx="' + i + '">' + t("onStage") + '</button>'
+          + '<button class="lyric-mini" type="button" data-idx="' + i + '">' + t("lyricsBtn") + '</button>'
+          + '<a class="song-link" href="' + x.youtube + '" target="_blank" rel="noopener">YouTube →</a>'
+          + '</div></div></article>';
+      }).join("");
+      var els = grid.querySelectorAll("img[data-idx], button[data-idx]");
+      for (var i = 0; i < els.length; i++) {
+        els[i].onclick = function(ev) {
+          var idx = Number(this.dataset.idx);
+          var item = filtered[idx];
+          if (this.classList.contains("lyric-mini")) {
+            ev.stopPropagation();
+            openLyrics(item);
+          } else {
+            openStage(item, true, null);
+            document.getElementById("stageHero").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        };
+      }
+    }
+
+    function fillLangFilter() {
+      var sel = document.getElementById("catFilter");
+      var existing = {};
+      for (var i = 0; i < sel.options.length; i++) existing[sel.options[i].value] = true;
+      var langs = {};
+      tales.forEach(function(tr) { if (tr.lang) langs[tr.lang] = true; });
+      Object.keys(langs).sort().forEach(function(l) {
+        if (!existing[l]) sel.add(new Option(l, l));
+      });
+      sel.value = "ALL";
+    }
+
+    function init() {
+      currentLang = detectLang();
+      defaultLang = currentLang;
+      rebuildTales();
+      applyUI();
+      fillLangFilter();
+      renderSides();
+      renderNews();
+      renderSongs();
+      var def = tales.filter(function(tr) { return tr.yt_id || tr.playlist_id; })[0] || tales[0];
+      if (def) openStage(def, false, null);
+    }
+
+    document.getElementById("searchInput").oninput = renderSongs;
+    document.getElementById("catFilter").onchange = renderSongs;
+
+    document.getElementById("langSwitch").addEventListener("click", function(e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.l === "auto") {
+        localStorage.removeItem("songolog_lang");
+        currentLang = detectLang();
+      } else {
+        currentLang = b.dataset.l;
+        localStorage.setItem("songolog_lang", currentLang);
+      }
+      defaultLang = currentLang;
+      rebuildTales();
+      applyUI();
+      fillLangFilter();
+      renderSides();
+      renderSongs();
+      var def = tales.filter(function(tr) { return tr.yt_id || tr.playlist_id; })[0] || tales[0];
+      if (def) openStage(def, false, null);
+    });
+
+    document.getElementById("stageLyricBtn").addEventListener("click", function() {
+      if (activeStageItem) openLyrics(activeStageItem);
+    });
+
+    init();
+
+    var audio = document.getElementById("audioEngine");
+    var playerBar = document.getElementById("playerBar");
+    var playerTitle = document.getElementById("playerTitle");
+    var playerSub = document.getElementById("playerSub");
+    var playerSeek = document.getElementById("playerSeek");
+    var playerYtLink = document.getElementById("playerYtLink");
+    var togglePlayBtn = document.getElementById("togglePlayBtn");
+    var activeTrackIndex = -1;
+    var activeClipSec = DEFAULT_CLIP_SEC;
+
+    function fmt(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function syncPlayerYoutubeLink(track) {
+      if (track && track.youtube) {
+        playerYtLink.href = track.youtube;
+        playerYtLink.textContent = t("playFull");
+        playerYtLink.hidden = false;
+        playerYtLink.onclick = function(e) { e.preventDefault(); openYt(track); };
+      } else {
+        playerYtLink.removeAttribute("href");
+        playerYtLink.onclick = null;
+        playerYtLink.hidden = true;
+      }
+    }
+
+    function stopDemo() {
+      audio.pause();
+      audio.currentTime = 0;
+      activeTrackIndex = -1;
+      playerBar.classList.remove("active");
+      syncPlayerYoutubeLink(null);
+      var cards = document.querySelectorAll(".song-card.playing");
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove("playing");
+    }
+
+    function playTrackDemo(index) {
+      var track = tales[index];
+      if (!track || !track.demo) return;
+      if (activeTrackIndex === index && !audio.paused) { audio.pause(); togglePlayBtn.textContent = "▶"; return; }
+      activeTrackIndex = index;
+      activeClipSec = track.clipSec || DEFAULT_CLIP_SEC;
+      playerSeek.max = activeClipSec;
+      playerSeek.value = 0;
+      playerTitle.textContent = track.title + " (" + track.lang + ")";
+      playerSub.textContent = "00:00 / " + fmt(activeClipSec);
+      syncPlayerYoutubeLink(track);
+      playerBar.classList.add("active");
+      audio.src = getAudioPath(track.demo);
+      audio.currentTime = track.clipStart || 0;
+      audio.play().then(function() { togglePlayBtn.textContent = "❚❚"; }).catch(function() { togglePlayBtn.textContent = "▶"; });
+    }
+
+    audio.addEventListener("timeupdate", function() {
+      if (activeTrackIndex < 0) return;
+      var start = tales[activeTrackIndex].clipStart || 0;
+      var elapsed = audio.currentTime - start;
+      if (elapsed >= activeClipSec) { stopDemo(); return; }
+      playerSeek.value = elapsed;
+      playerSub.textContent = fmt(elapsed) + " / " + fmt(activeClipSec);
+    });
+    audio.addEventListener("pause", function() { togglePlayBtn.textContent = "▶"; });
+    audio.addEventListener("play", function() { togglePlayBtn.textContent = "❚❚"; });
+    audio.addEventListener("ended", stopDemo);
+    playerSeek.addEventListener("input", function() {
+      if (activeTrackIndex < 0) return;
+      audio.currentTime = (tales[activeTrackIndex].clipStart || 0) + Number(playerSeek.value);
+    });
+    togglePlayBtn.addEventListener("click", function() {
+      if (activeTrackIndex < 0) return;
+      audio.paused ? audio.play() : audio.pause();
+    });
+    document.getElementById("stopBtn").addEventListener("click", stopDemo);
+
+    function openYt(track) {
+      if (!track || !track.youtube) return;
+      stopDemo();
+      document.getElementById("ytModalTitle").textContent = track.title + " (" + track.lang + ")";
+      document.getElementById("ytModalExternal").href = track.youtube;
+      var iframe = document.getElementById("ytIframe");
+      var src = embedSrc(track, true);
+      iframe.src = src || "";
+      document.getElementById("ytModal").classList.add("open");
+    }
+    function closeYt() { document.getElementById("ytModal").classList.remove("open"); document.getElementById("ytIframe").src = ""; }
+
+    function openLyrics(track) {
+      if (!track) return;
+      var fileName = track.lyric || (track.cover ? track.cover.replace(/\.[^.]+$/, ".txt") : "");
+      document.getElementById("lyricsModalTitle").textContent = track.title + " — " + t("lyricsTitle");
+      document.getElementById("lyricsContent").textContent = "...";
+      document.getElementById("lyricsModal").classList.add("open");
+      if (!fileName) {
+        document.getElementById("lyricsContent").textContent = t("lyricsMissing");
+        return;
+      }
+      fetch(getLyricPath(fileName)).then(function(res) {
+        if (!res.ok) throw new Error("not found");
+        return res.text();
+      }).then(function(txt) {
+        document.getElementById("lyricsContent").textContent = txt;
+      }).catch(function() {
+        document.getElementById("lyricsContent").textContent = t("lyricsMissing");
+      });
+    }
+    function closeLyrics() { document.getElementById("lyricsModal").classList.remove("open"); }
+    function closeNews() { document.getElementById("newsModal").classList.remove("open"); }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") { closeYt(); closeLyrics(); closeNews(); }
+    });
+
+    window.openYt = openYt;
+    window.closeYt = closeYt;
+    window.closeLyrics = closeLyrics;
+    window.closeNews = closeNews;
+  </script>
+</body>
+</html>
