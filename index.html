@@ -1,503 +1,644 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SONGOLOG — Bir Ses, Bir Nefes</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <style>
-    :root {
-      --bg: #f4f1ea;
-      --paper: #ffffff;
-      --ink: #17191c;
-      --muted: #5c636d;
-      --line: #dcd6ca;
-      --accent: #9e2a2b;
-      --dark: #141820;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    a { color: inherit; text-decoration: none; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SONGOLOG — Bir Ses, Bir Nefes</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --muted: #5c636d;
+  --line: #dcd6ca;
+  --accent: #9e2a2b;
+  --dark: #141820;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
 
-    .topbar {
-      background: var(--dark);
-      color: #d6dde6;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      padding: 6px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .topbar-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .topbar-links a:hover { color: #f2c96b; }
+/* ================= MASAÜSTÜ (mevcut düzen aynen) ================= */
+.topbar {
+  background: var(--dark);
+  color: #d6dde6;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  padding: 6px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.topbar-links a:hover { color: #f2c96b; }
 
-    .lang-switch { display: flex; gap: 3px; flex-wrap: wrap; }
-    .lang-switch button {
-      background: #222a36;
-      color: #d6dde6;
-      border: 1px solid #3a4556;
-      border-radius: 3px;
-      padding: 2px 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: system-ui, sans-serif;
-      line-height: 1.4;
-    }
-    .lang-switch button.on {
-      background: #ffd98e;
-      color: #17191c;
-      border-color: #ffd98e;
-    }
+.lang-switch { display: flex; gap: 3px; flex-wrap: wrap; }
+.lang-switch button {
+  background: #222a36;
+  color: #d6dde6;
+  border: 1px solid #3a4556;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+.lang-switch button.on {
+  background: #ffd98e;
+  color: #17191c;
+  border-color: #ffd98e;
+}
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
-    .masthead {
-      background: var(--paper);
-      border-bottom: 3px solid var(--ink);
-      padding: 14px 0;
-    }
-    .masthead-grid {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 18px;
-      align-items: center;
-    }
-    .logo-box {
-      border-right: 1px solid var(--line);
-      padding-right: 14px;
-    }
-    .logo-box a { display: block; color: inherit; }
-    .logo-title {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      line-height: 1;
-      color: var(--ink);
-      display: inline-block;
-      transform-origin: center;
-      animation: logoPulse 8s ease-in-out infinite;
-    }
-    @keyframes logoPulse {
-      0%, 90%, 100% { transform: scale(1); }
-      94% { transform: scale(1.04); }
-      97% { transform: scale(0.99); }
-    }
-    .logo-sub {
-      font-family: system-ui, sans-serif;
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-top: 4px;
-      text-transform: uppercase;
-    }
+.masthead {
+  background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+  padding: 14px 0;
+}
+.masthead-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.logo-box {
+  border-right: 1px solid var(--line);
+  padding-right: 14px;
+}
+.logo-box a { display: block; color: inherit; }
+.logo-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--ink);
+  display: inline-block;
+  transform-origin: center;
+  animation: logoPulse 8s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%, 90%, 100% { transform: scale(1); }
+  94% { transform: scale(1.04); }
+  97% { transform: scale(0.99); }
+}
+.logo-sub {
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
 
-    .ad-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 10px 16px;
-      border-radius: 6px;
-      border: 1px solid #c9a86a;
-      background: linear-gradient(90deg, #1b1f29 0%, #2c1e22 55%, #182635 100%);
-      color: #f8f4ec;
-      font-family: system-ui, sans-serif;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .ad-text { flex: 1; min-width: 0; overflow: hidden; }
-    .ad-text strong {
-      display: block;
-      font-size: 14px;
-      color: #ffd98e;
-      white-space: nowrap;
-      animation: marquee 22s linear infinite;
-    }
-    @keyframes marquee {
-      0%   { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-    .ad-text span { font-size: 12px; color: #d5dce4; }
-    .ad-cta {
-      background: #ffd98e;
-      color: #17191c;
-      font-weight: 800;
-      font-size: 12px;
-      padding: 7px 12px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
+.ad-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #c9a86a;
+  background: linear-gradient(90deg, #1b1f29 0%, #2c1e22 55%, #182635 100%);
+  color: #f8f4ec;
+  font-family: system-ui, sans-serif;
+  cursor: pointer;
+  overflow: hidden;
+}
+.ad-text { flex: 1; min-width: 0; overflow: hidden; }
+.ad-text strong {
+  display: block;
+  font-size: 14px;
+  color: #ffd98e;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.ad-text span { font-size: 12px; color: #d5dce4; }
+.ad-cta {
+  background: #ffd98e;
+  color: #17191c;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
 
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--ink);
-      margin: 22px 0 14px;
-      padding-bottom: 6px;
-      font-family: system-ui, sans-serif;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(244,241,234,.9);
-      padding: 8px 12px;
-      border-radius: 8px 8px 0 0;
-    }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .sec-head h2::before {
-      content: "| ";
-      color: var(--accent);
-      font-weight: 900;
-    }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ink);
+  margin: 22px 0 14px;
+  padding-bottom: 6px;
+  font-family: system-ui, sans-serif;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(244,241,234,.9);
+  padding: 8px 12px;
+  border-radius: 8px 8px 0 0;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.sec-head h2::before {
+  content: "| ";
+  color: var(--accent);
+  font-weight: 900;
+}
 
-    .portal-grid {
-      display: grid;
-      grid-template-columns: 220px 1fr 220px;
-      gap: 16px;
-      align-items: stretch;
-    }
-    .side-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      height: 100%;
-    }
-    .side-tale {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      flex: 1 1 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .side-tale:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .side-tale.active { border: 2px solid var(--accent); }
-    .side-tale img {
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 0;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      background: #141820;
-    }
-    .side-tale-body { padding: 7px 9px; flex: 0 0 auto; }
-    .side-tale-body strong { display: block; font-size: 12.5px; line-height:1.25; }
-    .side-tale-body small { font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); }
+.portal-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 640px) 220px;
+  gap: 16px;
+  align-items: stretch;
+  justify-content: center;
+}
+.side-col { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.side-tale {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+}
+.side-tale:hover { transform: translateY(-2px); border-color: var(--accent); }
+.side-tale.active { border: 2px solid var(--accent); }
+.side-tale img {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  background: #141820;
+}
+.side-tale-body { padding: 7px 9px; flex: 0 0 auto; }
+.side-tale-body strong { display: block; font-size: 12.5px; line-height:1.25; }
+.side-tale-body small { font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); }
 
-    .stage {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .stage-hero {
-      position: relative;
-      background: #0f131a;
-      flex: 1 1 auto;
-      min-height: 300px;
-      width: 100%;
-    }
-    .stage-hero img,
-    .stage-hero iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .stage-caption {
-      padding: 10px 14px;
-      background: #181d26;
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      flex: 0 0 auto;
-    }
-    .stage-badge {
-      display: inline-block;
-      background: var(--accent);
-      font-family: system-ui, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 3px;
-      margin-bottom: 4px;
-    }
-    .stage-caption h1 { margin: 0; font-size: 20px; line-height: 1.2; }
-    .stage-caption p { margin: 4px 0 0; font-family: system-ui, sans-serif; font-size: 12px; color: #d5dce4; }
-    .stage-yt-btn {
-      background: #ffd98e;
-      color: #17191c;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-    .stage-lyric-btn {
-      background: #2a303a;
-      color: #ffd98e;
-      border: 1px solid #3a4556;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      white-space: nowrap;
-      margin-right: 8px;
-    }
-    .stage-lyric-btn:hover { background: #3a4556; }
+.stage {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.stage-hero {
+  position: relative;
+  background: #0f131a;
+  width: 100%;
+  max-height: 360px;
+  aspect-ratio: 16 / 9;
+}
+.stage-hero img,
+.stage-hero iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.stage-caption {
+  padding: 10px 14px;
+  background: #181d26;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+.stage-badge {
+  display: inline-block;
+  background: var(--accent);
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.stage-caption h1 { margin: 0; font-size: 20px; line-height: 1.2; }
+.stage-caption p { margin: 4px 0 0; font-family: system-ui, sans-serif; font-size: 12px; color: #d5dce4; }
+.stage-yt-btn {
+  background: #ffd98e;
+  color: #17191c;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.stage-lyric-btn {
+  background: #2a303a;
+  color: #ffd98e;
+  border: 1px solid #3a4556;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+.stage-lyric-btn:hover { background: #3a4556; }
 
-    .news-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .news-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-    }
-    .news-card:hover { border-color: var(--accent); }
-    .news-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; background:#141820; }
-    .news-card-body { padding: 12px; }
-    .news-cat {
-      font-family: system-ui, sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    .news-card h3 { margin: 4px 0 6px; font-size: 15px; line-height: 1.3; }
-    .news-card p { margin: 0; font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+.news-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.news-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.news-card:hover { border-color: var(--accent); }
+.news-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; background:#141820; }
+.news-card-body { padding: 12px; }
+.news-cat {
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.news-card h3 { margin: 4px 0 6px; font-size: 15px; line-height: 1.3; }
+.news-card p { margin: 0; font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
 
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    .controls input, .controls select {
-      padding: 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: var(--paper);
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-    }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.controls input, .controls select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
 
-    .song-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .song-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .song-card:hover { border-color: var(--accent); }
-    .song-card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .song-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; cursor: pointer; background:#141820; }
-    .song-card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .song-card strong { font-size: 14px; line-height: 1.3; }
-    .song-lang {
-      font-family: system-ui, sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    .song-actions {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-family: system-ui, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      flex-wrap: wrap;
-    }
-    .play-mini {
-      background: var(--dark);
-      color: #fff;
-      border: 0;
-      border-radius: 4px;
-      padding: 5px 8px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .lyric-mini {
-      background: #f0ece1;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 5px 8px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .lyric-mini:hover { border-color: var(--accent); color: var(--accent); }
-    .song-link { color: var(--accent); }
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.song-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.song-card:hover { border-color: var(--accent); }
+.song-card img { width: 100%; height: 150px; object-fit: cover; object-position: center 20%; display: block; cursor: pointer; background:#141820; }
+.song-card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.song-card strong { font-size: 14px; line-height: 1.3; }
+.song-lang {
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.song-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+.play-mini {
+  background: var(--dark);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lyric-mini {
+  background: #f0ece1;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lyric-mini:hover { border-color: var(--accent); color: var(--accent); }
+.song-link { color: var(--accent); }
 
-    .player-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--dark);
-      color: #fff;
-      border-top: 2px solid var(--accent);
-      padding: 10px 18px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      z-index: 60;
-    }
-    .player-bar.active { display: flex; }
-    .player-info { min-width: 0; flex: 1; }
-    .player-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-sub { font-size: 12px; color: #b9c1cc; font-family: system-ui, sans-serif; }
-    .player-progress { width: 140px; accent-color: var(--accent); cursor: pointer; }
-    .player-yt {
-      color: #17191c;
-      background: #ffd98e;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .player-stop {
-      background: #2a303a;
-      color: #fff;
-      border: 0;
-      border-radius: 4px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  place-items: center;
+  padding: 16px;
+  z-index: 70;
+}
+.modal-backdrop.open { display: grid; }
+.modal-box {
+  background: var(--paper);
+  max-width: 720px;
+  width: 100%;
+  max-height: 85vh;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--dark);
+  color: #fff;
+  flex: 0 0 auto;
+}
+.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-close {
+  background: #ffd98e;
+  color: #17191c;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 800;
+  font-family: system-ui, sans-serif;
+}
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.modal-body p {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  color: #2b3038;
+  white-space: pre-line;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.yt-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.modal-yt-link {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      display: none;
-      place-items: center;
-      padding: 16px;
-      z-index: 70;
-    }
-    .modal-backdrop.open { display: grid; }
-    .modal-box {
-      background: var(--paper);
-      max-width: 720px;
-      width: 100%;
-      max-height: 85vh;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid var(--ink);
-      display: flex;
-      flex-direction: column;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: var(--dark);
-      color: #fff;
-      flex: 0 0 auto;
-    }
-    .modal-head h3 { margin: 0; font-size: 16px; }
-    .modal-close {
-      background: #ffd98e;
-      color: #17191c;
-      border: 0;
-      border-radius: 4px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 800;
-      font-family: system-ui, sans-serif;
-    }
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-    .modal-body p {
-      font-family: system-ui, sans-serif;
-      font-size: 14px;
-      color: #2b3038;
-      white-space: pre-line;
-      margin: 0;
-      overflow-wrap: break-word;
-    }
-    .yt-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-    .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .modal-yt-link {
-      display: inline-block;
-      margin-top: 12px;
-      background: var(--accent);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 4px;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-    }
+/* ================= MOBİL: MODERN MÜZİK UYGULAMASI TEMASI ================= */
+@media (max-width: 960px) {
+  body {
+    background: #0d0b18;
+    color: #f2eefc;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body::before { display: none; }
 
-    @media (max-width: 960px) {
-      .masthead-grid, .portal-grid { grid-template-columns: 1fr; }
-      .logo-box { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-      .news-3 { grid-template-columns: 1fr; }
-      .song-grid { grid-template-columns: repeat(2, 1fr); }
-      .side-tale img { height: 105px; flex: 0 0 auto; }
-    }
-    @media (max-width: 560px) {
-      .song-grid { grid-template-columns: 1fr; }
-      .player-bar { flex-wrap: wrap; }
-      .player-progress { order: 4; width: 100%; }
-    }
+  .topbar {
+    background: transparent;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #cfc6e6;
+  }
+  .topbar-links a:hover { color: #e879f9; }
 
-    body { background: transparent; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("images/arkaplan.jpg") center / cover no-repeat; }
-  </style>
+  .container { padding: 0 14px; }
+
+  .masthead {
+    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 4px 0 10px;
+  }
+  .masthead-grid { grid-template-columns: 1fr; gap: 10px; }
+  .logo-box { border-right: 0; padding-right: 0; }
+  .logo-title {
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 22px;
+    letter-spacing: 0;
+    font-weight: 800;
+  }
+  .logo-sub { color: #e879f9; font-size: 10px; }
+  .ad-banner {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    padding: 8px 12px;
+  }
+  .ad-text strong {
+    color: #fff;
+    font-size: 12px;
+    animation: none;
+    white-space: normal;
+  }
+  .ad-text span { display: none; }
+  .ad-cta {
+    background: linear-gradient(90deg,#a855f7,#ec4899);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+
+  .sec-head {
+    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-radius: 0;
+    padding: 4px 0 8px;
+    margin: 16px 0 10px;
+  }
+  .sec-head h2 {
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: .4px;
+  }
+  .sec-head h2::before { content: ""; }
+
+  .portal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .portal-grid .stage { order: -1; }
+
+  .stage {
+    background: linear-gradient(145deg,#241433,#140f24);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(168,85,247,.25);
+  }
+  .stage-hero {
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    border-radius: 22px 22px 0 0;
+  }
+  .stage-caption {
+    background: transparent;
+    padding: 10px 14px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stage-badge {
+    background: linear-gradient(90deg,#a855f7,#ec4899);
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .stage-caption h1 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .stage-caption p { color: #a79fc2; }
+  .stage-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .stage-lyric-btn {
+    background: rgba(255,255,255,.08);
+    color: #e879f9;
+    border: 1px solid rgba(232,121,249,.35);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    margin-right: 0;
+  }
+  .stage-yt-btn {
+    background: linear-gradient(90deg,#a855f7,#ec4899);
+    color: #fff;
+    border-radius: 999px;
+    padding: 7px 14px;
+  }
+
+  .side-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    height: auto;
+  }
+  .side-tale {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px;
+    padding: 8px;
+    flex: 0 0 auto;
+  }
+  .side-tale img {
+    height: 110px;
+    border-radius: 14px;
+    flex: 0 0 auto;
+  }
+  .side-tale-body { padding: 8px 2px 2px; }
+  .side-tale-body strong { color: #fff; font-size: 12px; }
+  .side-tale-body small { color: #e879f9; }
+
+  .news-3 { grid-template-columns: 1fr; }
+  .news-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px;
+    padding: 8px;
+  }
+  .news-card img { border-radius: 14px; }
+  .news-card-body { padding: 8px 2px 2px; }
+  .news-cat { color: #e879f9; }
+  .news-card h3 { color: #fff; }
+  .news-card p { color: #a79fc2; }
+
+  .controls { width: 100%; }
+  .controls input, .controls select {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+
+  .song-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .song-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px;
+    padding: 8px;
+  }
+  .song-card img { height: 130px; border-radius: 14px; }
+  .song-card-body { padding: 8px 2px 2px; }
+  .song-lang { color: #e879f9; }
+  .song-card strong { color: #fff; font-size: 13px; }
+  .song-actions { gap: 4px; }
+  .play-mini {
+    background: linear-gradient(90deg,#a855f7,#ec4899);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 10px;
+  }
+  .lyric-mini {
+    background: rgba(255,255,255,.08);
+    color: #e879f9;
+    border: 1px solid rgba(232,121,249,.35);
+    border-radius: 999px;
+    padding: 5px 10px;
+  }
+  .song-link { color: #e879f9; }
+}
+
+@media (max-width: 560px) {
+  .song-grid { grid-template-columns: 1fr; }
+}
+
+body { background: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("arkaplan.jpg") center / cover no-repeat; }
+</style>
 </head>
 <body>
   <div class="topbar">
@@ -527,7 +668,6 @@
           <div class="logo-sub" id="logoSub">Bir Ses · Bir Nefes</div>
         </a>
       </div>
-
       <a class="ad-banner" id="topBanner" href="https://youtube.com/@songolog" target="_blank" rel="noopener">
         <div class="ad-text">
           <strong id="bannerTitle">Beğendiğiniz şarkılarımı YouTube'da ve tüm müzik marketlerde dinleyebilirsiniz</strong>
@@ -539,11 +679,6 @@
   </header>
 
   <main class="container">
-    <div class="sec-head">
-      <h2 id="secStageTitle">Ana Sahne</h2>
-      <span style="font-size:12px;color:var(--muted)" id="secStageHint">Soldaki veya sağdaki şarkılara tıkla; YouTube videosu sahnede açılır</span>
-    </div>
-
     <section class="portal-grid">
       <div class="side-col" id="leftTales"></div>
 
@@ -555,7 +690,7 @@
             <h1 id="stageTitle">Songolog</h1>
             <p id="stageDesc">Bir Ses, Bir Nefes</p>
           </div>
-          <div>
+          <div class="stage-actions">
             <button class="stage-lyric-btn" id="stageLyricBtn" type="button">Sözler</button>
             <a class="stage-yt-btn" id="stageYtLink" href="https://youtube.com/@songolog" target="_blank" rel="noopener">YouTube'da Aç →</a>
           </div>
@@ -580,17 +715,6 @@
     </div>
     <section class="song-grid" id="songGrid"></section>
   </main>
-
-  <div class="player-bar" id="playerBar">
-    <button type="button" id="togglePlayBtn">❚❚</button>
-    <div class="player-info">
-      <div class="player-title" id="playerTitle">—</div>
-      <div class="player-sub" id="playerSub">00:00 / 00:30</div>
-    </div>
-    <input type="range" class="player-progress" id="playerSeek" min="0" max="30" step="0.1" value="0" />
-    <a class="player-yt" id="playerYtLink" href="#" target="_blank" rel="noopener" hidden>Tamamını dinle</a>
-    <button type="button" class="player-stop" id="stopBtn">✕</button>
-  </div>
 
   <div class="modal-backdrop" id="ytModal" onclick="if(event.target===this)closeYt()">
     <div class="modal-box">
@@ -628,8 +752,6 @@
       </div>
     </div>
   </div>
-
-  <audio id="audioEngine" preload="none"></audio>
 
   <script>
     var UI = {
@@ -729,7 +851,6 @@
     var COVERS_DIR = "./covers";
     var LYRICS_DIR = "./lyrics";
     var AUDIO_DIR  = "./audio";
-    var DEFAULT_CLIP_SEC = 30;
 
     function getCoverPath(file) {
       var clean = String(file || "").replace(/^\.\/covers\/|^covers\//, "");
@@ -746,15 +867,44 @@
       var m = String(url).match(/(?:youtu\.be\/|v=|\/embed\/|shorts\/)([\w-]{11})/);
       return m ? m[1] : null;
     }
-    function ytPlaylistIdFromUrl(url) {
-      if (!url) return null;
-      var m = String(url).match(/[?&]list=([\w-]+)/);
-      return m ? m[1] : null;
-    }
 
     var PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect fill='%23141820' width='320' height='180'/%3E%3Ctext x='160' y='98' fill='%239e2a2b' font-family='Georgia' font-size='22' text-anchor='middle'%3ESONGOLOG%3C/text%3E%3C/svg%3E";
 
-    var TRACKS = [];
+    var TRACKS = [
+      { title: "Yaktı içimi", lang: "TR", cover: "yakti_icimi.jpg", lyric: "yakti_icimi.txt", demo: "yakti_icimi.mp3", youtube: "https://youtu.be/KmYrw2gaOgI" },
+      { title: "My Old Car Ran on Gas", lang: "EN", cover: "my_old_car_ran_on_gas.jpg", lyric: "my_old_car_ran_on_gas.txt", demo: "my_old_car_ran_on_gas.mp3", youtube: "https://youtu.be/zqjF0U5eIow" },
+      { title: "Je suis journaliste", lang: "FR", cover: "je_suis_journaliste.jpg", lyric: "je_suis_journaliste.txt", demo: "je_suis_journaliste.mp3", youtube: "https://youtu.be/5ZVGr3JEl6o" },
+      { title: "Ah Deli Kız", lang: "TR", cover: "Ahdelikiz.jpg", lyric: "Ahdelikiz.txt", demo: "Ahdelikiz-new.mp3", youtube: "https://youtu.be/l2w0YgELLv0" },
+      { title: "A Winter Fairy Tale", lang: "EN", cover: "AWinterFairyTale.jpg", lyric: "AWinterFairyTale.txt", demo: "AWinterFairyTale-new.mp3", youtube: "https://youtu.be/AseQiJmWG4I" },
+      { title: "Başımda Kavak Yelleri", lang: "TR", cover: "BasimdaKavakYelleri.jpg", lyric: "BasimdaKavakYelleri.txt", demo: "BasimdaKavakYelleri-new.mp3", youtube: "https://youtu.be/Jqe89M4x3fc" },
+      { title: "Daughter of the Dawn", lang: "EN", cover: "DaughteroftheDawn.jpg", lyric: "DaughteroftheDawn.txt", demo: "DaughteroftheDawn-new.mp3", youtube: "https://youtu.be/O5AAueMW-kw" },
+      { title: "Dillo Subito", lang: "IT", cover: "dillosubito.jpg", lyric: "dillosubito.txt", demo: "dillosubito-new.mp3", youtube: "https://youtu.be/nhBI62ChpiE" },
+      { title: "Happy New Year", lang: "EN", cover: "HappyNewYear.jpg", lyric: "HappyNewYear.txt", demo: "HappyNewYear-new.mp3", youtube: "https://youtu.be/-6ArFqVsgag" },
+      { title: "I Bought a Horse It Kicked Me", lang: "EN", cover: "iboughtahorseitkickedme.jpg", lyric: "iboughtahorseitkickedme.txt", demo: "iboughtahorseitkickedme-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_k9pWdUxuzRj4xQagLI60ejye_5zBuSzDc" },
+      { title: "Kış Şarkısı", lang: "TR", cover: "kissarkisi.jpg", lyric: "kissarkisi.txt", demo: "kissarkisi-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kTSG0twUmaUHz577Q6AP7hBhs6vUk8yhg" },
+      { title: "La Mujer de Mi Casa", lang: "ES", cover: "LaMujerdeMiCasa.jpg", lyric: "LaMujerdeMiCasa.txt", demo: "LaMujerdeMiCasa-new.mp3", youtube: "https://youtu.be/rEqCVU8yojM" },
+      { title: "La Vedette C'est Toi", lang: "FR", cover: "LaVedetteC'estToi.jpg", lyric: "LaVedetteC'estToi.txt", demo: "LaVedetteC'estToi-new.mp3", youtube: "https://youtu.be/M8FLrCBH-aI" },
+      { title: "Le Bleu Jusqu'aux Épaules", lang: "FR", cover: "Lebleujusqu'auxépaules.jpg", lyric: "Lebleujusqu'auxépaules.txt", demo: "Lebleujusqu'auxépaules-new.mp3", youtube: "https://youtu.be/6Kblip3HgQ8" },
+      { title: "Mi Hombre Mi Hogar", lang: "ES", cover: "MiHombreMiHogar.jpg", lyric: "MiHombreMiHogar.txt", demo: "MiHombreMiHogar-new.mp3", youtube: "https://youtu.be/mUNm7yr6D4M" },
+      { title: "Mon Chat Câlin", lang: "FR", cover: "Monchatcâlin.jpg", lyric: "Monchatcâlin.txt", demo: "Monchatcâlin-new.mp3", youtube: "https://youtu.be/XP_pF2uXVN0" },
+      { title: "Non Scordar Mi", lang: "IT", cover: "Nonscordarmi.jpg", lyric: "Nonscordarmi.txt", demo: "Nonscordarmi-new.mp3", youtube: "https://youtu.be/Yl7ONbb6G1I" },
+      { title: "O Kendini Biliyor", lang: "TR", cover: "Okendinibiliyor.jpg", lyric: "Okendinibiliyor.txt", demo: "Okendinibiliyor-new.mp3", youtube: "https://youtu.be/A54BoqSipxQ" },
+      { title: "Primera Chispa", lang: "ES", cover: "PrimeraChispa.jpg", lyric: "PrimeraChispa.txt", demo: "PrimeraChispa-new.mp3", youtube: "https://youtu.be/V-MuxtYCmFU" },
+      { title: "Say It Now", lang: "EN", cover: "sayitnow.jpg", lyric: "sayitnow.txt", demo: "sayitnow-new.mp3", youtube: "https://youtu.be/PryqQskZeN0" },
+      { title: "Счастья в празднике", lang: "RU", cover: "schastevprazdnike.jpg", lyric: "schastevprazdnike.txt", demo: "schastevprazdnike-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_kNBoYFRl94jLCB2XOrbyfY6YHMJXm0T_o" },
+      { title: "Senin Masalın", lang: "TR", cover: "SeninMasalin.jpg", lyric: "SeninMasalin.txt", demo: "SeninMasalin-new.mp3", youtube: "https://youtu.be/QK8_PCljZN8" },
+      { title: "Sevgi Sonsuz Bir Yol", lang: "TR", cover: "Sevgisonsuzbiryol.jpg", lyric: "Sevgisonsuzbiryol.txt", demo: "Sevgisonsuzbiryol-new.mp3", youtube: "https://youtu.be/tmcQJQPeQHQ" },
+      { title: "Starring You", lang: "EN", cover: "StarringYou.jpg", lyric: "StarringYou.txt", demo: "StarringYou-new.mp3", youtube: "https://youtu.be/aePI5rggz1g" },
+      { title: "Sueño de Invierno", lang: "ES", cover: "SueñodeInvierno.jpg", lyric: "SueñodeInvierno.txt", demo: "SueñodeInvierno-new.mp3", youtube: "https://youtu.be/0UKTl-4anGQ" },
+      { title: "Telefona Bak", lang: "TR", cover: "TelefonaBak.jpg", lyric: "TelefonaBak.txt", demo: "TelefonaBak-new.mp3", youtube: "https://youtu.be/FIb8aj7iod8" },
+      { title: "Tu Peux Être Heureux Tu Mas Perdu", lang: "FR", cover: "tupeuxetreheureuxtumasperdu.jpg", lyric: "tupeuxetreheureuxtumasperdu.txt", demo: "tupeuxetreheureuxtumasperdu-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_lEflYRZfxfbafXGRD3CS8xLIy5-bLKC_A" },
+      { title: "Um Café Uma Flor", lang: "PT", cover: "UmCafeUmaFlor.jpg", lyric: "UmCafeUmaFlor.txt", demo: "UmCafeUmaFlor-new.mp3", youtube: "https://youtu.be/B4vrHuxaQts" },
+      { title: "Uzakta Durma", lang: "TR", cover: "UzaktaDurma.jpg", lyric: "UzaktaDurma.txt", demo: "UzaktaDurma-new.mp3", youtube: "https://youtu.be/jp505Wzhqf4" },
+      { title: "Where's Superman Now", lang: "EN", cover: "wheressupermannow.jpg", lyric: "wheressupermannow.txt", demo: "wheressupermannow-new.mp3", youtube: "https://youtube.com/playlist?list=OLAK5uy_nXWujRmHe_EA1WAtfM6bJng7RafBxzEGw" },
+      { title: "Ах, те старые дни", lang: "RU", cover: "Ахтестарыедни.jpg", lyric: "Ахтестарыедни.txt", demo: "Ахтестарыедни-new.mp3", youtube: "https://youtu.be/qmClFUfYDhs" },
+      { title: "Тебя нет", lang: "RU", cover: "ТебяНет.jpg", lyric: "ТебяНет.txt", demo: "ТебяНет-new.mp3", youtube: "https://youtu.be/xIkGLSvohQ0" },
+      { title: "Человек — русская народная", lang: "RU", cover: "ЧеловекРусскаяНародная.jpg", lyric: "ЧеловекРусскаяНародная.txt", demo: "ЧеловекРусскаяНародная-new.mp3", youtube: "https://youtu.be/f63DLfqXAtU" }
+    ];
 
     var NEWS = [
       { cat: "Yeni", title: "Yeni şarkı ve anlatılar yolda", summary: "Songolog kataloğuna yeni diller eklenmeye devam ediyor.", img: "https://i.ytimg.com/vi/KmYrw2gaOgI/hqdefault.jpg", body: "Songolog çok dilli katalog genişliyor. Yeni kayıtlar YouTube kanalında ve tüm müzik marketlerde." },
@@ -796,8 +946,7 @@
           lyric: tr.lyric,
           demo: tr.demo,
           youtube: tr.youtube,
-          yt_id: ytIdFromUrl(tr.youtube),
-          playlist_id: ytPlaylistIdFromUrl(tr.youtube)
+          yt_id: ytIdFromUrl(tr.youtube)
         };
       });
       tales = shuffle(tales);
@@ -824,8 +973,6 @@
       document.getElementById("bannerTitle").textContent = u.bannerTitle;
       document.getElementById("bannerSub").textContent = u.bannerSub;
       document.getElementById("bannerCta").textContent = u.bannerCta;
-      document.getElementById("secStageTitle").textContent = u.secStage;
-      document.getElementById("secStageHint").textContent = u.secStageHint;
       document.getElementById("secNewsTitle").textContent = u.secNews;
       document.getElementById("secNewsHint").textContent = u.secNewsHint;
       document.getElementById("secAllTitle").textContent = u.secAll;
@@ -845,17 +992,6 @@
       document.getElementById("tbBio").href = "./bio.html?lang=" + currentLang;
     }
 
-    function embedSrc(item, autoplay) {
-      var ap = autoplay ? 1 : 0;
-      if (item.yt_id) {
-        return "https://www.youtube-nocookie.com/embed/" + item.yt_id + "?autoplay=" + ap + "&rel=0";
-      }
-      if (item.playlist_id) {
-        return "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(item.playlist_id) + "&autoplay=" + ap + "&rel=0";
-      }
-      return "";
-    }
-
     function openStage(item, autoplay, el) {
       if (autoplay === undefined) autoplay = true;
       activeStageItem = item;
@@ -863,9 +999,9 @@
       for (var i = 0; i < sideTales.length; i++) sideTales[i].classList.remove("active");
       if (el) el.classList.add("active");
       var hero = document.getElementById("stageHero");
-      var src = embedSrc(item, autoplay);
-      if (src) {
-        hero.innerHTML = '<iframe src="' + src + '" title="' + item.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      var ap = autoplay ? 1 : 0;
+      if (item.yt_id) {
+        hero.innerHTML = '<iframe src="https://www.youtube.com/embed/' + item.yt_id + '?autoplay=' + ap + '&rel=0&playsinline=1" title="' + item.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
       } else {
         hero.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" />';
       }
@@ -880,16 +1016,14 @@
       var right = document.getElementById("rightTales");
       left.innerHTML = "";
       right.innerHTML = "";
-      var lItems = [tales[0], tales[1]].filter(Boolean);
-      var rItems = [tales[2], tales[3]].filter(Boolean);
-      lItems.forEach(function(item) {
+      tales.slice(0, 2).forEach(function(item) {
         var d = document.createElement("div");
         d.className = "side-tale";
         d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.lang + '</small></div>';
         d.onclick = function() { openStage(item, true, d); };
         left.appendChild(d);
       });
-      rItems.forEach(function(item) {
+      tales.slice(2, 4).forEach(function(item) {
         var d = document.createElement("div");
         d.className = "side-tale";
         d.innerHTML = '<img src="' + thumb(item) + '" alt="' + item.title + '" /><div class="side-tale-body"><strong>' + item.title + '</strong><small>' + item.lang + '</small></div>';
@@ -954,53 +1088,16 @@
       }
     }
 
-    function fillLangFilter() {
-      var sel = document.getElementById("catFilter");
-      var existing = {};
-      for (var i = 0; i < sel.options.length; i++) existing[sel.options[i].value] = true;
-      var langs = {};
-      tales.forEach(function(tr) { if (tr.lang) langs[tr.lang] = true; });
-      Object.keys(langs).sort().forEach(function(l) {
-        if (!existing[l]) sel.add(new Option(l, l));
-      });
-      sel.value = "ALL";
-    }
-
-    function loadTracksFromJson() {
-      return fetch("songolog_tracks.json", { cache: "no-store" })
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          TRACKS = data.map(function(t) {
-            return {
-              title: t.title,
-              lang: t.lang || (t.language || ""),
-              cover: t.cover || "",
-              lyric: t.lyric || (t.slug ? t.slug + ".txt" : ""),
-              demo: t.audio || "",
-              youtube: t.youtube || ""
-            };
-          });
-          rebuildTales();
-        });
-    }
-
-    function startUI() {
-      applyUI();
-      fillLangFilter();
-      renderSides();
-      renderNews();
-      renderSongs();
-      var def = tales.filter(function(tr) { return tr.yt_id || tr.playlist_id; })[0] || tales[0];
-      if (def) openStage(def, false, null);
-    }
-
     function init() {
       currentLang = detectLang();
       defaultLang = currentLang;
-      loadTracksFromJson().then(startUI).catch(function(err) {
-        console.error("songolog_tracks.json yuklenemedi:", err);
-        startUI();
-      });
+      rebuildTales();
+      applyUI();
+      renderSides();
+      renderNews();
+      renderSongs();
+      var def = tales.filter(function(tr) { return tr.yt_id; })[0] || tales[0];
+      if (def) openStage(def, false, null);
     }
 
     document.getElementById("searchInput").oninput = renderSongs;
@@ -1019,10 +1116,9 @@
       defaultLang = currentLang;
       rebuildTales();
       applyUI();
-      fillLangFilter();
       renderSides();
       renderSongs();
-      var def = tales.filter(function(tr) { return tr.yt_id || tr.playlist_id; })[0] || tales[0];
+      var def = tales.filter(function(tr) { return tr.yt_id; })[0] || tales[0];
       if (def) openStage(def, false, null);
     });
 
@@ -1032,90 +1128,12 @@
 
     init();
 
-    var audio = document.getElementById("audioEngine");
-    var playerBar = document.getElementById("playerBar");
-    var playerTitle = document.getElementById("playerTitle");
-    var playerSub = document.getElementById("playerSub");
-    var playerSeek = document.getElementById("playerSeek");
-    var playerYtLink = document.getElementById("playerYtLink");
-    var togglePlayBtn = document.getElementById("togglePlayBtn");
-    var activeTrackIndex = -1;
-    var activeClipSec = DEFAULT_CLIP_SEC;
-
-    function fmt(sec) {
-      var s = Math.max(0, Math.floor(sec));
-      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-    }
-
-    function syncPlayerYoutubeLink(track) {
-      if (track && track.youtube) {
-        playerYtLink.href = track.youtube;
-        playerYtLink.textContent = t("playFull");
-        playerYtLink.hidden = false;
-        playerYtLink.onclick = function(e) { e.preventDefault(); openYt(track); };
-      } else {
-        playerYtLink.removeAttribute("href");
-        playerYtLink.onclick = null;
-        playerYtLink.hidden = true;
-      }
-    }
-
-    function stopDemo() {
-      audio.pause();
-      audio.currentTime = 0;
-      activeTrackIndex = -1;
-      playerBar.classList.remove("active");
-      syncPlayerYoutubeLink(null);
-      var cards = document.querySelectorAll(".song-card.playing");
-      for (var i = 0; i < cards.length; i++) cards[i].classList.remove("playing");
-    }
-
-    function playTrackDemo(index) {
-      var track = tales[index];
-      if (!track || !track.demo) return;
-      if (activeTrackIndex === index && !audio.paused) { audio.pause(); togglePlayBtn.textContent = "▶"; return; }
-      activeTrackIndex = index;
-      activeClipSec = track.clipSec || DEFAULT_CLIP_SEC;
-      playerSeek.max = activeClipSec;
-      playerSeek.value = 0;
-      playerTitle.textContent = track.title + " (" + track.lang + ")";
-      playerSub.textContent = "00:00 / " + fmt(activeClipSec);
-      syncPlayerYoutubeLink(track);
-      playerBar.classList.add("active");
-      audio.src = getAudioPath(track.demo);
-      audio.currentTime = track.clipStart || 0;
-      audio.play().then(function() { togglePlayBtn.textContent = "❚❚"; }).catch(function() { togglePlayBtn.textContent = "▶"; });
-    }
-
-    audio.addEventListener("timeupdate", function() {
-      if (activeTrackIndex < 0) return;
-      var start = tales[activeTrackIndex].clipStart || 0;
-      var elapsed = audio.currentTime - start;
-      if (elapsed >= activeClipSec) { stopDemo(); return; }
-      playerSeek.value = elapsed;
-      playerSub.textContent = fmt(elapsed) + " / " + fmt(activeClipSec);
-    });
-    audio.addEventListener("pause", function() { togglePlayBtn.textContent = "▶"; });
-    audio.addEventListener("play", function() { togglePlayBtn.textContent = "❚❚"; });
-    audio.addEventListener("ended", stopDemo);
-    playerSeek.addEventListener("input", function() {
-      if (activeTrackIndex < 0) return;
-      audio.currentTime = (tales[activeTrackIndex].clipStart || 0) + Number(playerSeek.value);
-    });
-    togglePlayBtn.addEventListener("click", function() {
-      if (activeTrackIndex < 0) return;
-      audio.paused ? audio.play() : audio.pause();
-    });
-    document.getElementById("stopBtn").addEventListener("click", stopDemo);
-
     function openYt(track) {
       if (!track || !track.youtube) return;
-      stopDemo();
       document.getElementById("ytModalTitle").textContent = track.title + " (" + track.lang + ")";
       document.getElementById("ytModalExternal").href = track.youtube;
       var iframe = document.getElementById("ytIframe");
-      var src = embedSrc(track, true);
-      iframe.src = src || "";
+      iframe.src = track.yt_id ? ("https://www.youtube.com/embed/" + track.yt_id + "?autoplay=1&rel=0") : "";
       document.getElementById("ytModal").classList.add("open");
     }
     function closeYt() { document.getElementById("ytModal").classList.remove("open"); document.getElementById("ytIframe").src = ""; }
