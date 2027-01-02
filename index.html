@@ -105,7 +105,7 @@ a { color: inherit; text-decoration: none; }
   /* Mobil üst başlık */
   .mobile-header {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; position: sticky; top: 0; z-index: 50;
+    padding: 10px 14px; position: sticky; top: 0; z-index: 50;
     background: #0d0b18; border-bottom: 1px solid rgba(255,255,255,.08);
   }
   .mobile-header .m-logo { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 1px; }
@@ -113,8 +113,10 @@ a { color: inherit; text-decoration: none; }
     background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.12);
     border-radius: 12px; padding: 6px 12px; font-size: 13px; cursor: pointer;
   }
+
+  /* Mobil menü (dil + bio) */
   .mobile-menu {
-    display: none; padding: 12px 16px; background: #141020;
+    display: none; padding: 12px 14px; background: #141020;
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
   .mobile-menu.open { display: block; }
@@ -126,10 +128,31 @@ a { color: inherit; text-decoration: none; }
   .mobile-menu .lang-switch button.on { background: #a855f7; border-color: #a855f7; color: #fff; }
   .mobile-menu a { display: inline-block; color: #e879f9; font-size: 13px; margin-right: 14px; }
 
+  /* Arama + filtre — üstte yapışkan tek satır */
+  .mobile-searchbar {
+    position: sticky; top: 52px; z-index: 45;
+    display: flex; gap: 8px; padding: 8px 12px;
+    background: #0d0b18;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .mobile-searchbar input, .mobile-searchbar select {
+    flex: 1; min-width: 0;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    color: #fff; border-radius: 999px;
+    padding: 8px 14px; font-size: 13px;
+  }
+  .mobile-searchbar select { flex: 0 0 110px; }
+
+  /* Masaüstü arama kutusu + başlığı mobilde gizle */
+  #arsiv .controls { display: none; }
+  #arsiv h2 { display: none; }
+  #arsiv { display: none; }
+
   /* Ana sahne yapışkan */
-  .portal-grid { display: flex; flex-direction: column; gap: 12px; padding: 0 12px; }
+  .portal-grid { display: flex; flex-direction: column; gap: 10px; padding: 0 12px; }
   .portal-grid .stage {
-    order: -1; position: sticky; top: 54px; z-index: 40;
+    order: -1; position: sticky; top: 100px; z-index: 40;
     background: #1a1428; border: 1px solid rgba(255,255,255,.1);
     border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.5);
   }
@@ -149,20 +172,20 @@ a { color: inherit; text-decoration: none; }
   .side-tale-body strong { color: #fff; font-size: 11px; }
   .side-tale-body small { color: #e879f9; font-size: 9px; }
 
-  .sec-head { background: transparent; border-bottom: 1px solid rgba(255,255,255,.1); border-radius: 0; margin: 14px 12px 8px; padding: 4px 0 6px; }
-  .sec-head h2 { color: #fff; font-size: 14px; letter-spacing: .4px; }
+  .sec-head { background: transparent; border-bottom: none; margin: 0; padding: 0; }
+  .sec-head h2 { color: #fff; font-size: 12px; }
   .sec-head h2::before { content: ""; }
-  .sec-head span { color: #a79fc2 !important; }
+  .sec-head span { display: none; }
 
-  /* === KAYAN HABER BANDI (marquee) === */
+  /* Haberler: ince kayan bant (üst/alt boşluk yok) */
+  #haberler { display: none; }
   .news-3 {
     display: flex;
-    gap: 10px;
-    padding: 0 0 10px 0;
-    margin-top: 6px;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
     width: max-content;
     animation: newsScroll 32s linear infinite;
   }
@@ -172,25 +195,18 @@ a { color: inherit; text-decoration: none; }
     100% { transform: translateX(-50%); }
   }
   .news-card {
-    flex: 0 0 240px;
+    flex: 0 0 210px;
     background: #1a1428;
     border-color: rgba(255,255,255,.1);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 6px;
     scroll-snap-align: start;
   }
-  .news-card img { height: 90px; border-radius: 10px; }
+  .news-card img { height: 80px; border-radius: 8px; }
   .news-card-body { padding: 6px 4px 2px; }
-  .news-card h3 { color: #fff; font-size: 12px; margin: 4px 0 2px; }
+  .news-card h3 { color: #fff; font-size: 11px; margin: 2px 0; }
   .news-card p { display: none; }
   .news-cat { color: #e879f9; font-size: 9px; }
-
-  /* Arama / filtre */
-  .controls { padding: 0 12px; width: 100%; }
-  .controls input, .controls select {
-    flex: 1; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12);
-    color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px;
-  }
 
   /* Şarkı listesi satır satır */
   .song-grid { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 24px; }
@@ -198,7 +214,7 @@ a { color: inherit; text-decoration: none; }
     flex-direction: row; align-items: center; background: #1a1428;
     border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 8px; gap: 10px;
   }
-  .song-card img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+  .song-card img { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
   .song-card-body { padding: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .song-lang { color: #e879f9; font-size: 9px; }
   .song-card strong { color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -209,9 +225,10 @@ a { color: inherit; text-decoration: none; }
   .song-link { color: #e879f9; font-size: 11px; }
 }
 
-/* Mobil menü sadece mobilde */
-.mobile-header, .mobile-menu { display: none; }
-@media (min-width: 961px) { .mobile-header, .mobile-menu { display: none !important; } }
+.mobile-header, .mobile-menu, .mobile-searchbar { display: none; }
+@media (min-width: 961px) {
+  .mobile-header, .mobile-menu, .mobile-searchbar { display: none !important; }
+}
 
 body { background: transparent; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(244,241,234,.25), rgba(244,241,234,.25)), url("arkaplan.jpg") center / cover no-repeat; }
@@ -224,6 +241,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     <span class="m-logo">SONGOLOG</span>
     <button class="m-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
   </div>
+
+  <!-- Mobil menü (dil + bio) -->
   <div class="mobile-menu" id="mobileMenu">
     <span class="lang-switch" id="langSwitchMobile">
       <button type="button" data-l="auto">AUTO</button>
@@ -237,9 +256,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     </span>
     <div>
       <a href="./bio.html" id="tbBioMobile">Biyografi</a>
-      <a href="#arsiv">Tüm Şarkılar</a>
       <a href="https://youtube.com/@songolog" target="_blank">YouTube @songolog</a>
     </div>
+  </div>
+
+  <!-- Mobil arama çubuğu (yapışkan üstte) -->
+  <div class="mobile-searchbar">
+    <input id="searchInputMobile" type="search" placeholder="Şarkı ara..." />
+    <select id="catFilterMobile">
+      <option value="ALL">Tüm Diller</option>
+    </select>
   </div>
 
   <!-- Masaüstü üst bar -->
@@ -437,8 +463,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
         var el = document.getElementById(id);
         if (el) el.textContent = u[id] || "";
       });
-      document.getElementById("searchInput").placeholder = u.searchPh;
-      document.getElementById("catFilter").options[0].textContent = u.allLangs;
+      ["searchInput","searchInputMobile"].forEach(function(id){ var el=document.getElementById(id); if(el) el.placeholder = u.searchPh; });
+      ["catFilter","catFilterMobile"].forEach(function(id){ var el=document.getElementById(id); if(el) el.options[0].textContent = u.allLangs; });
       document.getElementById("stageYtLink").textContent = u.stageBtn;
       document.getElementById("stageLyricBtn").textContent = u.lyricsBtn;
       document.getElementById("ytModalExternal").textContent = u.stageBtn;
@@ -487,12 +513,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       });
     }
 
-    // === HABERLER: mobilde sonsuz kayan bant için iki kere çizilir ===
+    // Haberler: mobilde sonsuz kayan bant (2 kere çizilir)
     function renderNews() {
       var grid = document.getElementById("newsGrid");
       grid.innerHTML = "";
       var items = NEWS.slice(0, 3);
-      var doubled = items.concat(items); // 2 kere → sonsuz döngü
+      var doubled = items.concat(items);
       doubled.forEach(function(n) {
         var card = document.createElement("article");
         card.className = "news-card";
@@ -507,8 +533,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     }
 
     function renderSongs() {
-      var q = document.getElementById("searchInput").value.trim().toLowerCase();
-      var cat = document.getElementById("catFilter").value;
+      var searchEl = document.getElementById("searchInputMobile") && window.innerWidth <= 960 ? document.getElementById("searchInputMobile") : document.getElementById("searchInput");
+      var catEl = document.getElementById("catFilterMobile") && window.innerWidth <= 960 ? document.getElementById("catFilterMobile") : document.getElementById("catFilter");
+      var q = searchEl.value.trim().toLowerCase();
+      var cat = catEl.value;
       var filtered = tales.filter(function(x) { return (cat === "ALL" || x.lang === cat) && (!q || x.title.toLowerCase().indexOf(q) !== -1); });
       document.getElementById("songCount").textContent = filtered.length;
       var grid = document.getElementById("songGrid");
@@ -544,8 +572,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
       if (def) openStage(def, false, null);
     }
 
-    document.getElementById("searchInput").oninput = renderSongs;
-    document.getElementById("catFilter").onchange = renderSongs;
+    ["searchInput","searchInputMobile"].forEach(function(id){ var el=document.getElementById(id); if(el) el.oninput = renderSongs; });
+    ["catFilter","catFilterMobile"].forEach(function(id){ var el=document.getElementById(id); if(el) el.onchange = renderSongs; });
 
     document.querySelectorAll("#langSwitch, #langSwitchMobile").forEach(function(sw) {
       sw.addEventListener("click", function(e) {
